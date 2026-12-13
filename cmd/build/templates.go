@@ -263,18 +263,27 @@ const pageTpl = `{{define "post" -}}
     else if (k === yest) el.firstChild.textContent = "Dün";
   });
 
-  // copy buttons on every code block of a detail page
+  // every code block of a detail page gets a header with its label and a copy button
   [].forEach.call(document.querySelectorAll(".detail pre"), function (pre) {
+    var box = document.createElement("div"), bar = document.createElement("div"), lab = document.createElement("span");
+    box.className = "cb"; bar.className = "cb-h";
+    var prev = pre.previousElementSibling, code = pre.querySelector("code");
+    if (prev && prev.classList.contains("cmd-l")) { lab.textContent = prev.textContent; prev.remove(); }
+    else {
+      var m = code && /language-([\w+-]+)/.exec(code.className);
+      lab.textContent = m ? m[1] : "kod";
+    }
     var b = document.createElement("button");
     b.type = "button"; b.className = "copy"; b.textContent = "Kopyala";
     b.addEventListener("click", function () {
-      var txt = pre.querySelector("code") ? pre.querySelector("code").innerText : pre.innerText;
+      var txt = (code || pre).innerText.replace(/\n$/, "");
       function ok() { b.textContent = "Kopyalandı"; b.classList.add("ok"); setTimeout(function () { b.textContent = "Kopyala"; b.classList.remove("ok") }, 1400) }
-      if (navigator.clipboard) navigator.clipboard.writeText(txt.replace(/\n$/, "")).then(ok, function () {});
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, function () {});
       else { var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy"); s.removeAllRanges(); ok(); }
     });
-    pre.parentNode.insertBefore(b, pre);
-    pre.parentNode.classList.add("has-copy");
+    bar.appendChild(lab); bar.appendChild(b);
+    pre.parentNode.insertBefore(box, pre);
+    box.appendChild(bar); box.appendChild(pre);
   });
 
   var q = document.getElementById("q");
@@ -621,16 +630,18 @@ button { font: inherit; color: inherit; }
 .md table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 0 0 14px; display: block; overflow-x: auto; }
 .md th, .md td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
 .md th { background: var(--bg-2); }
-.cmd { margin: 0 0 10px; }
+.cmd { margin: 0; }
 .cmd-l { font: 500 12px/1 var(--mono); color: var(--text-2); margin: 0 0 6px; }
-.has-copy { position: relative; }
-.detail pre {
-  margin: 0 0 10px; padding: 12px 14px; padding-right: 84px; border: 1px solid var(--line); border-radius: 12px;
-  background: var(--bg-2); overflow-x: auto; font: 13px/1.6 var(--mono); color: var(--text);
+.cb { margin: 0 0 12px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg-2); }
+.cb-h {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 5px 6px 5px 14px;
+  border-bottom: 1px solid var(--line); font: 500 12px/1.4 var(--mono); color: var(--muted);
 }
+.detail pre { margin: 0 0 12px; padding: 12px 14px; overflow-x: auto; font: 13px/1.6 var(--mono); color: var(--text); background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; }
+.cb pre { margin: 0; border: 0; border-radius: 0; }
 .detail pre code { font: inherit; padding: 0; border: 0; background: none; white-space: pre; }
 .copy {
-  position: absolute; right: 8px; z-index: 1; margin-top: 8px; height: 26px; padding: 0 10px; border-radius: 7px; cursor: pointer;
+  flex: none; height: 26px; padding: 0 10px; border-radius: 7px; cursor: pointer;
   border: 1px solid var(--line-2); background: var(--bg); color: var(--text-2); font: 500 11.5px/1 var(--mono);
 }
 .copy:hover { color: var(--text); border-color: var(--muted); }

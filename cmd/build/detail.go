@@ -198,9 +198,6 @@ func (b *builder) detailOf(it *Item, newer, older *Item) (*detailView, error) {
 	}
 	d := &detailView{It: it, V: viewOf(it), FeedTitle: b.feedTitle(it.Feed), Body: body, Newer: newer, Older: older}
 	if r := it.Repo; r != nil {
-		if r.Name != "" {
-			d.Facts = append(d.Facts, fact{K: "Repo", V: r.Name, URL: "https://github.com/" + r.Name, Mono: true})
-		}
 		if r.LatestRelease != "" {
 			v := r.LatestRelease
 			if r.ReleaseDate != "" {
