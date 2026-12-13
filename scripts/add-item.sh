@@ -1,24 +1,46 @@
 #!/usr/bin/env bash
-# Adds one item to the repo through the GitHub REST API (no clone needed).
+# Adds one or more items and pushes them to main.
+# Run it from the root of a clone of this repo:
 #
-#   scripts/add-item.sh <item.json>
+#   bash scripts/add-item.sh item1.json [item2.json ...]
 #
-# The JSON must have id, feed, date, title, summary and links (see README).
-# The file lands at data/<feed>/<YYYY>/<MM>/<id>.json on main. Creating a new
-# file needs no sha, so parallel runs never conflict. If the file already
-# exists the API answers 422 and nothing is overwritten.
+# Each JSON needs id, feed, date, title, summary and links (see README).
+# Each file is copied to data/<feed>/<YYYY>/<MM>/<id>.json. An existing file
+# is never overwritten. Items only add new files, so a rebase before the push
+# can never conflict with another run.
 set -euo pipefail
 
-REPO="${CLAUDE_DUET_REPO:-slymanmrcan/claude-duet-report}"
-f="${1:?usage: add-item.sh <item.json>}"
+[[ $# -ge 1 ]] || { echo "usage: bash scripts/add-item.sh <item.json>..." >&2; exit 2; }
+[[ -f data/feeds.json ]] || { echo "run this from the repo root" >&2; exit 2; }
 
-id=$(jq -er '.id' "$f")
-feed=$(jq -er '.feed' "$f")
-[[ "$id" =~ ^([0-9]{4})-([0-9]{2})-[0-9]{2}-[a-z0-9][a-z0-9-]*$ ]] || { echo "bad id: $id" >&2; exit 1; }
-path="data/$feed/${BASH_REMATCH[1]}/${BASH_REMATCH[2]}/$id.json"
+added=()
+for f in "$@"; do
+  id=$(jq -er '.id' "$f")
+  feed=$(jq -er '.feed' "$f")
+  [[ "$id" =~ ^([0-9]{4})-([0-9]{2})-[0-9]{2}-[a-z0-9][a-z0-9-]*$ ]] || { echo "bad id: $id" >&2; exit 1; }
+  jq -e --arg f "$feed" 'map(.id) | index($f) != null' data/feeds.json >/dev/null || { echo "unknown feed: $feed" >&2; exit 1; }
+  path="data/$feed/${BASH_REMATCH[1]}/${BASH_REMATCH[2]}/$id.json"
+  if [[ -e "$path" ]]; then echo "exists, skipped: $path" >&2; continue; fi
+  mkdir -p "$(dirname "$path")"
+  jq . "$f" > "$path"
+  added+=("$path")
+done
+[[ ${#added[@]} -gt 0 ]] || { echo "nothing to add"; exit 0; }
 
-gh api -X PUT "repos/$REPO/contents/$path" \
-  -f message="add $feed: $(jq -r '.title' "$f" | head -c 60)" \
-  -f content="$(base64 -w0 "$f")" \
-  -f branch=main \
-  --jq '.content.html_url'
+if command -v go >/dev/null; then go run ./cmd/build -check; fi
+
+git add -- "${added[@]}"
+git -c user.name="${GIT_AUTHOR_NAME:-Claude}" -c user.email="${GIT_AUTHOR_EMAIL:-noreply@anthropic.com}" \
+  commit -q -m "add ${#added[@]} item(s): $(basename "${added[0]}" .json)"
+
+for try in 1 2 3; do
+  if git -c push.negotiate=true push -q origin HEAD:main; then
+    printf 'pushed: %s\n' "${added[@]}"
+    exit 0
+  fi
+  echo "push rejected, rebasing (try $try)" >&2
+  git fetch -q --depth=50 origin main
+  git rebase -q origin/main
+done
+echo "push failed after 3 tries" >&2
+exit 1

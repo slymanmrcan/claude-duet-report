@@ -11,7 +11,7 @@ data/
   repos/2026/12/2026-12-13-egoist-gostash.json
   lang-updates/2026/12/....json
 cmd/build/                           # sitesi üreten Go programı (sadece stdlib)
-scripts/add-item.sh                  # API ile tek kayıt ekleme
+scripts/add-item.sh                  # kayıt ekleyip main'e push
 .github/workflows/site.yml           # her push'ta doğrula, derle, Pages'e yayınla
 ```
 
@@ -46,13 +46,15 @@ Geçersiz bir kayıt build'i kırar, hata mesajı hangi dosyada neyin yanlış o
 
 ## Kayıt ekleme
 
-Klonlamadan, GitHub API ile (rutinlerin kullandığı yol):
+Repo klonunun kökünde (rutinlerin kullandığı yol):
 
 ```bash
-scripts/add-item.sh item.json
+git clone --depth 1 https://github.com/slymanmrcan/claude-duet-report
+cd claude-duet-report
+bash scripts/add-item.sh /tmp/item1.json /tmp/item2.json
 ```
 
-Bu, `PUT /repos/slymanmrcan/claude-duet-report/contents/<yol>` çağrısı yapar. Aynı yolda dosya varsa GitHub 422 döner ve hiçbir şey ezilmez.
+Script her JSON'u doğru klasöre koyar, var olan dosyayı ezmez, Go varsa `-check` ile doğrular, commit'leyip `main`'e push'lar. Push reddedilirse rebase edip 3 kez dener. Sadece yeni dosya eklendiği için rebase hiçbir zaman çakışmaz.
 
 Elle: dosyayı doğru klasöre koy, `go run ./cmd/build -check` ile doğrula, push'la.
 
