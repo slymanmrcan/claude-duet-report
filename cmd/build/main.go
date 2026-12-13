@@ -8,6 +8,7 @@ package main
 
 import (
 	"bytes"
+	"crypto/sha256"
 	"encoding/json"
 	"encoding/xml"
 	"errors"
@@ -278,6 +279,7 @@ type section struct {
 }
 
 type page struct {
+	CSSv     string
 	Home     bool
 	DayLabel string
 	Sections []section
@@ -326,12 +328,14 @@ func (b *builder) build() error {
 		return err
 	}
 	built := time.Now().In(ist).Format("02.01.2006 15:04")
+	cssVersion := fmt.Sprintf("%x", sha256.Sum256([]byte(styleCSS)))[:10]
 	counts := map[string]int{}
 	for _, it := range b.items {
 		counts[it.Feed]++
 	}
 	render := func(rel string, p page) error {
 		p.Feeds, p.Built, p.Counts, p.Total = b.feeds, built, counts, len(b.items)
+		p.CSSv = cssVersion
 		var buf bytes.Buffer
 		if err := tpl.Execute(&buf, p); err != nil {
 			return fmt.Errorf("%s: %w", rel, err)
