@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-13-cesarferreira-ram",
+  "feed": "repos",
+  "date": "2026-12-13T19:23:00+03:00",
+  "title": "cesarferreira/ram",
+  "summary": "Hangi uygulamanın RAM yediğini saniyede bir gösteren terminal arayüzü. Mac'te Chrome yardımcı süreçlerini tek satırda topluyor, ani artışları işaretliyor. Rust, ~71 yıldız.",
+  "links": [
+    {
+      "title": "GitHub",
+      "url": "https://github.com/cesarferreira/ram"
+    }
+  ],
+  "tags": [
+    "rust",
+    "tui",
+    "macos",
+    "linux"
+  ],
+  "rank": 4
+}

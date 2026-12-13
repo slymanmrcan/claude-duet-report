@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-13-egoist-gostash",
+  "feed": "repos",
+  "date": "2026-12-13T19:23:00+03:00",
+  "title": "egoist/gostash",
+  "summary": "Git worktree'ler ve AI agent'lar için kendini temizleyen, boyutu sınırlı bir Go build cache. Go 1.24'ün GOCACHEPROG arayüzüyle worktree'ler arasında derleme çıktısını paylaşıyor, 20 GiB ve 7 gün sınırıyla eskileri kendisi siliyor. Paralel agent çalıştırıyorsan disk dolmasını önler. Go, ~57 yıldız.",
+  "links": [
+    {
+      "title": "GitHub",
+      "url": "https://github.com/egoist/gostash"
+    }
+  ],
+  "tags": [
+    "go",
+    "build-cache",
+    "ai-agents"
+  ],
+  "rank": 1
+}

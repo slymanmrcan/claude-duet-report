@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-13-browser-use-ui-harness",
+  "feed": "repos",
+  "date": "2026-12-13T19:23:00+03:00",
+  "title": "browser-use/ui-harness",
+  "summary": "browser-harness'ın Go ile yeniden yazılmış hali. MCP üzerinden agent'a açık Chrome'unu ve Mac uygulamalarını kullandırıyor. Çok geniş yetki istiyor, denersen dikkatli ol. Go, ~100 yıldız.",
+  "links": [
+    {
+      "title": "GitHub",
+      "url": "https://github.com/browser-use/ui-harness"
+    }
+  ],
+  "tags": [
+    "go",
+    "mcp",
+    "browser-automation",
+    "macos"
+  ],
+  "rank": 2
+}

@@ -1,0 +1,526 @@
+// Command build reads every item under data/ and writes the static site,
+// RSS feeds and JSON exports into an output folder (default _site).
+//
+//	go run ./cmd/build                 # build into _site
+//	go run ./cmd/build -check          # only validate data/
+//	go run ./cmd/build -site-url https://user.github.io/claude-duet
+package main
+
+import (
+	"bytes"
+	"encoding/json"
+	"encoding/xml"
+	"errors"
+	"flag"
+	"fmt"
+	"html/template"
+	"io/fs"
+	"net/url"
+	"os"
+	"path/filepath"
+	"regexp"
+	"sort"
+	"strings"
+	"time"
+	_ "time/tzdata"
+)
+
+const (
+	latestOnHome = 80
+	latestOnFeed = 100
+	itemsInRSS   = 50
+)
+
+type Feed struct {
+	ID          string `json:"id"`
+	Title       string `json:"title"`
+	Description string `json:"description"`
+}
+
+type Link struct {
+	Title string `json:"title"`
+	URL   string `json:"url"`
+}
+
+type Item struct {
+	ID      string   `json:"id"`
+	Feed    string   `json:"feed"`
+	Date    string   `json:"date"`
+	Title   string   `json:"title"`
+	Summary string   `json:"summary"`
+	Links   []Link   `json:"links"`
+	Tags    []string `json:"tags,omitempty"`
+	Rank    int      `json:"rank,omitempty"` // optional: order among items with the same date (1 = first)
+
+	t       time.Time
+	hasTime bool
+}
+
+var (
+	ist    *time.Location
+	idRe   = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}-[a-z0-9][a-z0-9-]*$`)
+	yearRe = regexp.MustCompile(`^\d{4}$`)
+	monRe  = regexp.MustCompile(`^(0[1-9]|1[0-2])$`)
+)
+
+func main() {
+	dataDir := flag.String("data", "data", "data folder")
+	outDir := flag.String("out", "_site", "output folder")
+	siteURL := flag.String("site-url", os.Getenv("SITE_URL"), "public base URL, used in RSS")
+	check := flag.Bool("check", false, "only validate data, write nothing")
+	flag.Parse()
+
+	var err error
+	if ist, err = time.LoadLocation("Europe/Istanbul"); err != nil {
+		fail(err)
+	}
+	feeds, err := loadFeeds(filepath.Join(*dataDir, "feeds.json"))
+	if err != nil {
+		fail(err)
+	}
+	items, errs := loadItems(*dataDir, feeds)
+	if len(errs) > 0 {
+		for _, e := range errs {
+			fmt.Fprintln(os.Stderr, "HATA:", e)
+		}
+		os.Exit(1)
+	}
+	fmt.Printf("%d kayıt geçerli\n", len(items))
+	if *check {
+		return
+	}
+	b := builder{out: *outDir, site: strings.TrimRight(*siteURL, "/"), feeds: feeds, items: items}
+	if err := b.build(); err != nil {
+		fail(err)
+	}
+	fmt.Printf("site yazıldı: %s\n", *outDir)
+}
+
+func fail(err error) {
+	fmt.Fprintln(os.Stderr, "HATA:", err)
+	os.Exit(1)
+}
+
+// ---------- loading & validation ----------
+
+func loadFeeds(path string) ([]Feed, error) {
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	var feeds []Feed
+	if err := json.Unmarshal(raw, &feeds); err != nil {
+		return nil, fmt.Errorf("%s: %w", path, err)
+	}
+	if len(feeds) == 0 {
+		return nil, fmt.Errorf("%s: en az bir feed olmalı", path)
+	}
+	return feeds, nil
+}
+
+func loadItems(dataDir string, feeds []Feed) ([]*Item, []error) {
+	var items []*Item
+	var errs []error
+	seen := map[string]string{}
+	for _, f := range feeds {
+		root := filepath.Join(dataDir, f.ID)
+		if _, err := os.Stat(root); errors.Is(err, fs.ErrNotExist) {
+			continue
+		}
+		err := filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
+			if err != nil {
+				return err
+			}
+			if d.IsDir() || filepath.Ext(path) != ".json" {
+				return nil
+			}
+			it, err := loadItem(root, path, f.ID)
+			if err != nil {
+				errs = append(errs, fmt.Errorf("%s: %w", path, err))
+				return nil
+			}
+			key := it.Feed + "/" + it.ID
+			if prev, ok := seen[key]; ok {
+				errs = append(errs, fmt.Errorf("%s: id %q zaten %s içinde var", path, it.ID, prev))
+				return nil
+			}
+			seen[key] = path
+			items = append(items, it)
+			return nil
+		})
+		if err != nil {
+			errs = append(errs, err)
+		}
+	}
+	sort.SliceStable(items, func(i, j int) bool {
+		a, b := items[i], items[j]
+		if !a.t.Equal(b.t) {
+			return a.t.After(b.t)
+		}
+		if ra, rb := rankKey(a), rankKey(b); ra != rb {
+			return ra < rb
+		}
+		return a.ID < b.ID
+	})
+	return items, errs
+}
+
+func rankKey(it *Item) int {
+	if it.Rank <= 0 {
+		return 1 << 30
+	}
+	return it.Rank
+}
+
+func loadItem(feedRoot, path, feedID string) (*Item, error) {
+	rel, _ := filepath.Rel(feedRoot, path)
+	parts := strings.Split(filepath.ToSlash(rel), "/")
+	if len(parts) != 3 || !yearRe.MatchString(parts[0]) || !monRe.MatchString(parts[1]) {
+		return nil, fmt.Errorf("yol data/%s/YYYY/MM/<id>.json şeklinde olmalı", feedID)
+	}
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	var it Item
+	if err := json.Unmarshal(raw, &it); err != nil {
+		return nil, fmt.Errorf("geçersiz JSON: %w", err)
+	}
+	stem := strings.TrimSuffix(parts[2], ".json")
+	if it.ID == "" {
+		it.ID = stem
+	}
+	if it.ID != stem {
+		return nil, fmt.Errorf("id %q dosya adıyla (%q) aynı olmalı", it.ID, stem)
+	}
+	if !idRe.MatchString(it.ID) {
+		return nil, fmt.Errorf("id %q YYYY-MM-DD-kucuk-harf-slug şeklinde olmalı", it.ID)
+	}
+	if it.Feed == "" {
+		it.Feed = feedID
+	}
+	if it.Feed != feedID {
+		return nil, fmt.Errorf("feed %q ama dosya %s klasöründe", it.Feed, feedID)
+	}
+	it.Title = strings.TrimSpace(it.Title)
+	it.Summary = strings.TrimSpace(it.Summary)
+	if it.Title == "" {
+		return nil, errors.New("title boş")
+	}
+	if it.Summary == "" {
+		return nil, errors.New("summary boş")
+	}
+	t, hasTime, err := parseDate(it.Date)
+	if err != nil {
+		return nil, err
+	}
+	it.t, it.hasTime = t, hasTime
+	if got := t.Format("2006-01-02"); !strings.HasPrefix(it.ID, got) {
+		return nil, fmt.Errorf("id %s ile başlamalı (date alanının İstanbul tarihi)", got)
+	}
+	if t.Format("2006") != parts[0] || t.Format("01") != parts[1] {
+		return nil, fmt.Errorf("dosya %s/%s klasöründe olmalı", t.Format("2006"), t.Format("01"))
+	}
+	if len(it.Links) == 0 {
+		return nil, errors.New("en az bir link olmalı")
+	}
+	for i := range it.Links {
+		u, err := url.Parse(strings.TrimSpace(it.Links[i].URL))
+		if err != nil || (u.Scheme != "https" && u.Scheme != "http") || u.Host == "" {
+			return nil, fmt.Errorf("link %d geçersiz: %q", i+1, it.Links[i].URL)
+		}
+		it.Links[i].URL = u.String()
+		if strings.TrimSpace(it.Links[i].Title) == "" {
+			it.Links[i].Title = strings.TrimPrefix(u.Host, "www.")
+		}
+	}
+	tags := it.Tags[:0]
+	for _, tg := range it.Tags {
+		if tg = strings.ToLower(strings.TrimSpace(tg)); tg != "" {
+			tags = append(tags, tg)
+		}
+	}
+	it.Tags = tags
+	return &it, nil
+}
+
+func parseDate(s string) (time.Time, bool, error) {
+	s = strings.TrimSpace(s)
+	if t, err := time.Parse(time.RFC3339, s); err == nil {
+		return t.In(ist), true, nil
+	}
+	if t, err := time.ParseInLocation("2006-01-02T15:04", s, ist); err == nil {
+		return t, true, nil
+	}
+	if t, err := time.ParseInLocation("2006-01-02", s, ist); err == nil {
+		return t, false, nil
+	}
+	return time.Time{}, false, fmt.Errorf("date %q okunamadı (2026-12-13T19:23:00+03:00 ya da 2026-12-13 olmalı)", s)
+}
+
+// ---------- building ----------
+
+type builder struct {
+	out   string
+	site  string
+	feeds []Feed
+	items []*Item
+}
+
+type dayGroup struct {
+	Label string
+	Items []*Item
+}
+
+type page struct {
+	Title    string
+	Heading  string
+	Sub      string
+	Root     string
+	Active   string
+	RSS      string
+	RSSTitle string
+	Feeds    []Feed
+	Groups   []dayGroup
+	Years    []string
+	More     string
+	Built    string
+}
+
+func (b *builder) build() error {
+	if err := os.RemoveAll(b.out); err != nil {
+		return err
+	}
+	tpl, err := template.New("page").Funcs(template.FuncMap{
+		"feedTitle": b.feedTitle,
+		"hm": func(it *Item) string {
+			if !it.hasTime {
+				return ""
+			}
+			return it.t.Format("15:04")
+		},
+		"iso": func(it *Item) string { return it.t.Format(time.RFC3339) },
+	}).Parse(pageTpl)
+	if err != nil {
+		return err
+	}
+	built := time.Now().In(ist).Format("02.01.2006 15:04")
+	render := func(rel string, p page) error {
+		p.Feeds, p.Built = b.feeds, built
+		var buf bytes.Buffer
+		if err := tpl.Execute(&buf, p); err != nil {
+			return fmt.Errorf("%s: %w", rel, err)
+		}
+		return b.write(rel, buf.Bytes())
+	}
+
+	if err := b.write("style.css", []byte(styleCSS)); err != nil {
+		return err
+	}
+	if err := b.write(".nojekyll", nil); err != nil {
+		return err
+	}
+
+	// home: latest items from every feed
+	if err := render("index.html", page{
+		Title: "Son eklenenler", Heading: "Son eklenenler",
+		Sub: "Tüm akışlardan en yeni kayıtlar",
+		RSS: "feed.xml", RSSTitle: "Claude Duet: tüm akışlar",
+		Groups: groupByDay(head(b.items, latestOnHome)),
+	}); err != nil {
+		return err
+	}
+	if err := b.rss("feed.xml", "Claude Duet: tüm akışlar", "Tüm akışlardaki son kayıtlar", "", b.items); err != nil {
+		return err
+	}
+	if err := b.json("api/items.json", b.items); err != nil {
+		return err
+	}
+
+	for _, f := range b.feeds {
+		var fi []*Item
+		byYear := map[string][]*Item{}
+		for _, it := range b.items {
+			if it.Feed == f.ID {
+				fi = append(fi, it)
+				y := it.t.Format("2006")
+				byYear[y] = append(byYear[y], it)
+			}
+		}
+		years := make([]string, 0, len(byYear))
+		for y := range byYear {
+			years = append(years, y)
+		}
+		sort.Sort(sort.Reverse(sort.StringSlice(years)))
+
+		more := ""
+		if len(fi) > latestOnFeed {
+			more = fmt.Sprintf("Son %d kayıt gösteriliyor, eskiler yıllık arşivde.", latestOnFeed)
+		}
+		if err := render(f.ID+"/index.html", page{
+			Title: f.Title, Heading: f.Title, Sub: f.Description,
+			Root: "../", Active: f.ID, RSS: f.ID + "/feed.xml", RSSTitle: "Claude Duet: " + f.Title,
+			Groups: groupByDay(head(fi, latestOnFeed)), Years: years, More: more,
+		}); err != nil {
+			return err
+		}
+		for _, y := range years {
+			if err := render(f.ID+"/"+y+"/index.html", page{
+				Title: f.Title + " " + y, Heading: f.Title + " · " + y, Sub: fmt.Sprintf("%d kayıt", len(byYear[y])),
+				Root: "../../", Active: f.ID, RSS: f.ID + "/feed.xml", RSSTitle: "Claude Duet: " + f.Title,
+				Groups: groupByDay(byYear[y]),
+			}); err != nil {
+				return err
+			}
+		}
+		if err := b.rss(f.ID+"/feed.xml", "Claude Duet: "+f.Title, f.Description, f.ID+"/", fi); err != nil {
+			return err
+		}
+		if err := b.json("api/"+f.ID+".json", fi); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (b *builder) feedTitle(id string) string {
+	for _, f := range b.feeds {
+		if f.ID == id {
+			return f.Title
+		}
+	}
+	return id
+}
+
+func (b *builder) write(rel string, data []byte) error {
+	p := filepath.Join(b.out, filepath.FromSlash(rel))
+	if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+		return err
+	}
+	return os.WriteFile(p, data, 0o644)
+}
+
+func (b *builder) json(rel string, items []*Item) error {
+	type out struct {
+		*Item
+		Date string `json:"date"`
+	}
+	list := make([]out, len(items))
+	for i, it := range items {
+		list[i] = out{Item: it, Date: it.t.Format(time.RFC3339)}
+	}
+	data, err := json.MarshalIndent(map[string]any{"count": len(list), "items": list}, "", "  ")
+	if err != nil {
+		return err
+	}
+	return b.write(rel, data)
+}
+
+func head(items []*Item, n int) []*Item {
+	if len(items) > n {
+		return items[:n]
+	}
+	return items
+}
+
+var (
+	trMonths = [...]string{"Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"}
+	trDays   = [...]string{"Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"}
+)
+
+func dayLabel(t time.Time) string {
+	return fmt.Sprintf("%d %s %d · %s", t.Day(), trMonths[t.Month()-1], t.Year(), trDays[t.Weekday()])
+}
+
+func groupByDay(items []*Item) []dayGroup {
+	var groups []dayGroup
+	for _, it := range items {
+		l := dayLabel(it.t)
+		if len(groups) == 0 || groups[len(groups)-1].Label != l {
+			groups = append(groups, dayGroup{Label: l})
+		}
+		g := &groups[len(groups)-1]
+		g.Items = append(g.Items, it)
+	}
+	return groups
+}
+
+// ---------- RSS 2.0 ----------
+
+type rssDoc struct {
+	XMLName xml.Name   `xml:"rss"`
+	Version string     `xml:"version,attr"`
+	Atom    string     `xml:"xmlns:atom,attr"`
+	Channel rssChannel `xml:"channel"`
+}
+
+type rssChannel struct {
+	Title       string    `xml:"title"`
+	Link        string    `xml:"link"`
+	Description string    `xml:"description"`
+	Language    string    `xml:"language"`
+	LastBuild   string    `xml:"lastBuildDate,omitempty"`
+	Self        *atomLink `xml:"atom:link,omitempty"`
+	Items       []rssItem `xml:"item"`
+}
+
+type atomLink struct {
+	Href string `xml:"href,attr"`
+	Rel  string `xml:"rel,attr"`
+	Type string `xml:"type,attr"`
+}
+
+type rssItem struct {
+	Title       string   `xml:"title"`
+	Link        string   `xml:"link"`
+	Description string   `xml:"description"`
+	PubDate     string   `xml:"pubDate"`
+	GUID        rssGUID  `xml:"guid"`
+	Categories  []string `xml:"category"`
+}
+
+type rssGUID struct {
+	Value     string `xml:",chardata"`
+	PermaLink string `xml:"isPermaLink,attr"`
+}
+
+func (b *builder) rss(rel, title, desc, pagePath string, items []*Item) error {
+	ch := rssChannel{Title: title, Description: desc, Language: "tr", Link: b.site + "/" + pagePath}
+	if b.site == "" {
+		ch.Link = "/" + pagePath
+	} else {
+		ch.Self = &atomLink{Href: b.site + "/" + rel, Rel: "self", Type: "application/rss+xml"}
+	}
+	if len(items) > 0 {
+		ch.LastBuild = items[0].t.Format(time.RFC1123Z)
+	}
+	for _, it := range head(items, itemsInRSS) {
+		var d strings.Builder
+		for _, para := range strings.Split(it.Summary, "\n") {
+			if para = strings.TrimSpace(para); para != "" {
+				d.WriteString("<p>" + template.HTMLEscapeString(para) + "</p>")
+			}
+		}
+		d.WriteString("<p>")
+		for i, l := range it.Links {
+			if i > 0 {
+				d.WriteString(" · ")
+			}
+			fmt.Fprintf(&d, `<a href="%s">%s</a>`, template.HTMLEscapeString(l.URL), template.HTMLEscapeString(l.Title))
+		}
+		d.WriteString("</p>")
+		ch.Items = append(ch.Items, rssItem{
+			Title:       it.Title,
+			Link:        it.Links[0].URL,
+			Description: d.String(),
+			PubDate:     it.t.Format(time.RFC1123Z),
+			GUID:        rssGUID{Value: "claude-duet:" + it.Feed + ":" + it.ID, PermaLink: "false"},
+			Categories:  append([]string{b.feedTitle(it.Feed)}, it.Tags...),
+		})
+	}
+	data, err := xml.MarshalIndent(rssDoc{Version: "2.0", Atom: "http://www.w3.org/2005/Atom", Channel: ch}, "", "  ")
+	if err != nil {
+		return err
+	}
+	return b.write(rel, append([]byte(xml.Header), data...))
+}

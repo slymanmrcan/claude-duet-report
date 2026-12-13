@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-13-antirez-macchinazero",
+  "feed": "repos",
+  "date": "2026-12-13T19:23:00+03:00",
+  "title": "antirez/macchinazero",
+  "summary": "Redis'in yazarı antirez'den İtalyan hacker topluluğu için HN tarzı bir sosyal haber sitesi. Tek Go binary'si, veritabanı olarak sadece Redis. Okuması keyifli, temiz bir Go kod tabanı. Go, ~81 yıldız.",
+  "links": [
+    {
+      "title": "GitHub",
+      "url": "https://github.com/antirez/macchinazero"
+    }
+  ],
+  "tags": [
+    "go",
+    "redis"
+  ],
+  "rank": 5
+}

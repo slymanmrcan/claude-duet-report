@@ -1,0 +1,17 @@
+[
+  {
+    "id": "ai-news",
+    "title": "AI Haberleri",
+    "description": "Günlük AI özeti ve gün içindeki son dakika haberleri"
+  },
+  {
+    "id": "repos",
+    "title": "Teknoloji Dedektifi",
+    "description": "Her akşam 3-5 yeni ya da yükselen repo"
+  },
+  {
+    "id": "lang-updates",
+    "title": "Dil Güncellemeleri",
+    "description": "Go, .NET ve Next.js sürümleri, güvenlik açıkları, yeni özellikler"
+  }
+]

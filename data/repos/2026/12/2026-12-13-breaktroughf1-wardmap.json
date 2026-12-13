@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-13-breaktroughf1-wardmap",
+  "feed": "repos",
+  "date": "2026-12-13T19:23:00+03:00",
+  "title": "Breaktroughf1/wardmap",
+  "summary": "Çalınan tek bir GitHub Actions kimliğiyle hangi secret'lara ve OIDC üzerinden hangi AWS/Azure/GCP rollerine ulaşılabildiğini salt okunur bir grafikte gösteriyor, CI'da kapı olarak da çalışıyor. Show HN'de çıktı, yıldızı az ama DevOps tarafına birebir dokunuyor. Go, ~4 yıldız.",
+  "links": [
+    {
+      "title": "GitHub",
+      "url": "https://github.com/Breaktroughf1/wardmap"
+    }
+  ],
+  "tags": [
+    "go",
+    "devsecops",
+    "github-actions",
+    "oidc"
+  ],
+  "rank": 3
+}
