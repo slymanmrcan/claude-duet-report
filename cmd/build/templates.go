@@ -396,6 +396,8 @@ button { font: inherit; color: inherit; }
 }
 .card:hover { border-color: var(--muted); }
 .card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+:root:not([data-theme="light"]) .card img { filter: brightness(.82); transition: filter .2s; }
+:root:not([data-theme="light"]) .card:hover img { filter: none; }
 
 .pf { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 10px; font-size: 12.5px; color: var(--muted); }
 .lang, .stars { display: inline-flex; align-items: center; gap: 5px; color: var(--text-2); font-weight: 500; }
