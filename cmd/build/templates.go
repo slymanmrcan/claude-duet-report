@@ -67,14 +67,13 @@ const pageTpl = `{{define "post" -}}
     </div>
   </div>
   <h1 class="dt">{{.Title}}</h1>
-  <p class="lead">{{$v.Summary}}</p>
+  <div class="lead">{{range lines $v.Summary}}{{with .}}<p>{{.}}</p>{{end}}{{end}}</div>
 
-  {{- if or $v.Lang $v.Stars $.Detail.Facts $.Detail.Impact}}
+  {{- if or $v.Lang $v.Stars $.Detail.Facts}}
   <dl class="facts">
     {{- if $v.Lang}}<div><dt>Dil</dt><dd><span class="lang"><i style="background:{{$v.LangColor}}"></i>{{$v.Lang}}</span></dd></div>{{end}}
     {{- if $v.Stars}}<div><dt>Yıldız</dt><dd class="mono">{{$v.Stars}}</dd></div>{{end}}
     {{- range $.Detail.Facts}}<div><dt>{{.K}}</dt><dd{{if .Mono}} class="mono"{{end}}>{{if .URL}}<a href="{{.URL}}" rel="noopener" target="_blank">{{.V}}</a>{{else}}{{.V}}{{end}}</dd></div>{{end}}
-    {{- with $.Detail.Impact}}<div><dt>Senin işine</dt><dd><span class="lv {{$.Detail.ImpactCls}}">{{.}}</span></dd></div>{{end}}
   </dl>
   {{- end}}
 
@@ -87,7 +86,7 @@ const pageTpl = `{{define "post" -}}
   {{- with .News}}
   {{- with .Points}}<section class="sec"><h2>Özet</h2><ul class="pts">{{range .}}<li>{{.}}</li>{{end}}</ul></section>{{end}}
   {{- with .Why}}<section class="sec"><h2>Neden önemli</h2>{{range lines .}}{{with .}}<p>{{.}}</p>{{end}}{{end}}</section>{{end}}
-  {{- with .Impact}}<section class="sec"><h2>Go, .NET ve Next.js işine etkisi</h2>{{range lines .}}{{with .}}<p>{{.}}</p>{{end}}{{end}}</section>{{end}}
+  {{- if or .Impact $.Detail.Impact}}<section class="sec"><h2>Go, .NET ve Next.js işine etkisi{{with $.Detail.Impact}} <span class="lv {{$.Detail.ImpactCls}}">{{.}}</span>{{end}}</h2>{{range lines .Impact}}{{with .}}<p>{{.}}</p>{{end}}{{end}}</section>{{end}}
   {{- end}}
 
   {{- with .Repo}}
@@ -113,10 +112,12 @@ const pageTpl = `{{define "post" -}}
   </section>
   {{- with .Tags}}<div class="dtags">{{range .}}<a class="tag" href="{{$r}}?q=%23{{.}}">#{{.}}</a>{{end}}</div>{{end}}
 </article>
+{{- if or $.Detail.Newer $.Detail.Older}}
 <nav class="pn" aria-label="Önceki ve sonraki kayıt">
   {{- with $.Detail.Newer}}<a class="pn-a" href="{{$r}}{{istr .}}"><span>← Daha yeni</span><b>{{.Title}}</b></a>{{else}}<span></span>{{end}}
   {{- with $.Detail.Older}}<a class="pn-a nx" href="{{$r}}{{istr .}}"><span>Daha eski →</span><b>{{.Title}}</b></a>{{end}}
 </nav>
+{{- else}}<div class="pn-end"></div>{{end}}
 {{- end}}{{- end}}
 {{- end}}<!doctype html>
 <html lang="tr" data-theme="dark">
@@ -597,6 +598,10 @@ button { font: inherit; color: inherit; }
 .dmeta { color: var(--muted); font-size: 13px; }
 .dt { margin: 16px 0 0; font-size: 26px; line-height: 1.22; font-weight: 700; letter-spacing: -.025em; text-wrap: balance; }
 .lead { margin: 10px 0 0; color: var(--text-2); font-size: 16.5px; line-height: 1.6; }
+.lead p { margin: 0 0 8px; }
+.lead p:last-child { margin-bottom: 0; }
+.pn-end { height: 48px; }
+.sec h2 .lv { margin-left: 6px; text-transform: none; letter-spacing: 0; font-family: var(--sans); vertical-align: 1px; }
 .facts {
   margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--card);
