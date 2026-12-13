@@ -27,7 +27,7 @@ import (
 )
 
 const (
-	latestOnHome = 80
+	latestOnHome = 300
 	latestOnFeed = 100
 	itemsInRSS   = 50
 )
@@ -269,23 +269,21 @@ type builder struct {
 }
 
 type dayGroup struct {
+	Key   string
 	Label string
 	Items []*Item
 }
 
-type section struct {
-	Feed  Feed
-	Items []*Item
+type tagCount struct {
+	Tag string
+	N   int
 }
 
 type page struct {
 	CSSv     string
-	Home     bool
-	DayLabel string
-	Sections []section
 	Counts   map[string]int
 	Total    int
-	Count    int
+	TopTags  []tagCount
 	Title    string
 	Heading  string
 	Sub      string
@@ -305,24 +303,23 @@ func (b *builder) build() error {
 		return err
 	}
 	tpl, err := template.New("page").Funcs(template.FuncMap{
-		"feedTitle": b.feedTitle,
-		"hm": func(it *Item) string {
+		"view":  viewOf,
+		"short": shortFeed,
+		"iso":   func(it *Item) string { return it.t.Format(time.RFC3339) },
+		"full": func(it *Item) string {
 			if !it.hasTime {
-				return ""
+				return dayLabel(it.t)
 			}
-			return it.t.Format("15:04")
+			return dayLabel(it.t) + " " + it.t.Format("15:04")
 		},
-		"iso": func(it *Item) string { return it.t.Format(time.RFC3339) },
-		"domain": func(it *Item) string {
-			u, err := url.Parse(it.Links[0].URL)
-			if err != nil {
-				return ""
+		"clock": func(it *Item) string {
+			d := fmt.Sprintf("%d %s", it.t.Day(), trMonths[it.t.Month()-1][:3])
+			if !it.hasTime {
+				return d
 			}
-			return strings.TrimPrefix(u.Host, "www.")
+			return d + " " + it.t.Format("15:04")
 		},
-		"dm": func(it *Item) string {
-			return fmt.Sprintf("%d %s", it.t.Day(), trMonths[it.t.Month()-1][:3])
-		},
+		"domain": func(it *Item) string { return hostOf(it.Links[0].URL) },
 	}).Parse(pageTpl)
 	if err != nil {
 		return err
@@ -333,8 +330,9 @@ func (b *builder) build() error {
 	for _, it := range b.items {
 		counts[it.Feed]++
 	}
+	topTags := topTagsOf(b.items, 18)
 	render := func(rel string, p page) error {
-		p.Feeds, p.Built, p.Counts, p.Total = b.feeds, built, counts, len(b.items)
+		p.Feeds, p.Built, p.Counts, p.Total, p.TopTags = b.feeds, built, counts, len(b.items), topTags
 		p.CSSv = cssVersion
 		var buf bytes.Buffer
 		if err := tpl.Execute(&buf, p); err != nil {
@@ -350,30 +348,13 @@ func (b *builder) build() error {
 		return err
 	}
 
-	// home: the latest day grouped by feed, then earlier days
+	// home: one chronological stream across all feeds
 	home := page{
-		Home: true, Title: "Son eklenenler", Heading: "Son eklenenler",
-		RSS: "feed.xml", RSSTitle: "Claude Duet: tüm akışlar",
+		Title: "Akış", RSS: "feed.xml", RSSTitle: "Claude Duet: tüm akışlar",
+		Groups: groupByDay(head(b.items, latestOnHome)),
 	}
-	if len(b.items) > 0 {
-		day := b.items[0].t.Format("2006-01-02")
-		home.DayLabel = dayLabel(b.items[0].t)
-		var earlier []*Item
-		for _, f := range b.feeds {
-			sec := section{Feed: f}
-			for _, it := range b.items {
-				if it.Feed == f.ID && it.t.Format("2006-01-02") == day {
-					sec.Items = append(sec.Items, it)
-				}
-			}
-			home.Sections = append(home.Sections, sec)
-		}
-		for _, it := range b.items {
-			if it.t.Format("2006-01-02") != day {
-				earlier = append(earlier, it)
-			}
-		}
-		home.Groups = groupByDay(head(earlier, latestOnHome))
+	if len(b.items) > latestOnHome {
+		home.More = fmt.Sprintf("Son %d kayıt gösteriliyor, eskiler akış sayfalarının yıllık arşivinde.", latestOnHome)
 	}
 	if err := render("index.html", home); err != nil {
 		return err
@@ -408,7 +389,7 @@ func (b *builder) build() error {
 		if err := render(f.ID+"/index.html", page{
 			Title: f.Title, Heading: f.Title, Sub: f.Description,
 			Root: "../", Active: f.ID, RSS: f.ID + "/feed.xml", RSSTitle: "Claude Duet: " + f.Title,
-			Groups: groupByDay(head(fi, latestOnFeed)), Years: years, More: more, Count: len(fi),
+			Groups: groupByDay(head(fi, latestOnFeed)), Years: years, More: more,
 		}); err != nil {
 			return err
 		}
@@ -416,7 +397,7 @@ func (b *builder) build() error {
 			if err := render(f.ID+"/"+y+"/index.html", page{
 				Title: f.Title + " " + y, Heading: f.Title + " · " + y, Sub: fmt.Sprintf("%d kayıt", len(byYear[y])),
 				Root: "../../", Active: f.ID, RSS: f.ID + "/feed.xml", RSSTitle: "Claude Duet: " + f.Title,
-				Groups: groupByDay(byYear[y]), Count: len(byYear[y]),
+				Groups: groupByDay(byYear[y]),
 			}); err != nil {
 				return err
 			}
@@ -483,9 +464,9 @@ func dayLabel(t time.Time) string {
 func groupByDay(items []*Item) []dayGroup {
 	var groups []dayGroup
 	for _, it := range items {
-		l := dayLabel(it.t)
-		if len(groups) == 0 || groups[len(groups)-1].Label != l {
-			groups = append(groups, dayGroup{Label: l})
+		k := it.t.Format("2006-01-02")
+		if len(groups) == 0 || groups[len(groups)-1].Key != k {
+			groups = append(groups, dayGroup{Key: k, Label: dayLabel(it.t)})
 		}
 		g := &groups[len(groups)-1]
 		g.Items = append(g.Items, it)
