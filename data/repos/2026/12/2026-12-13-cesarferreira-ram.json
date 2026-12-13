@@ -16,5 +16,32 @@
     "macos",
     "linux"
   ],
-  "rank": 4
+  "rank": 4,
+  "repo": {
+    "name": "cesarferreira/ram",
+    "language": "Rust",
+    "stars": 71,
+    "license": "MIT",
+    "latest_release": "0.6.1",
+    "release_date": "2026-12-11",
+    "highlights": [
+      "Toplam bellek kullanımını, hangi uygulamanın ne kadar tuttuğunu ve hangisinin şu an büyüdüğünü saniyede bir gösteriyor.",
+      "Mac'te aynı .app paketindeki süreçleri, Chrome yardımcıları dahil, tek satırda topluyor; Linux'ta Firefox ve yardımcıları tek satır.",
+      "Bir uygulama yarım GB sıçrayınca satırı sarıya dönüyor ve sıçrama zaman damgasıyla kaydediliyor.",
+      "Enter ile uygulamanın süreçlerini (PID, bellek, CPU, komut satırı) görüyorsun, x ile sonlandırabiliyorsun.",
+      "Yaklaşık 1 MB'lık tek Rust ikilisi, çalışma zamanı kurmak gerekmiyor."
+    ],
+    "install": [
+      {
+        "label": "Mac (Apple Silicon) / Linux",
+        "cmd": "os=$(uname -s | tr '[:upper:]' '[:lower:]'); arch=$(uname -m | sed 's/x86_64/x64/; s/aarch64/arm64/')\nmkdir -p ~/.local/bin\ncurl -fsSL \"https://github.com/cesarferreira/ram/releases/latest/download/ram-$os-$arch.tar.gz\" | tar -xz -C ~/.local/bin"
+      },
+      {
+        "label": "Cargo ile",
+        "cmd": "cargo install ram-cli"
+      }
+    ],
+    "compare": "README kendini başka araçlarla karşılaştırmıyor. top ve htop süreç süreç listeler; ram belleği uygulama bazında topluyor ve son birkaç saniyedeki artışı gösteriyor, yani hangi uygulamanın şu an şiştiğini doğrudan söylüyor. Mac'te kullanılan belleği Etkinlik Monitörü'nün saydığı gibi hesaplıyor."
+  },
+  "details": "## Bilmen gerekenler\n\n- Hazır ikililer Apple Silicon Mac (`darwin-arm64`) ve Linux (`linux-x64`, `linux-arm64`) için. Intel Mac için hazır ikili yok, orada `cargo install ram-cli` kullan.\n- Crate'in adı `ram-cli`, komut yine `ram`.\n- `ram update` kurduğun yönteme göre güncelliyor. Güncelleme kontrolünü kapatmak için `RAM_NO_UPDATE_CHECK=1`.\n- `ram --demo` README'deki GIF senaryosunu oynatıyor.\n\n## Belleği nasıl okuyor\n\nMac'te kullanılan bellek uygulama, wired ve sıkıştırılmış belleğin toplamı; Linux'ta `/proc/meminfo`'daki `MemTotal − MemAvailable`. Uygulama boyutları RSS olduğu için paylaşılan sayfalar birden çok kez sayılabiliyor, toplam kullanılan bellekten fazla çıkabilir.\n\nSon sürüm bilgisi crates.io'dan alındı."
 }

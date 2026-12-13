@@ -16,5 +16,26 @@
     "browser-automation",
     "macos"
   ],
-  "rank": 2
+  "rank": 2,
+  "repo": {
+    "name": "browser-use/ui-harness",
+    "language": "Go",
+    "stars": 100,
+    "license": "MIT",
+    "highlights": [
+      "Oturumu açık Chrome'unu CDP üzerinden kullanıyor.",
+      "Mac uygulamalarını erişilebilirlik ağacı ve ekran görüntüleriyle yönetiyor.",
+      "Apple Passwords'ü Mac'in kendi istemiyle açıyor ve passkey onaylarını veriyor.",
+      "Gerçek klavye girdisi (HID) gönderiyor; güvenli alanlar ve global kısayollar çalışıyor.",
+      "MCP sunucusu olarak çalıştığı için Claude Code, Codex CLI ve Cursor gibi her MCP istemcisinde kullanılabiliyor."
+    ],
+    "install": [
+      {
+        "label": "Mac (Go gerekli)",
+        "cmd": "go install github.com/browser-use/ui-harness/go/cmd/ui-harness@latest"
+      }
+    ],
+    "compare": "Önceki sürüm browser-harness sadece tarayıcıyı yönetebiliyordu; Mac uygulamalarına, Apple Passwords'e ve gerçek klavye girdisine erişemiyordu. Codex'in yerleşik bilgisayar ve tarayıcı kullanımı ise masaüstü uygulamasına bağlı; ui-harness her MCP istemcisinde çalışıyor ve açık kaynak."
+  },
+  "details": "## Kurulumdan sonra\n\n- Agent'ına MCP sunucusu olarak `ui-harness mcp` komutunu ekle.\n- Mac uygulamaları için repodaki `desktop/macos/build.sh` ile \"UI Harness Mac Tools\" uygulamasını derle, ona Erişilebilirlik ve Ekran Kaydı izni ver.\n- Chrome'da `chrome://inspect/#remote-debugging` sayfasında \"Allow remote debugging\" kutusunu işaretle.\n\nTam adımlar repodaki kurulum rehberinde: `skills/ui-harness/references/install.md`.\n\n## Dikkat\n\nAgent'a oturumu açık tarayıcını, Mac uygulamalarını ve parola yöneticisini kullandırıyor. README parolaların modele hiç gitmeden yapıştırılabileceğini söylüyor, yine de sadece güvendiğin görevlerde dene. README sadece Mac'i anlatıyor, Linux desteğinden bahsetmiyor. GitHub'da henüz release yok."
 }

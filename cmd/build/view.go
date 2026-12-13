@@ -89,6 +89,14 @@ func viewOf(it *Item) postView {
 			v.Lang = lang
 			v.Summary = strings.TrimSpace(it.Summary[:m[2]])
 		}
+		if r := it.Repo; r != nil {
+			if r.Language != "" {
+				v.Lang = r.Language
+			}
+			if r.Stars != nil {
+				v.Stars = fmtStars(*r.Stars)
+			}
+		}
 		if v.Lang == "" {
 			for _, t := range it.Tags {
 				if n, ok := langNames[t]; ok {

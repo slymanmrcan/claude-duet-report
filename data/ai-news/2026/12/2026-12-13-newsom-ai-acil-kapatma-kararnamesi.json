@@ -14,5 +14,18 @@
     "regülasyon",
     "kaliforniya",
     "ai-güvenliği"
-  ]
+  ],
+  "news": {
+    "points": [
+      "Vali Newsom N-16-26 sayılı kararnameyi 11 Aralık 2026'da imzaladı.",
+      "Kaliforniya Acil Durum Ofisi (Cal OES), eyalet Adalet Bakanlığı'nın yardımıyla büyük frontier geliştiricileri için acil durumda düzenli kapatmayı sağlayacak risk sınırlama protokolleri rehberi hazırlayacak.",
+      "GovOps, kendi kendini geliştiren AI'yı (RSI) sınırlama tartışmasına temel olacak otomatik AI Ar-Ge ölçütlerinin taslağını çıkaracak. Ölçütler ileride geliştiricilerin bildirmesi için düşünülüyor.",
+      "Eyalet Teknoloji Departmanı 72 saat içinde kurumlara zayıf şifreleme protokollerini bırakıp AI ve kuantum saldırılarına dayanıklı yöntemlere geçme talimatı verecek.",
+      "Kararname sadece eyalet kurumlarını bağlıyor; şirketlere yükümlülük ancak bekleyen yasalar geçerse gelecek."
+    ],
+    "why": "Kontrolden çıkan bir modeli kapatma ve RSI'yı sınırlama fikri ilk kez bir ABD eyaletinde resmi hazırlık işine dönüştü. Bekleyen yasalar geçerse Kaliforniya'da çalışan büyük AI şirketleri bu ölçütleri bildirmek ve kapatma protokollerine uymak zorunda kalabilir.",
+    "impact": "Doğrudan etkisi yok. Kararname eyalet kurumlarına iş veriyor, Go, .NET ya da Next.js projelerine bir yükümlülük getirmiyor. Şifreleme maddesi de sadece Kaliforniya eyalet sistemlerini kapsıyor. Kullandığın AI API'lerinin sağlayıcıları yasalar geçerse bu kurallara tabi olabilir, o noktada takip etmeye değer.",
+    "impact_level": "none"
+  },
+  "details": "## Kararnamede başka ne var\n\n- GovOps, Cal OES ve Tüketici İşleri Ajansı (BCSA) bekleyen AI güvenliği yasalarını yürürlüğe girer girmez uygulayabilmek için teknik hazırlık yapacak.\n- Cal OES kritik altyapı risk değerlendirmesini güncelleyip altyapı işletmecileriyle yeni şifreleme standartları için çalışacak.\n- Eyalet, AI alanında eleman çekmek için kadro sınıflarını ve maaş ölçeklerini güncellemeye başlayacak.\n\nKararname RSI, kapatma protokolü ya da frontier geliştirici gibi terimleri tanımlamıyor; bunları bekleyen yasalar belirleyecek. Metin uygulanabilir bir hak doğurmadığını da açıkça söylüyor."
 }

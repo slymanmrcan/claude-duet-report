@@ -16,5 +16,37 @@
     "github-actions",
     "oidc"
   ],
-  "rank": 3
+  "rank": 3,
+  "repo": {
+    "name": "Breaktroughf1/wardmap",
+    "language": "Go",
+    "stars": 4,
+    "license": "Apache-2.0",
+    "latest_release": "v1.1.0",
+    "release_date": "2026-12-04",
+    "highlights": [
+      "GitHub secret kapsamını (repo, org ve environment secret'ları, onaycılar, branch kuralları) bulut OIDC güveniyle (AWS IAM rol güven politikaları, Entra federated credential, GCP workload identity) birleştirip sorgulanabilir bir erişim grafiği çıkarıyor.",
+      "Salt okunur: sadece GET isteği atıyor, secret değerlerini okumuyor, bulut kimlik bilgisi tutmuyor; bulut tarafını senin CLI dışa aktarımlarından alıyor.",
+      "Hiçbir bağlantıyı sessizce güvenli saymıyor: her karar erişilebilir, erişilemez ya da incelenmeli olarak çıkıyor.",
+      "21 kural; Markdown, HTML, JSON, SARIF, Mermaid ve DOT çıktısı. Baseline ile CI sadece yeni bir erişim çıkınca fail ediyor.",
+      "hunt komutu wfx-loot ve GhostAction izlerini arıyor, rotate-plan sıralı bir anahtar döndürme planı çıkarıyor.",
+      "v1.1.0'dan beri her kanal aynı imzalı ikiliyi veriyor: Sigstore imzası ve SLSA build provenance."
+    ],
+    "install": [
+      {
+        "label": "Mac / Linux (Homebrew)",
+        "cmd": "brew install breaktroughf1/tap/wardmap"
+      },
+      {
+        "label": "Go ile",
+        "cmd": "go install github.com/Breaktroughf1/wardmap/cmd/wardmap@latest"
+      },
+      {
+        "label": "Kurmadan dene (hayali demo ortamı, token gerekmez)",
+        "cmd": "npx @breaktroughf1/wardmap demo"
+      }
+    ],
+    "compare": "zizmor, poutine ve octoscan workflow dosyalarını lint'liyor; Wardmap canlı secret kapsamını ve bulut güvenini birleştirip saldırganın gerçekte nereye ulaşabileceğini gösteriyor. ActionScope sadece workflow'un adını verdiği AWS rollerine bakıyor; Wardmap saldırganın üstlenebileceği her role, Azure ve GCP'ye de bakıyor. README bu araçların yerine değil yanında çalıştırılmasını öneriyor."
+  },
+  "details": "## Kendi organizasyonunda\n\n```sh\nexport WARDMAP_GITHUB_TOKEN=...   # salt okunur token\nwardmap collect --org your-org --hunt -o snapshot.json\nwardmap scan -s snapshot.json     # Markdown rapor\nwardmap hunt -s snapshot.json     # sızma izleri\n```\n\nToken yoksa `wardmap local --dir .` bir checkout'taki workflow'ları çevrimdışı tarıyor. AWS, Azure ve GCP güven bilgisini kendi CLI'larınla dışa aktarıp `wardmap import` ile ekliyorsun.\n\nGitHub Action olarak da var: `mode: offline` ile token istemiyor, bulguları code scanning'e yüklüyor.\n\n## Sınırlar\n\n- Sadece GitHub destekleniyor; GitLab, Azure DevOps ve Bitbucket yok.\n- GCP tarafında servis hesabı IAM bağları henüz değerlendirilmiyor.\n- Temiz bir `hunt` sonucu sızma olmadığını kanıtlamıyor.\n\nSon sürüm tarihi npm'deki yayın tarihinden alındı."
 }

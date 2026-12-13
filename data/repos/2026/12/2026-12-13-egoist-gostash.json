@@ -15,5 +15,32 @@
     "build-cache",
     "ai-agents"
   ],
-  "rank": 1
+  "rank": 1,
+  "repo": {
+    "name": "egoist/gostash",
+    "language": "Go",
+    "stars": 57,
+    "license": "MIT",
+    "latest_release": "v0.0.1",
+    "highlights": [
+      "Worktree'ler arasında derleme paylaşımı: gostash install komutu GOFLAGS'a -trimpath ekliyor, aynı commit'in worktree'leri kendi paketlerini baştan derlemiyor.",
+      "Boyutu sınırlı LRU önbellek: varsayılan 20 GiB ve 7 gün. Go'nun kendi GOCACHE'i sadece yaşa göre (5 gün) temizleniyor, boyut sınırı yok.",
+      "Disk koruması: boş alan %5'in altına düşünce (en fazla 20 GiB) eski kayıtları hızla siliyor, build disk dolu diye patlamıyor.",
+      "Temizlik arka planda: süpürme gerekiyorsa ayrı bir GC süreci başlatıyor, go build beklemeden bitiyor (varsayılan saatte en fazla bir kez).",
+      "Paralel agent'lara dayanıklı: atomik yazma, içerik adresli tekilleştirme ve 1 saatlik koruma penceresi.",
+      "Sadece Go standart kütüphanesi, dış bağımlılık yok."
+    ],
+    "install": [
+      {
+        "label": "Mac / Linux (Go 1.24+)",
+        "cmd": "go install github.com/egoist/gostash/cmd/gostash@latest\ngostash install"
+      },
+      {
+        "label": "Eski haline dönmek için",
+        "cmd": "gostash uninstall"
+      }
+    ],
+    "compare": "Go'nun önbelleğinin yerine geçmiyor, Go 1.24'ün GOCACHEPROG arayüzüyle önüne takılıyor; go aracını fork'lamak gerekmiyor. README kendini başka araçlarla değil, Go'nun varsayılan önbelleğiyle karşılaştırıyor: fark boyut sınırı, disk koruması ve worktree paylaşımı."
+  },
+  "details": "## Kullanım\n\n```sh\ngostash status          # önbellek kullanımı, sınırlar, GOMODCACHE boyutu\ngostash gc --dry-run    # neyin silineceğini önizle\ngostash gc --modcache   # 30 günden eski kullanılmayan modülleri de temizle\ngostash config --init   # ~/.config/gostash/config.toml oluştur\n```\n\n`gostash install` iki ayar yapıyor: `GOCACHEPROG` gostash'e yönleniyor ve `GOFLAGS`'a `-trimpath` ekleniyor. Mevcut flag'lerin korunuyor, `-trimpath` istemiyorsan `--no-trimpath` ver.\n\nSınırlar `config.toml` dosyasından ya da `GOSTASH_MAX_SIZE`, `GOSTASH_MAX_UNUSED`, `GOSTASH_MIN_FREE_PERCENT` gibi ortam değişkenlerinden değişiyor.\n\nGitHub'da yayınlanmış bir release yok; Go modül proxy'sinde sadece `v0.0.1` etiketi görünüyor."
 }

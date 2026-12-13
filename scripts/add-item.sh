@@ -5,6 +5,7 @@
 #   bash scripts/add-item.sh item1.json [item2.json ...]
 #
 # Each JSON needs id, feed, date, title, summary and links (see README).
+# details, news, repo and advisory are optional; the Go check validates them.
 # Each file is copied to data/<feed>/<YYYY>/<MM>/<id>.json. An existing file
 # is never overwritten. Items only add new files, so a rebase before the push
 # can never conflict with another run.

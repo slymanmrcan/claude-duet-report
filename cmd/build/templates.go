@@ -6,8 +6,9 @@ package main
 // on wide screens.
 
 const pageTpl = `{{define "post" -}}
+{{- $r := .Root -}}{{- with .It -}}
 {{- $v := view . -}}
-<article class="post f-{{.Feed}}" id="{{.ID}}" data-feed="{{.Feed}}" data-tags="{{range .Tags}}{{.}} {{end}}">
+<article class="post f-{{.Feed}}" id="{{.ID}}" data-feed="{{.Feed}}" data-href="{{$r}}{{istr .}}" data-tags="{{range .Tags}}{{.}} {{end}}">
   <a class="av" href="{{$v.SourceURL}}" rel="noopener" target="_blank" aria-hidden="true" tabindex="-1">
     <img src="{{$v.Avatar}}" alt="" loading="lazy" decoding="async" width="40" height="40" onerror="this.remove()">
     <span class="av-fb">{{$v.Initial}}</span>
@@ -17,12 +18,12 @@ const pageTpl = `{{define "post" -}}
       <a class="src" href="{{$v.SourceURL}}" rel="noopener" target="_blank">{{$v.Source}}</a>
       <span class="badge">{{short .Feed}}</span>
       <span class="dot" aria-hidden="true">·</span>
-      <a class="when" href="#{{.ID}}"><time datetime="{{iso .}}" title="{{full .}}">{{clock .}}</time></a>
+      <a class="when" href="{{$r}}{{istr .}}"><time datetime="{{iso .}}" title="{{full .}}">{{clock .}}</time></a>
     </div>
-    <h2 class="pt"><a href="{{(index .Links 0).URL}}" rel="noopener" target="_blank">{{.Title}}</a></h2>
+    <h2 class="pt"><a href="{{$r}}{{istr .}}">{{.Title}}</a></h2>
     <p class="ps">{{$v.Summary}}</p>
     {{- if $v.Preview}}
-    <a class="card" href="{{(index .Links 0).URL}}" rel="noopener" target="_blank" aria-label="{{.Title}} GitHub sayfası">
+    <a class="card" href="{{$r}}{{istr .}}" aria-label="{{.Title}} detayı">
       <img src="{{$v.Preview}}" alt="" loading="lazy" decoding="async" width="1200" height="600" onerror="this.parentNode.remove()">
     </a>
     {{- end}}
@@ -30,18 +31,112 @@ const pageTpl = `{{define "post" -}}
       {{- if $v.Lang}}<span class="lang"><i style="background:{{$v.LangColor}}"></i>{{$v.Lang}}</span>{{end}}
       {{- if $v.Stars}}<span class="stars"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 1.6l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.4l-3.8 2 .7-4.3-3.1-3 4.3-.6z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>{{$v.Stars}}</span>{{end}}
       {{- range .Tags}}<button type="button" class="tag" data-tag="{{.}}">#{{.}}</button>{{end}}
-      {{- range $i, $l := .Links}}{{if $i}}<a class="xl" href="{{$l.URL}}" rel="noopener" target="_blank">{{$l.Title}} ↗</a>{{end}}{{end}}
-      <span class="host">{{domain .}}</span>
+      <a class="host" href="{{(index .Links 0).URL}}" rel="noopener" target="_blank" title="Kaynağı aç">{{domain .}} ↗</a>
     </div>
   </div>
 </article>
+{{- end}}{{- end}}
+
+{{define "cmds" -}}
+{{- range .}}
+<div class="cmd">
+  {{- with .Label}}<div class="cmd-l">{{.}}</div>{{end}}
+  <pre><code>{{.Cmd}}</code></pre>
+</div>
+{{- end}}
+{{- end}}
+
+{{define "detail" -}}
+{{- $r := .Root -}}{{- with .Detail -}}{{- $v := .V -}}{{- with .It -}}
+<div class="crumb">
+  <a href="{{$r}}" class="back"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13 8H3M7.5 3.5 3 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Akış</a>
+  <span class="sep">/</span><a href="{{$r}}{{.Feed}}/" class="cf f-{{.Feed}}"><i></i>{{$.Detail.FeedTitle}}</a>
+</div>
+<article class="detail f-{{.Feed}}" id="{{.ID}}">
+  <div class="dh">
+    <a class="av" href="{{$v.SourceURL}}" rel="noopener" target="_blank" aria-hidden="true" tabindex="-1">
+      <img src="{{$v.Avatar}}" alt="" decoding="async" width="40" height="40" onerror="this.remove()">
+      <span class="av-fb">{{$v.Initial}}</span>
+    </a>
+    <div class="dh-t">
+      <div class="ph">
+        <a class="src" href="{{$v.SourceURL}}" rel="noopener" target="_blank">{{$v.Source}}</a>
+        <span class="badge">{{short .Feed}}</span>
+      </div>
+      <div class="dmeta"><time datetime="{{iso .}}" data-abs>{{full .}}</time></div>
+    </div>
+  </div>
+  <h1 class="dt">{{.Title}}</h1>
+  <p class="lead">{{$v.Summary}}</p>
+
+  {{- if or $v.Lang $v.Stars $.Detail.Facts $.Detail.Impact}}
+  <dl class="facts">
+    {{- if $v.Lang}}<div><dt>Dil</dt><dd><span class="lang"><i style="background:{{$v.LangColor}}"></i>{{$v.Lang}}</span></dd></div>{{end}}
+    {{- if $v.Stars}}<div><dt>Yıldız</dt><dd class="mono">{{$v.Stars}}</dd></div>{{end}}
+    {{- range $.Detail.Facts}}<div><dt>{{.K}}</dt><dd{{if .Mono}} class="mono"{{end}}>{{if .URL}}<a href="{{.URL}}" rel="noopener" target="_blank">{{.V}}</a>{{else}}{{.V}}{{end}}</dd></div>{{end}}
+    {{- with $.Detail.Impact}}<div><dt>Senin işine</dt><dd><span class="lv {{$.Detail.ImpactCls}}">{{.}}</span></dd></div>{{end}}
+  </dl>
+  {{- end}}
+
+  {{- if $v.Preview}}
+  <a class="card" href="{{(index .Links 0).URL}}" rel="noopener" target="_blank" aria-label="{{.Title}} kaynağı">
+    <img src="{{$v.Preview}}" alt="" decoding="async" width="1200" height="600" onerror="this.parentNode.remove()">
+  </a>
+  {{- end}}
+
+  {{- with .News}}
+  {{- with .Points}}<section class="sec"><h2>Özet</h2><ul class="pts">{{range .}}<li>{{.}}</li>{{end}}</ul></section>{{end}}
+  {{- with .Why}}<section class="sec"><h2>Neden önemli</h2>{{range lines .}}{{with .}}<p>{{.}}</p>{{end}}{{end}}</section>{{end}}
+  {{- with .Impact}}<section class="sec"><h2>Go, .NET ve Next.js işine etkisi</h2>{{range lines .}}{{with .}}<p>{{.}}</p>{{end}}{{end}}</section>{{end}}
+  {{- end}}
+
+  {{- with .Repo}}
+  {{- with .Highlights}}<section class="sec"><h2>Öne çıkanlar</h2><ul class="pts">{{range .}}<li>{{.}}</li>{{end}}</ul></section>{{end}}
+  {{- with .Install}}<section class="sec"><h2>Kurulum</h2>{{template "cmds" .}}</section>{{end}}
+  {{- with .Compare}}<section class="sec"><h2>Benzerlerinden farkı</h2>{{range lines .}}{{with .}}<p>{{.}}</p>{{end}}{{end}}</section>{{end}}
+  {{- end}}
+
+  {{- with .Advisory}}
+  {{- with .Highlights}}<section class="sec"><h2>Neler değişti</h2><ul class="pts">{{range .}}<li>{{.}}</li>{{end}}</ul></section>{{end}}
+  {{- with .Upgrade}}<section class="sec"><h2>Yükseltme</h2>{{template "cmds" .}}</section>{{end}}
+  {{- end}}
+
+  {{- with $.Detail.Body}}<section class="sec md">{{.}}</section>{{end}}
+
+  <section class="sec">
+    <h2>Kaynaklar</h2>
+    <ul class="srcs">
+      {{- range .Links}}
+      <li><a href="{{.URL}}" rel="noopener" target="_blank"><img src="https://icons.duckduckgo.com/ip3/{{host .URL}}.ico" alt="" width="16" height="16" loading="lazy" onerror="this.remove()"><span class="st">{{.Title}}</span><span class="sh">{{host .URL}} ↗</span></a></li>
+      {{- end}}
+    </ul>
+  </section>
+  {{- with .Tags}}<div class="dtags">{{range .}}<a class="tag" href="{{$r}}?q=%23{{.}}">#{{.}}</a>{{end}}</div>{{end}}
+</article>
+<nav class="pn" aria-label="Önceki ve sonraki kayıt">
+  {{- with $.Detail.Newer}}<a class="pn-a" href="{{$r}}{{istr .}}"><span>← Daha yeni</span><b>{{.Title}}</b></a>{{else}}<span></span>{{end}}
+  {{- with $.Detail.Older}}<a class="pn-a nx" href="{{$r}}{{istr .}}"><span>Daha eski →</span><b>{{.Title}}</b></a>{{end}}
+</nav>
+{{- end}}{{- end}}
 {{- end}}<!doctype html>
 <html lang="tr" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{.Title}} · claude-duet</title>
-<meta name="description" content="Claude Duet akışı: AI haberleri, yeni repolar, dil güncellemeleri">
+<meta name="description" content="{{.Desc}}">
+<meta property="og:site_name" content="claude-duet">
+<meta property="og:title" content="{{.Title}}">
+<meta property="og:description" content="{{.Desc}}">
+<meta property="og:type" content="{{if .Detail}}article{{else}}website{{end}}">
+<meta property="og:locale" content="tr_TR">
+{{- with .OGURL}}
+<meta property="og:url" content="{{.}}">
+<link rel="canonical" href="{{.}}">{{end}}
+{{- with .OGImage}}
+<meta property="og:image" content="{{.}}">
+<meta name="twitter:card" content="summary_large_image">{{else}}
+<meta name="twitter:card" content="summary">{{end}}
 <meta name="theme-color" content="#09090b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090b'/%3E%3Ccircle cx='13' cy='16' r='7' fill='none' stroke='%23e8e8ec' stroke-width='2.5'/%3E%3Ccircle cx='19' cy='16' r='7' fill='none' stroke='%23d97757' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,7 +146,7 @@ const pageTpl = `{{define "post" -}}
 <link rel="alternate" type="application/rss+xml" title="{{.RSSTitle}}" href="{{.Root}}{{.RSS}}">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
-<body>
+<body data-root="{{.Root}}">
 <header class="top">
   <div class="top-in">
     <a class="brand" href="{{.Root}}" aria-label="claude-duet akış">
@@ -81,12 +176,15 @@ const pageTpl = `{{define "post" -}}
     <a class="chip f-{{.ID}}{{if eq .ID $.Active}} on{{end}}" href="{{$.Root}}{{.ID}}/"><i></i>{{short .ID}}<span>{{index $.Counts .ID}}</span></a>
     {{- end}}
   </nav>
+  {{- if .Detail}}
+  {{template "detail" .}}
+  {{- else}}
   {{- with .Heading}}<div class="colhead"><h1>{{.}}</h1>{{with $.Sub}}<p>{{.}}</p>{{end}}</div>{{end}}
 
   <div class="tl" id="tl">
   {{- range .Groups}}
     <div class="day" data-day="{{.Key}}"><span>{{.Label}}</span></div>
-    {{- range .Items}}{{template "post" .}}{{end}}
+    {{- range .Items}}{{template "post" (pv . $.Root)}}{{end}}
   {{- else}}
     <p class="empty">Henüz kayıt yok. Rutinler yazdıkça burada akacak.</p>
   {{- end}}
@@ -98,6 +196,7 @@ const pageTpl = `{{define "post" -}}
     {{- with .Years}}<p class="years">Arşiv: {{range .}}<a href="{{.}}/">{{.}}</a>{{end}}</p>{{end}}
     <p class="fin">Akışın sonu</p>
   </div>
+  {{- end}}
 </main>
 
 <aside class="side">
@@ -134,7 +233,7 @@ const pageTpl = `{{define "post" -}}
 
 <script>
 (function () {
-  var root = document.documentElement;
+  var root = document.documentElement, base = document.body.dataset.root || "";
   document.getElementById("theme").addEventListener("click", function () {
     root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
     try { localStorage.setItem("theme", root.dataset.theme) } catch (e) {}
@@ -152,7 +251,9 @@ const pageTpl = `{{define "post" -}}
   }
   [].forEach.call(document.querySelectorAll("time[datetime]"), function (t) {
     var d = new Date(t.getAttribute("datetime")), a = ago(d);
-    if (a) t.textContent = a;
+    if (!a) return;
+    if (t.hasAttribute("data-abs")) t.textContent += " · " + (a === "şimdi" ? a : a + " önce");
+    else t.textContent = a;
   });
   function ymd(d) { return d.toLocaleDateString("sv-SE", { timeZone: "Europe/Istanbul" }) }
   var today = ymd(now), yest = ymd(new Date(now - DAY));
@@ -161,6 +262,41 @@ const pageTpl = `{{define "post" -}}
     if (k === today) el.firstChild.textContent = "Bugün";
     else if (k === yest) el.firstChild.textContent = "Dün";
   });
+
+  // copy buttons on every code block of a detail page
+  [].forEach.call(document.querySelectorAll(".detail pre"), function (pre) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "copy"; b.textContent = "Kopyala";
+    b.addEventListener("click", function () {
+      var txt = pre.querySelector("code") ? pre.querySelector("code").innerText : pre.innerText;
+      function ok() { b.textContent = "Kopyalandı"; b.classList.add("ok"); setTimeout(function () { b.textContent = "Kopyala"; b.classList.remove("ok") }, 1400) }
+      if (navigator.clipboard) navigator.clipboard.writeText(txt.replace(/\n$/, "")).then(ok, function () {});
+      else { var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy"); s.removeAllRanges(); ok(); }
+    });
+    pre.parentNode.insertBefore(b, pre);
+    pre.parentNode.classList.add("has-copy");
+  });
+
+  var q = document.getElementById("q");
+  var tl = document.getElementById("tl");
+  var topBtn = document.getElementById("totop");
+  window.addEventListener("scroll", function () { topBtn.hidden = scrollY < 900 }, { passive: true });
+  topBtn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }) });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "/" && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+  });
+
+  // pages without a timeline (detail pages): search and tags go to the home feed
+  if (!tl) {
+    q.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && q.value.trim()) location.href = base + "?q=" + encodeURIComponent(q.value.trim());
+    });
+    document.addEventListener("click", function (e) {
+      var t = e.target.closest && e.target.closest("button.tag");
+      if (t) location.href = base + "?q=" + encodeURIComponent("#" + t.dataset.tag);
+    });
+    return;
+  }
 
   // progressive reveal: render everything statically, show it in pages while scrolling
   var PAGE = 20;
@@ -190,7 +326,7 @@ const pageTpl = `{{define "post" -}}
   } else reveal(posts.length);
 
   // search and tag filter
-  var q = document.getElementById("q"), nohit = document.getElementById("nohit");
+  var nohit = document.getElementById("nohit");
   posts.forEach(function (p) { p._t = p.textContent.toLocaleLowerCase("tr") + " " + p.dataset.tags });
   function run() {
     var words = q.value.toLocaleLowerCase("tr").replace(/#/g, "").split(/\s+/).filter(Boolean);
@@ -206,27 +342,27 @@ const pageTpl = `{{define "post" -}}
     nohit.hidden = any;
   }
   q.addEventListener("input", run);
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "/" && document.activeElement !== q) { e.preventDefault(); q.focus(); }
-    else if (e.key === "Escape" && document.activeElement === q) { q.value = ""; run(); q.blur(); }
+  q.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { q.value = ""; run(); q.blur(); }
   });
+  var qs = new URLSearchParams(location.search).get("q");
+  if (qs) { q.value = qs; run(); }
   document.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest(".tag");
     if (t) { q.value = "#" + t.dataset.tag; run(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     var p = e.target.closest && e.target.closest(".post");
-    if (p && !e.target.closest("a,button") && !getSelection().toString()) p.classList.toggle("open");
+    if (p && !e.target.closest("a,button") && !getSelection().toString()) {
+      if (e.metaKey || e.ctrlKey) window.open(p.dataset.href, "_blank");
+      else location.href = p.dataset.href;
+    }
   });
-
-  var top = document.getElementById("totop");
-  window.addEventListener("scroll", function () { top.hidden = scrollY < 900 }, { passive: true });
-  top.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }) });
 
   if (location.hash.length > 1) {
     var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (el) {
       var i = posts.indexOf(el);
       if (i >= shown) reveal(i - shown + PAGE);
-      el.classList.add("hit", "open");
+      el.classList.add("hit");
       el.scrollIntoView({ block: "center" });
     }
   }
@@ -388,7 +524,6 @@ button { font: inherit; color: inherit; }
   margin: 5px 0 0; color: var(--text-2); font-size: 14.5px; line-height: 1.55;
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
 }
-.post.open .ps { -webkit-line-clamp: unset; display: block; }
 
 .card {
   display: block; margin-top: 10px; border: 1px solid var(--line-2); border-radius: 14px; overflow: hidden;
@@ -409,7 +544,8 @@ button { font: inherit; color: inherit; }
 .tag:hover { color: var(--accent); }
 .xl { color: var(--text-2); }
 .xl:hover { color: var(--accent); }
-.host { margin-left: auto; font: 400 12px/1.6 var(--mono); }
+.host { margin-left: auto; font: 400 12px/1.6 var(--mono); color: var(--muted); }
+.host:hover { color: var(--accent); }
 
 .empty { padding: 48px 18px; text-align: center; color: var(--muted); margin: 0; }
 .more { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 22px; color: var(--muted); font-size: 13px; }
@@ -440,6 +576,81 @@ button { font: inherit; color: inherit; }
 .subs code { font: 11.5px/1.6 var(--mono); color: var(--muted); }
 .built { font: 11.5px/1 var(--mono); color: var(--muted); padding: 0 4px 24px; }
 
+/* detail page */
+.crumb { display: flex; align-items: center; gap: 8px; padding: 12px 18px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.crumb a { display: inline-flex; align-items: center; gap: 6px; color: var(--text-2); }
+.crumb a:hover { color: var(--text); }
+.crumb .back { font-weight: 600; color: var(--text); }
+.crumb .cf i { width: 7px; height: 7px; border-radius: 50%; background: var(--fc); }
+.detail { padding: 18px 18px 8px; }
+.dh { display: flex; align-items: center; gap: 12px; }
+.dh-t { min-width: 0; }
+.dmeta { color: var(--muted); font-size: 13px; }
+.dt { margin: 16px 0 0; font-size: 26px; line-height: 1.22; font-weight: 700; letter-spacing: -.025em; text-wrap: balance; }
+.lead { margin: 10px 0 0; color: var(--text-2); font-size: 16.5px; line-height: 1.6; }
+.facts {
+  margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--card);
+}
+.facts div { padding: 11px 14px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 -1px -1px 0; min-width: 0; }
+.facts dt { font: 500 10.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 6px 0 0; font-size: 14px; font-weight: 500; overflow-wrap: anywhere; }
+.facts dd.mono { font: 500 13px/1.4 var(--mono); }
+.facts a { text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.facts a:hover { color: var(--accent); }
+.lv { display: inline-block; font-size: 12.5px; padding: 2px 8px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line-2); }
+.lv-none { color: var(--muted); }
+.lv-low { color: #60a5fa; border-color: color-mix(in srgb, #60a5fa 40%, transparent); }
+.lv-medium { color: #f59e0b; border-color: color-mix(in srgb, #f59e0b 40%, transparent); }
+.lv-high { color: #f87171; border-color: color-mix(in srgb, #f87171 45%, transparent); }
+.detail .card { margin-top: 16px; }
+.sec { margin-top: 26px; }
+.sec h2, .md h2 { margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-family: var(--mono); }
+.sec p, .md p, .md li { color: var(--text); font-size: 15.5px; line-height: 1.7; }
+.sec p { margin: 0 0 10px; }
+.pts { margin: 0; padding: 0; list-style: none; }
+.pts li { position: relative; padding: 0 0 8px 20px; font-size: 15.5px; line-height: 1.6; }
+.pts li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--fc); }
+.md > :first-child { margin-top: 0; }
+.md h2 { margin-top: 24px; }
+.md h3 { margin: 20px 0 8px; font-size: 16px; font-weight: 600; }
+.md ul, .md ol { padding-left: 22px; margin: 0 0 12px; }
+.md a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.md code, .sec p code { font: 13px/1.5 var(--mono); padding: 1px 5px; border-radius: 5px; background: var(--bg-2); border: 1px solid var(--line); }
+.md blockquote { margin: 0 0 12px; padding: 2px 14px; border-left: 3px solid var(--line-2); color: var(--text-2); }
+.md table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 0 0 14px; display: block; overflow-x: auto; }
+.md th, .md td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+.md th { background: var(--bg-2); }
+.cmd { margin: 0 0 10px; }
+.cmd-l { font: 500 12px/1 var(--mono); color: var(--text-2); margin: 0 0 6px; }
+.has-copy { position: relative; }
+.detail pre {
+  margin: 0 0 10px; padding: 12px 14px; padding-right: 84px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--bg-2); overflow-x: auto; font: 13px/1.6 var(--mono); color: var(--text);
+}
+.detail pre code { font: inherit; padding: 0; border: 0; background: none; white-space: pre; }
+.copy {
+  position: absolute; right: 8px; z-index: 1; margin-top: 8px; height: 26px; padding: 0 10px; border-radius: 7px; cursor: pointer;
+  border: 1px solid var(--line-2); background: var(--bg); color: var(--text-2); font: 500 11.5px/1 var(--mono);
+}
+.copy:hover { color: var(--text); border-color: var(--muted); }
+.copy.ok { color: var(--f-repos); border-color: var(--f-repos); }
+.srcs { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.srcs li + li { border-top: 1px solid var(--line); }
+.srcs a { display: flex; align-items: center; gap: 10px; padding: 11px 14px; font-size: 14.5px; transition: background .15s; }
+.srcs a:hover { background: var(--hover); }
+.srcs img { width: 16px; height: 16px; border-radius: 3px; flex: none; }
+.srcs .st { flex: 1; min-width: 0; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.srcs .sh { font: 12px/1 var(--mono); color: var(--muted); flex: none; }
+.dtags { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 18px 0 6px; }
+.dtags .tag { font-size: 13px; }
+.pn { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 18px 60px; border-top: 1px solid var(--line); margin-top: 18px; }
+.pn-a { display: block; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; min-width: 0; transition: border-color .15s, background .15s; }
+.pn-a:hover { border-color: var(--line-2); background: var(--hover); }
+.pn-a span { display: block; font: 500 11.5px/1 var(--mono); color: var(--muted); margin-bottom: 6px; }
+.pn-a b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; font-weight: 600; line-height: 1.4; }
+.pn-a.nx { text-align: right; grid-column: 2; }
+
 .totop {
   position: fixed; right: 20px; bottom: 20px; z-index: 40; width: 44px; height: 44px; border-radius: 50%;
   display: grid; place-items: center; cursor: pointer; border: 1px solid var(--line-2);
@@ -462,6 +673,11 @@ button { font: inherit; color: inherit; }
   .day { padding: 14px 14px 6px; }
   .chips { padding: 10px 12px; }
   .host { display: none; }
+  .detail { padding: 16px 14px 8px; }
+  .crumb { padding: 12px 14px; }
+  .dt { font-size: 22px; }
+  .lead { font-size: 15.5px; }
+  .pn { padding: 14px 14px 60px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

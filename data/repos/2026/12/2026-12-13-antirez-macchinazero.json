@@ -8,11 +8,34 @@
     {
       "title": "GitHub",
       "url": "https://github.com/antirez/macchinazero"
+    },
+    {
+      "title": "macchinazero.com",
+      "url": "https://macchinazero.com"
     }
   ],
   "tags": [
     "go",
     "redis"
   ],
-  "rank": 5
+  "rank": 5,
+  "repo": {
+    "name": "antirez/macchinazero",
+    "language": "Go",
+    "stars": 81,
+    "license": "MIT",
+    "highlights": [
+      "HTML'i sunucuda Go render ediyor; şablonlar, statik dosyalar ve Lua betikleri tek binary'ye gömülü.",
+      "Tek veritabanı Redis.",
+      "Topluluk takibi ve uzun başlıklarda yeni yanıtları yakalama var; gönderi, oy ve topluluk açmak için streetcred puanı harcanıyor."
+    ],
+    "install": [
+      {
+        "label": "Mac / Linux (Go 1.27.5 ve Redis 6.2+ gerekli)",
+        "cmd": "git clone https://github.com/antirez/macchinazero.git\ncd macchinazero\nmake demo"
+      }
+    ],
+    "compare": "Hacker News ve Lobsters gibi link ve tartışma sitelerine benziyor; farkı İtalyan hacker topluluğuna odaklanması ve paylaşımın streetcred harcamaya bağlı olması. Asıl ilginç tarafı kod tabanı: tek binary ve tek bağımlılık olarak Redis."
+  },
+  "details": "## Demo\n\n`make demo` sonrası `http://127.0.0.1:8080` açılıyor. Terminalde yazan geçici erişim anahtarıyla `operator` olarak giriş yapılıyor. Ctrl+C demoyu durdurup geçici Redis veritabanını siliyor.\n\n`make test` testleri çalıştırıyor, `make build` sunucuyu derliyor. Node.js isteğe bağlı, sadece avatar ve proof-of-work JavaScript testleri için.\n\nKalıcı kurulum, moderasyon ve iç yapı için repodaki `GUIDE.md` var. GitHub'da henüz release yok."
 }

@@ -10,7 +10,7 @@ data/
   ai-news/2026/12/2026-12-13-....json
   repos/2026/12/2026-12-13-egoist-gostash.json
   lang-updates/2026/12/....json
-cmd/build/                           # sitesi üreten Go programı (sadece stdlib)
+cmd/build/                           # siteyi üreten Go programı (stdlib + goldmark)
 scripts/add-item.sh                  # kayıt ekleyip main'e push
 .github/workflows/site.yml           # her push'ta doğrula, derle, Pages'e yayınla
 ```
@@ -41,6 +41,49 @@ Kural: **bir kayıt = bir dosya**, yolu `data/<feed>/<YYYY>/<MM>/<id>.json`. Yen
 | `links` | evet | en az bir `http(s)` link, ilki başlığın linki olur |
 | `tags` | hayır | küçük harfe çevrilir |
 | `rank` | hayır | aynı saatteki kayıtların sırası (1 en üstte) |
+| `details` | hayır | detay sayfasında gösterilen Türkçe Markdown. Ham HTML işlenmez |
+| `news` | hayır | AI haberi için: `points`, `why`, `impact`, `impact_level` |
+| `repo` | hayır | repo için: `name`, `language`, `stars`, `license`, `latest_release`, `release_date`, `highlights`, `install`, `compare` |
+| `advisory` | hayır | dil güncellemesi için: `product`, `version`, `kind`, `severity`, `affected_versions`, `fixed_in`, `cve`, `highlights`, `upgrade` |
+
+`id` bütün akışlarda tekil olmalı, çünkü her kaydın detay sayfası `/i/<id>/` adresinde.
+
+### Detay alanları
+
+Hepsi isteğe bağlı, eski kayıtlar onlarsız da çalışır. Detay sayfası her kayıt için üretilir; ekstra alan yoksa özet ve kaynaklar görünür.
+
+```json
+"news": {
+  "points": ["4-5 maddelik özet"],
+  "why": "Neden önemli, düz metin",
+  "impact": "Go, .NET ya da Next.js işine etkisi",
+  "impact_level": "none | low | medium | high"
+},
+"repo": {
+  "name": "owner/repo",
+  "language": "Go",
+  "stars": 57,
+  "license": "MIT",
+  "latest_release": "v1.2.0",
+  "release_date": "2026-12-04",
+  "highlights": ["öne çıkan özellik"],
+  "install": [{ "label": "Mac / Linux", "cmd": "go install example.com/x@latest" }],
+  "compare": "Benzer araçlardan farkı"
+},
+"advisory": {
+  "product": "Go",
+  "version": "1.25.5",
+  "kind": "security | release | preview | eol",
+  "severity": "low | medium | high | critical",
+  "affected_versions": "< 1.25.5, < 1.24.11",
+  "fixed_in": ["1.25.5", "1.24.11"],
+  "cve": ["CVE-2026-12345", "GHSA-xxxx-xxxx-xxxx"],
+  "highlights": ["net/http: ne düzeldi"],
+  "upgrade": [{ "label": "Go", "cmd": "go install golang.org/dl/go1.25.5@latest" }]
+}
+```
+
+`install` ve `upgrade` komutları detay sayfasında kopyala düğmesiyle çıkar. `cmd` birden çok satır olabilir.
 
 Geçersiz bir kayıt build'i kırar, hata mesajı hangi dosyada neyin yanlış olduğunu söyler.
 
@@ -70,11 +113,12 @@ python3 -m http.server -d _site    # http://localhost:8000
 
 | Yol | İçerik |
 |---|---|
-| `/` | tüm akışlardan son 80 kayıt |
+| `/` | tüm akışlardan son 300 kayıt, tek akış |
 | `/<feed>/` | o akışın son 100 kaydı, altında yıllık arşiv linkleri |
 | `/<feed>/<YYYY>/` | o yılın tamamı |
+| `/i/<id>/` | kaydın detay sayfası |
 | `/feed.xml`, `/<feed>/feed.xml` | RSS 2.0, son 50 kayıt |
-| `/api/items.json`, `/api/<feed>.json` | bütün kayıtlar JSON olarak |
+| `/api/items.json`, `/api/<feed>.json` | bütün kayıtlar JSON olarak, `page` alanında detay sayfası adresi |
 
 Site açık/koyu temayı destekler, sayfa içi arama ve etikete tıklayınca filtreleme vardır.
 

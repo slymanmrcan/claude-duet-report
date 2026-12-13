@@ -53,6 +53,12 @@ type Item struct {
 	Tags    []string `json:"tags,omitempty"`
 	Rank    int      `json:"rank,omitempty"` // optional: order among items with the same date (1 = first)
 
+	// optional detail fields, see detail.go
+	Details  string    `json:"details,omitempty"` // Markdown
+	News     *NewsInfo `json:"news,omitempty"`
+	Repo     *RepoInfo `json:"repo,omitempty"`
+	Advisory *Advisory `json:"advisory,omitempty"`
+
 	t       time.Time
 	hasTime bool
 }
@@ -122,7 +128,7 @@ func loadFeeds(path string) ([]Feed, error) {
 func loadItems(dataDir string, feeds []Feed) ([]*Item, []error) {
 	var items []*Item
 	var errs []error
-	seen := map[string]string{}
+	seen := map[string]string{} // ids are unique across feeds: the detail page lives at /i/<id>/
 	for _, f := range feeds {
 		root := filepath.Join(dataDir, f.ID)
 		if _, err := os.Stat(root); errors.Is(err, fs.ErrNotExist) {
@@ -140,7 +146,7 @@ func loadItems(dataDir string, feeds []Feed) ([]*Item, []error) {
 				errs = append(errs, fmt.Errorf("%s: %w", path, err))
 				return nil
 			}
-			key := it.Feed + "/" + it.ID
+			key := it.ID
 			if prev, ok := seen[key]; ok {
 				errs = append(errs, fmt.Errorf("%s: id %q zaten %s içinde var", path, it.ID, prev))
 				return nil
@@ -242,6 +248,9 @@ func loadItem(feedRoot, path, feedID string) (*Item, error) {
 		}
 	}
 	it.Tags = tags
+	if err := checkExtras(&it); err != nil {
+		return nil, err
+	}
 	return &it, nil
 }
 
@@ -274,12 +283,22 @@ type dayGroup struct {
 	Items []*Item
 }
 
+// postCtx is what the "post" template gets: the item and the page's path to the site root.
+type postCtx struct {
+	It   *Item
+	Root string
+}
+
 type tagCount struct {
 	Tag string
 	N   int
 }
 
 type page struct {
+	Desc     string
+	OGURL    string
+	OGImage  string
+	Detail   *detailView
 	CSSv     string
 	Counts   map[string]int
 	Total    int
@@ -320,6 +339,10 @@ func (b *builder) build() error {
 			return d + " " + it.t.Format("15:04")
 		},
 		"domain": func(it *Item) string { return hostOf(it.Links[0].URL) },
+		"host":   hostOf,
+		"pv":     func(it *Item, root string) postCtx { return postCtx{It: it, Root: root} },
+		"istr":   func(it *Item) string { return "i/" + it.ID + "/" },
+		"lines":  func(s string) []string { return strings.Split(s, "\n") },
 	}).Parse(pageTpl)
 	if err != nil {
 		return err
@@ -334,6 +357,9 @@ func (b *builder) build() error {
 	render := func(rel string, p page) error {
 		p.Feeds, p.Built, p.Counts, p.Total, p.TopTags = b.feeds, built, counts, len(b.items), topTags
 		p.CSSv = cssVersion
+		if p.Desc == "" {
+			p.Desc = "Claude Duet akışı: AI haberleri, yeni repolar, dil güncellemeleri"
+		}
 		var buf bytes.Buffer
 		if err := tpl.Execute(&buf, p); err != nil {
 			return fmt.Errorf("%s: %w", rel, err)
@@ -364,6 +390,38 @@ func (b *builder) build() error {
 	}
 	if err := b.json("api/items.json", b.items); err != nil {
 		return err
+	}
+
+	// one detail page per item; newer / older links stay inside the item's feed
+	byFeed := map[string][]*Item{}
+	for _, it := range b.items {
+		byFeed[it.Feed] = append(byFeed[it.Feed], it)
+	}
+	for _, list := range byFeed {
+		for i, it := range list {
+			var newer, older *Item
+			if i > 0 {
+				newer = list[i-1]
+			}
+			if i+1 < len(list) {
+				older = list[i+1]
+			}
+			d, err := b.detailOf(it, newer, older)
+			if err != nil {
+				return fmt.Errorf("%s: %w", it.ID, err)
+			}
+			p := page{
+				Title: it.Title, Root: "../../", Active: it.Feed, Detail: d,
+				RSS: it.Feed + "/feed.xml", RSSTitle: "Claude Duet: " + b.feedTitle(it.Feed),
+				Desc: d.V.Summary, OGImage: d.V.Preview,
+			}
+			if b.site != "" {
+				p.OGURL = b.site + "/i/" + it.ID + "/"
+			}
+			if err := render("i/"+it.ID+"/index.html", p); err != nil {
+				return err
+			}
+		}
 	}
 
 	for _, f := range b.feeds {
@@ -433,10 +491,11 @@ func (b *builder) json(rel string, items []*Item) error {
 	type out struct {
 		*Item
 		Date string `json:"date"`
+		Page string `json:"page"`
 	}
 	list := make([]out, len(items))
 	for i, it := range items {
-		list[i] = out{Item: it, Date: it.t.Format(time.RFC3339)}
+		list[i] = out{Item: it, Date: it.t.Format(time.RFC3339), Page: b.site + "/i/" + it.ID + "/"}
 	}
 	data, err := json.MarshalIndent(map[string]any{"count": len(list), "items": list}, "", "  ")
 	if err != nil {
@@ -538,9 +597,14 @@ func (b *builder) rss(rel, title, desc, pagePath string, items []*Item) error {
 			fmt.Fprintf(&d, `<a href="%s">%s</a>`, template.HTMLEscapeString(l.URL), template.HTMLEscapeString(l.Title))
 		}
 		d.WriteString("</p>")
+		link := it.Links[0].URL
+		if b.site != "" {
+			link = b.site + "/i/" + it.ID + "/"
+			fmt.Fprintf(&d, `<p><a href="%s">Detay sayfası</a></p>`, template.HTMLEscapeString(link))
+		}
 		ch.Items = append(ch.Items, rssItem{
 			Title:       it.Title,
-			Link:        it.Links[0].URL,
+			Link:        link,
 			Description: d.String(),
 			PubDate:     it.t.Format(time.RFC1123Z),
 			GUID:        rssGUID{Value: "claude-duet:" + it.Feed + ":" + it.ID, PermaLink: "false"},
