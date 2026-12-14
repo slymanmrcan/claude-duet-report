@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-14-nextjs-december-security-release-upcoming",
+  "feed": "lang-updates",
+  "date": "2026-12-14T10:45:00+03:00",
+  "rank": 1,
+  "title": "Next.js 15 Aralık güvenlik sürümü geliyor",
+  "summary": "Next.js 15 Aralık'ta 8 yüksek, 1 orta ve 1 düşük önemli açığı kapatan planlı bir güvenlik sürümü çıkaracak. Yama 16.5.x hattına gelecek, o yüzden 16.5'e geçişi şimdiden test etmek gerekiyor.",
+  "links": [
+    {
+      "title": "Next.js blogu: Upcoming Next.js December Security Release",
+      "url": "https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026"
+    }
+  ],
+  "tags": [
+    "nextjs",
+    "guvenlik",
+    "duyuru"
+  ],
+  "advisory": {
+    "product": "Next.js",
+    "version": "16.5.x (15 Aralık 2026)",
+    "kind": "security",
+    "severity": "high",
+    "highlights": [
+      "8 yüksek, 1 orta ve 1 düşük önemli Next.js açığı kapatılacak.",
+      "Aynı gün Vercel'in Next.js entegrasyonundaki 1 orta önemli açık da yamalanacak.",
+      "Yama 16.5.x hattında gelecek; 16.5.0 2 Aralık'ta çıktı.",
+      "Etkilenen sürümler, CVE'ler ve yükseltme talimatı sürümle birlikte yayınlanacak; minor geçişi test etmek için iki hafta önceden duyuruldu."
+    ],
+    "upgrade": [
+      {
+        "label": "15 Aralık'tan sonra",
+        "cmd": "npm install next@latest"
+      }
+    ]
+  },
+  "details": "Duyuru 1 Aralık 2026'da yayınlandı. Etkilenen sürüm aralığı ve CVE numaraları henüz açıklanmadı; 15 Aralık'ta tam advisory'ler gelecek."
+}

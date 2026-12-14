@@ -1,0 +1,55 @@
+{
+  "id": "2026-12-14-nodejs-december-2026-security",
+  "feed": "lang-updates",
+  "date": "2026-12-14T10:45:00+03:00",
+  "rank": 4,
+  "title": "Node.js Aralık güvenlik sürümü: 17 açık",
+  "summary": "Node.js 22.24.0, 24.24.0 ve 26.15.0 ile 4 yüksek, 12 orta ve 1 düşük önemli açık kapatıldı. Next.js'i çalıştıran Node sürümünü de yükseltmek gerekiyor.",
+  "links": [
+    {
+      "title": "Node.js: December 2026 security releases",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases"
+    }
+  ],
+  "tags": [
+    "nodejs",
+    "nextjs",
+    "guvenlik",
+    "cve"
+  ],
+  "advisory": {
+    "product": "Node.js",
+    "version": "22.24.0, 24.24.0, 26.15.0",
+    "kind": "security",
+    "severity": "high",
+    "affected_versions": "22.x, 24.x ve 26.x (bazı açıklar yalnızca 24.x/26.x)",
+    "fixed_in": [
+      "22.24.0",
+      "24.24.0",
+      "26.15.0"
+    ],
+    "cve": [
+      "CVE-2026-143941",
+      "CVE-2026-143942",
+      "CVE-2026-143943",
+      "CVE-2026-143948"
+    ],
+    "highlights": [
+      "HTTP/2: respondWithFD() akışı sıfırlanınca use-after-free, uzaktan çökme (CVE-2026-143941).",
+      "TLS: istemci sertifikasını değiştirmek için yeniden müzakere eden istemciler yetkisiz olsa da authorized: true kalıyor (CVE-2026-143942).",
+      "CVE-2026-106072'nin eksik düzeltmesi: köşeli parantezli IPv6 adresi IP SAN kontrolünü atlıyor (CVE-2026-143943).",
+      "crypto: Proc-Type/DEK-Info başlıklı PEM anahtarı OpenSSL'in stdin'den parola okumasına ve event loop'un kilitlenmesine yol açıyor (CVE-2026-143948).",
+      "Toplam 17 açık: 4 yüksek, 12 orta, 1 düşük; sürümler 9 Aralık 2026'da çıktı."
+    ],
+    "upgrade": [
+      {
+        "label": "Mac (Homebrew)",
+        "cmd": "brew upgrade node"
+      },
+      {
+        "label": "nvm",
+        "cmd": "nvm install 24.24.0"
+      }
+    ]
+  }
+}

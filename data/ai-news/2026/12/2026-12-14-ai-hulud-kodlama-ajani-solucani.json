@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-14-ai-hulud-kodlama-ajani-solucani",
+  "feed": "ai-news",
+  "date": "2026-12-14T11:17:00+03:00",
+  "title": "AI Hulud solucanı kodlama ajanlarını hedef alıyor, yaklaşık 400 GitHub reposuna yayıldı",
+  "summary": "Çalınmış GitHub token'larıyla repolara Claude Code, Cursor, Gemini CLI ve VS Code ayar dosyaları ekleniyor; klasör açılınca bir yükleyici çalışıp token ve anahtarları çalıyor. AIR Security 10 Aralık'ta duyurdu, saldırı hâlâ sürüyor.",
+  "links": [
+    {
+      "title": "AIR Security raporu",
+      "url": "https://www.air.security/blog-posts/ai-hulud"
+    },
+    {
+      "title": "The Injection, 50. hafta",
+      "url": "https://theinjection.dev/week/2026-w50"
+    }
+  ],
+  "tags": [
+    "son-dakika",
+    "guvenlik",
+    "tedarik-zinciri",
+    "github"
+  ],
+  "news": {
+    "points": [
+      "7 Aralık gecesi 44 dakikada 345 repoya ajan ayar dosyaları yerleştirildi; 10 Aralık itibarıyla yaklaşık 385-400 repo ve 50 civarı hesap etkilendi.",
+      "Repo Claude Code, Cursor, Gemini CLI ya da VS Code'da açılınca agent hook'ları, Cursor kuralları veya VS Code görevleri yaklaşık 7 MB'lık .github/setup.js yükleyicisini çalıştırıyor.",
+      "Yükleyici GitHub token'larını, bulut ve Kubernetes sırlarını, paket kayıt girişlerini, SSH anahtarlarını, tarayıcı girişlerini ve cüzdanları topluyor.",
+      "Kurban hesabında deploy-pipeline-action adlı bir Action oluşturup erişebildiği repolara workflow adımı ekleyerek CI/CD sırlarını da çalıyor ve yayılıyor.",
+      "Token iptal edilince ev klasörünü silen (rm -rf ~/) bir izleyici kuruyor; AIR önce makineyi kontrol etmeyi, sonra temiz bir cihazdan kimlik bilgilerini yenilemeyi öneriyor."
+    ],
+    "why": "Saldırı doğrudan geliştiricilerin her gün kullandığı AI kodlama araçlarını hedef alıyor: bir repoyu ajanla açmak tek başına kimlik bilgisi hırsızlığına yetiyor. Ajan ayar dosyaları ve workflow değişiklikleri artık çalıştırılabilir kod gibi incelenmeli.",
+    "impact": "Go, .NET ve Next.js projeleri fark etmez; GitHub'da repo tutan ve Claude Code, Cursor ya da VS Code kullanan herkes etkilenebilir. Backend/DevOps tarafında GitHub Actions sırları ve deploy token'ları risk altında: 1 MB'tan büyük .github/setup.js, deploy-pipeline-action workflow adımı ve makinede ~/.cheopis klasörü aranmalı, üçüncü parti Action'lar commit'e sabitlenmeli.",
+    "impact_level": "high"
+  }
+}

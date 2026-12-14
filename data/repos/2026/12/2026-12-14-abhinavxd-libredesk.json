@@ -1,0 +1,45 @@
+{
+  "id": "2026-12-14-abhinavxd-libredesk",
+  "feed": "repos",
+  "date": "2026-12-14T19:23:00+03:00",
+  "rank": 4,
+  "title": "abhinavxd/libredesk",
+  "summary": "Mail, canlı sohbet ve WhatsApp'ı tek gelen kutusunda toplayan, tek binary olarak dağıtılan self-hosted müşteri destek yazılımı. Intercom ve Zendesk'e açık kaynak alternatif.",
+  "links": [
+    {
+      "title": "GitHub: abhinavxd/libredesk",
+      "url": "https://github.com/abhinavxd/libredesk"
+    },
+    {
+      "title": "libredesk.io",
+      "url": "https://libredesk.io"
+    }
+  ],
+  "tags": [
+    "go",
+    "self-hosted",
+    "postgresql",
+    "docker",
+    "helpdesk"
+  ],
+  "repo": {
+    "name": "abhinavxd/libredesk",
+    "language": "Go",
+    "stars": 4600,
+    "license": "AGPL-3.0",
+    "highlights": [
+      "Mail, canlı sohbet widget'ı ve WhatsApp (Meta Cloud API) tek ortak gelen kutusunda.",
+      "Aranabilir, çok dilli yardım merkezi ve bilgi tabanından cevap veren AI asistanı.",
+      "Otomasyonlar, makrolar, kapasiteye göre otomatik atama, SLA takibi, CSAT ve raporlar.",
+      "Aksiyon bazlı rol yetkileri, Google/Microsoft/OIDC ile SSO, aktivite logu, API ve webhook."
+    ],
+    "install": [
+      {
+        "label": "Docker Compose",
+        "cmd": "curl -LO https://github.com/abhinavxd/libredesk/raw/main/docker-compose.yml\ncurl -LO https://github.com/abhinavxd/libredesk/raw/main/config.sample.toml\ncp config.sample.toml config.toml\ndocker compose up -d\ndocker exec -it libredesk_app ./libredesk --set-system-user-password"
+      }
+    ],
+    "compare": "Tek Go binary'si ve PostgreSQL ile geliyor; Intercom ve Zendesk gibi barındırılan servislerin aksine kendi sunucunda çalışıyor."
+  },
+  "details": "Binary ile kurulumda önce ./libredesk --install PostgreSQL veritabanını hazırlıyor. config.toml'u çalıştırmadan önce düzenlemek gerekiyor. Lisans AGPL-3.0: değiştirip ağ üzerinden sunarsan kaynak kodunu paylaşman gerekir."
+}

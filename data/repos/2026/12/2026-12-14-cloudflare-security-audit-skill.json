@@ -1,0 +1,50 @@
+{
+  "id": "2026-12-14-cloudflare-security-audit-skill",
+  "feed": "repos",
+  "date": "2026-12-14T19:23:00+03:00",
+  "rank": 1,
+  "title": "cloudflare/security-audit-skill",
+  "summary": "Coding agent'ı güvenlik denetçisine çeviren skill: tüm kod tabanını denetliyor, CI'da her değişikliği bu denetime göre inceliyor. Cloudflare'in açık bulma altyapısının çıkış noktası.",
+  "links": [
+    {
+      "title": "GitHub: cloudflare/security-audit-skill",
+      "url": "https://github.com/cloudflare/security-audit-skill"
+    },
+    {
+      "title": "Cloudflare blogu: Build your own vulnerability harness",
+      "url": "https://blog.cloudflare.com/build-your-own-vulnerability-harness"
+    }
+  ],
+  "tags": [
+    "ai",
+    "coding-agent",
+    "security",
+    "skill",
+    "ci"
+  ],
+  "repo": {
+    "name": "cloudflare/security-audit-skill",
+    "language": "JavaScript",
+    "stars": 87300,
+    "license": "MIT",
+    "highlights": [
+      "Tüm repoyu denetliyor; her bulgu için saldırı yolu, etkisi, düzeltmesi ve ikinci bağımsız bir kontrolün kararı veriliyor.",
+      "Diff inceleme modu: CI'da her değişikliği önceki denetimin sonucuna göre inceliyor.",
+      "Altı fazlı derin mod: izole ajanlarla bulguları sandbox'ta yeniden üretiyor.",
+      "OpenCode, Claude Code, Codex ve Pi ile çalışıyor; scriptleri yalnızca Node 18+ ve git istiyor.",
+      "Orta boy bir repoda tam denetim medium effort'ta yaklaşık 1-2,5 saat ve 17-51 dolar sürüyor."
+    ],
+    "install": [
+      {
+        "label": "Klonla",
+        "cmd": "git clone https://github.com/cloudflare/security-audit-skill.git ~/src/security-audit-skill"
+      },
+      {
+        "label": "Claude Code'a kopyala",
+        "cmd": "SKILLS=~/.claude/skills\nmkdir -p \"$SKILLS\"\nrm -rf \"${SKILLS:?}/security-audit\" && cp -rL ~/src/security-audit-skill/skills/security-audit \"$SKILLS/security-audit\"\nls \"$SKILLS/security-audit/SKILL.md\""
+      }
+    ],
+    "compare": "Statik tarayıcılar gibi kural eşleştirmiyor; kodu bir ajan okuyup saldırı yolunu çıkarıyor ve ikinci bir ajan doğruluyor. Karşılığında yavaş ve token maliyeti yüksek."
+  },
+  "details": "README ajanı tek kullanımlık bir container ya da VM içinde çalıştırmayı öneriyor: repo salt okunur bağlansın, tek bir yazılabilir çıktı klasörü olsun, ağ sadece model sağlayıcıya açık kalsın, ev klasörü bağlanmasın. Ajanı denetlenen reponun **dışında** başlatın, yoksa reponun kendi ajan ayarlarını yükler.\n\nBulgular kodu okumaya dayanan güçlü ipuçları, kanıt değil; varsayılan denetim kod çalıştırmıyor. İki çalıştırma farklı açıklar bulabiliyor."
+}

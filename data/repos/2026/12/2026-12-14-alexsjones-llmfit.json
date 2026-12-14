@@ -1,0 +1,49 @@
+{
+  "id": "2026-12-14-alexsjones-llmfit",
+  "feed": "repos",
+  "date": "2026-12-14T19:23:00+03:00",
+  "rank": 3,
+  "title": "AlexsJones/llmfit",
+  "summary": "Donanımını algılayıp hangi yerel LLM'in RAM, CPU ve GPU'na sığacağını ve ne hızda çalışacağını tahmin eden terminal aracı. Apple Silicon destekli, TUI ve web paneli var.",
+  "links": [
+    {
+      "title": "GitHub: AlexsJones/llmfit",
+      "url": "https://github.com/AlexsJones/llmfit"
+    }
+  ],
+  "tags": [
+    "ai",
+    "local-llm",
+    "cli",
+    "tui",
+    "rust"
+  ],
+  "repo": {
+    "name": "AlexsJones/llmfit",
+    "language": "Rust",
+    "license": "MIT",
+    "latest_release": "1.1.26",
+    "release_date": "2026-12-14",
+    "highlights": [
+      "CPU, RAM, GPU, VRAM ve birleşik belleği algılıyor (NVIDIA CUDA, Apple Silicon, AMD ROCm, Intel OneAPI).",
+      "Parametre sayısı, context uzunluğu ve quantization (GGUF, AWQ, GPTQ, EXL2) üzerinden bellek ihtiyacını ve token/s hızını tahmin ediyor.",
+      "Varsayılan TUI, klasik CLI modu ve web paneli var; /api/v1/system ve /api/v1/models REST uçları sunuyor.",
+      "Ollama, llama.cpp, MLX, Docker Model Runner ve LM Studio ile çalışıyor; çoklu GPU ve MoE destekli."
+    ],
+    "install": [
+      {
+        "label": "Mac / Linux (Homebrew)",
+        "cmd": "brew install llmfit"
+      },
+      {
+        "label": "Hızlı kurulum",
+        "cmd": "curl -fsSL https://llmfit.axjns.dev/install.sh | sh"
+      },
+      {
+        "label": "Docker (TUI)",
+        "cmd": "docker run -it --rm ghcr.io/alexsjones/llmfit --tui"
+      }
+    ],
+    "compare": "Model listesi elle karşılaştırmak yerine makineyi ölçüp her modeli kalite, hız, sığma ve context açısından puanlıyor; çalıştırmayı değil seçmeyi çözüyor."
+  }
+}

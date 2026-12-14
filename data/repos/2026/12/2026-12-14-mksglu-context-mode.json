@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-14-mksglu-context-mode",
+  "feed": "repos",
+  "date": "2026-12-14T19:23:00+03:00",
+  "rank": 2,
+  "title": "mksglu/context-mode",
+  "summary": "Coding agent'ların tool çıktısını yerel sandbox'ta tutup context'e sadece gereken kısmı veren eklenti; SQLite tabanlı arama ve oturum hafızası. 11 ajanla çalışıyor.",
+  "links": [
+    {
+      "title": "GitHub: mksglu/context-mode",
+      "url": "https://github.com/mksglu/context-mode"
+    }
+  ],
+  "tags": [
+    "ai",
+    "coding-agent",
+    "mcp",
+    "context",
+    "claude-code"
+  ],
+  "repo": {
+    "name": "mksglu/context-mode",
+    "language": "JavaScript",
+    "stars": 39600,
+    "license": "Elastic License 2.0",
+    "highlights": [
+      "Dosya okuma, komut ve sayfa çıktıları yerel sandbox'ta çalışıyor, tam çıktı projeye özel SQLite indeksinde (~/.context-mode) kalıyor.",
+      "README'deki ölçümde 10 KB üstü çıktılarda context'e giren yanıt medyan %99,4 daha küçük.",
+      "Code Mode: ajan veriyi okumak yerine kısa bir script yazıyor, sadece script'in çıktısı context'e giriyor.",
+      "Telemetri yok, kurulumdan sonra çevrimdışı çalışıyor.",
+      "Claude Code, Codex, Gemini CLI, Qwen Code, OpenCode, Copilot CLI, VS Code dahil 11 ajan için kurulum var."
+    ],
+    "install": [
+      {
+        "label": "Claude Code",
+        "cmd": "claude plugin marketplace add mksglu/context-mode\nclaude plugin install context-mode@context-mode"
+      },
+      {
+        "label": "Gemini CLI",
+        "cmd": "gemini extensions install https://github.com/mksglu/context-mode"
+      }
+    ],
+    "compare": "Context sıkıştırma ya da özetleme yerine çıktıyı hiç context'e sokmadan yerel indekste tutuyor ve ajana sorduğu parçayı veriyor."
+  },
+  "details": "Node 24.15.0 veya üstü gerekiyor. Lisans açık kaynak değil, source-available (ELv2): işte de ücretsiz kullanılabiliyor ama lisans bazı kullanımları sahibine ayırıyor. Barındırılan **Context Mode Gateway** ayrı, abonelikli bir servis; eklentinin kendisi yerel ve ücretsiz."
+}

@@ -1,0 +1,57 @@
+{
+  "id": "2026-12-14-go-1-27-5-security",
+  "feed": "lang-updates",
+  "date": "2026-12-14T10:45:00+03:00",
+  "rank": 2,
+  "title": "Go 1.27.5 ve 1.26.12: 6 güvenlik düzeltmesi",
+  "summary": "Go 1.27.5 ve 1.26.12 çıktı; net/http, encoding/json, mime/multipart ve httputil'deki 6 açığı kapatıyor. HTTP servisi ya da ReverseProxy çalıştıran her Go projesi yükseltmeli.",
+  "links": [
+    {
+      "title": "oss-security: Go 1.27.5 ve 1.26.12 duyurusu",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/08/7"
+    }
+  ],
+  "tags": [
+    "go",
+    "guvenlik",
+    "cve"
+  ],
+  "advisory": {
+    "product": "Go",
+    "version": "1.27.5, 1.26.12",
+    "kind": "security",
+    "fixed_in": [
+      "1.27.5",
+      "1.26.12"
+    ],
+    "cve": [
+      "CVE-2026-97053",
+      "CVE-2026-97044",
+      "CVE-2026-97050",
+      "CVE-2026-97049",
+      "CVE-2026-97048",
+      "CVE-2026-97047"
+    ],
+    "highlights": [
+      "net/http: proxy bağlantısı hedef host adresiyle havuzlandığı için HTTPS proxy bazı durumlarda isteklerin içeriğini görebiliyordu (CVE-2026-97053).",
+      "net/http: IDNA dönüşümü DNS etiket uzunluğunu sınırlamıyordu, uzun geçersiz host adları CPU yakabiliyordu (CVE-2026-97044).",
+      "encoding/json: kötü niyetli girdi çok sayıda hata değeri üretip orantısız CPU ve bellek harcatabiliyordu (CVE-2026-97050).",
+      "mime/multipart ve net/http: uzun Content-Disposition başlıkları ve RFC 2231 devam parametreleri aşırı bellek ayırmaya yol açabiliyordu (CVE-2026-97049, CVE-2026-97048).",
+      "net/http/httputil: çok sayıda trailer gönderen bir backend ReverseProxy'de aşırı CPU kullanımına yol açabiliyordu (CVE-2026-97047)."
+    ],
+    "upgrade": [
+      {
+        "label": "Mac (Homebrew)",
+        "cmd": "brew upgrade go"
+      },
+      {
+        "label": "Go sürüm aracı",
+        "cmd": "go install golang.org/dl/go1.27.5@latest && go1.27.5 download"
+      },
+      {
+        "label": "go.mod toolchain",
+        "cmd": "go get toolchain@go1.27.5"
+      }
+    ]
+  }
+}

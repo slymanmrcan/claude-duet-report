@@ -1,0 +1,58 @@
+{
+  "id": "2026-12-14-dotnet-december-2026-servicing",
+  "feed": "lang-updates",
+  "date": "2026-12-14T10:45:00+03:00",
+  "rank": 3,
+  "title": ".NET 10.0.16 ve 11.0.1: 26 CVE",
+  "summary": "Aralık servis güncellemesi .NET 10.0.16 ve 11.0.1 ile 26 CVE'yi kapatıyor, 15'i ASP.NET Core'da. .NET 8 ve 9 10 Kasım'da destekten çıktı, onlara yama gelmiyor.",
+  "links": [
+    {
+      "title": ".NET Blog: December 2026 servicing updates",
+      "url": "https://devblogs.microsoft.com/dotnet/dotnet-and-dotnet-framework-december-2026-servicing-updates/"
+    }
+  ],
+  "tags": [
+    "dotnet",
+    "aspnetcore",
+    "guvenlik",
+    "cve",
+    "eol"
+  ],
+  "advisory": {
+    "product": ".NET",
+    "version": "10.0.16, 11.0.1",
+    "kind": "security",
+    "affected_versions": ".NET 10 ve .NET 11 (bazı açıklar yalnızca birinde)",
+    "fixed_in": [
+      "10.0.16",
+      "11.0.1"
+    ],
+    "cve": [
+      "CVE-2026-133293",
+      "CVE-2026-135352",
+      "CVE-2026-139922",
+      "CVE-2026-136567",
+      "CVE-2026-133290",
+      "CVE-2026-133284",
+      "CVE-2026-133301"
+    ],
+    "highlights": [
+      "Toplam 26 CVE, 15'i ASP.NET Core'da; çoğu DoS, biri yetki yükseltme (CVE-2026-133290).",
+      "Uzaktan kod çalıştırma: .NET (CVE-2026-133293) ve Microsoft QUIC (CVE-2026-135352, CVE-2026-139922).",
+      "NuGet istemcisinde RCE, yalnızca .NET 10 SDK (CVE-2026-136567).",
+      "İki güvenlik özelliği atlatma açığı (CVE-2026-133284, CVE-2026-133301).",
+      ".NET 8 ve .NET 9 10 Kasım 2026'da destekten çıktı; Microsoft hemen .NET 10 ya da 11'e geçmeyi öneriyor."
+    ],
+    "upgrade": [
+      {
+        "label": "Docker imajını yenile",
+        "cmd": "docker pull mcr.microsoft.com/dotnet/aspnet:10.0"
+      },
+      {
+        "label": "Yüklü sürümleri kontrol et",
+        "cmd": "dotnet --list-runtimes && dotnet --list-sdks"
+      }
+    ]
+  },
+  "details": "Blog yazısı açıklar için önem derecesi vermiyor. Listede burada sayılmayan 19 CVE daha var; tam tablo kaynak yazıda."
+}
