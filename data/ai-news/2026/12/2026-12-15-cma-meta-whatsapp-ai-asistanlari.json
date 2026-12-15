@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-15-cma-meta-whatsapp-ai-asistanlari",
+  "feed": "ai-news",
+  "date": "2026-12-15T11:17:00+03:00",
+  "title": "İngiltere'nin rekabet kurumu CMA, Meta'ya rakip AI asistanlarını WhatsApp'ta tutmasını emretti",
+  "summary": "CMA 14 Aralık'ta ara tedbir kararı verdi: soruşturma sürerken rakip AI asistanları WhatsApp'ta 8 Aralık'taki koşullarla, ücretler dahil, çalışmaya devam edecek. Meta karara itiraz ediyor.",
+  "links": [
+    {
+      "title": "CMA dava sayfası",
+      "url": "https://www.gov.uk/cma-cases/suspected-abuse-of-a-dominant-position-by-meta-in-relation-to-its-treatment-of-third-party-ai-assistants-and-agents-on-its-whatsapp-platform-in-the-uk"
+    },
+    {
+      "title": "The Next Web",
+      "url": "https://thenextweb.com/news/cma-orders-meta-whatsapp-rival-ai-agents-interim-measures"
+    }
+  ],
+  "tags": [
+    "son-dakika",
+    "regulasyon",
+    "meta",
+    "whatsapp"
+  ],
+  "news": {
+    "points": [
+      "CMA soruşturmayı 9 Aralık'ta açtı, ara tedbir kararını 14 Aralık'ta verdi.",
+      "Meta, rakip AI asistanlarının İngiltere'deki WhatsApp kullanıcılarına mesaj gönderebilmesine, WhatsApp Business Platform'daki diğer işletmelere 8 Aralık'ta uygulanan koşullardan, ücretler dahil, daha kötü olmayan şartlarla izin vermek zorunda.",
+      "Meta kendi asistanı Muse'u 23 Kasım'da İngiltere'de açmıştı; 14 Aralık'ta Avrupa, Brezilya ve Türkiye dışındaki çoğu ülkede kişisel AI asistanlarını WhatsApp'tan çıkarmaya başladı.",
+      "Tedbirin bitiş tarihi yok; CMA koşullar değişirse değiştirebileceğini söylüyor. Avrupa Komisyonu da haziranda benzer bir ara karar vermişti.",
+      "Meta, CMA'nın müdahalesi için bir neden olmadığını söylüyor."
+    ],
+    "why": "Büyük bir platformun kendi AI asistanını öne çıkarırken rakipleri dışlamasına regülatörün hızla müdahale ettiği bir örnek.",
+    "impact": "Go, .NET ve Next.js işine doğrudan etkisi yok. WhatsApp Business API üzerinden AI asistanı kurmayı düşünüyorsan, Türkiye kaldırma kapsamı dışında tutulduğu için şimdilik değişiklik yok.",
+    "impact_level": "none"
+  }
+}

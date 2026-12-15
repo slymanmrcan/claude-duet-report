@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-15-openai-skydive-gemini-agent",
+  "feed": "ai-news",
+  "date": "2026-12-15T08:48:00+03:00",
+  "rank": 2,
+  "title": "OpenAI Skydive ve Google Gemini Agent aynı gün çıktı",
+  "summary": "OpenAI'ın Skydive'ı Mac'te ekranı görüp masaüstü uygulamalarını kullanıyor; Google'ın Gemini Agent'ı ücretsiz oldu ve önce ABD, Kanada, Avustralya ve Güney Kore'de açıldı. İkisi de 14 Aralık'ta duyuruldu.",
+  "links": [
+    {
+      "title": "Gotrade haberi",
+      "url": "https://www.heygotrade.com/en/news/ai-agents-openai-skydive-google-gemini-agent/"
+    }
+  ],
+  "tags": [
+    "model",
+    "ajan",
+    "openai",
+    "google"
+  ],
+  "news": {
+    "points": [
+      "Skydive, ChatGPT'nin macOS masaüstü uygulamasında; yazılı ya da sesli isteği ekrana bakıp tıklayarak ve yazarak yerine getiriyor. Windows desteği planlı, tarihi yok.",
+      "Skydive için ayrı ücret yok, ChatGPT ve Codex kullanım limitlerinden düşüyor; önce AEA, İngiltere ve İsviçre dışındaki Pro kullanıcılarına ve tüm Business Premium kullanıcılarına açıldı.",
+      "OpenAI, Skydive'ın ChatGPT'nin önceki bilgisayar kullanımından 10 kat hızlı olduğunu söylüyor; bu kendi rakamı.",
+      "Gemini Agent, Gemini uygulamasında yeni Agent sekmesinde: sabah mail, görev ve takvim özeti veriyor, Google ve üçüncü parti servislerde iş yapabiliyor, kayıtlı Google Pay kartıyla ödeme bile yapabiliyor.",
+      "Bireysel Gemini Agent ücretsiz; iş tarafında dağıtım 9 Aralık'ta başladı."
+    ],
+    "why": "Büyük iki lab aynı gün masaüstü ve hesap üzerinde iş yapan ajanları genel kullanıma açtı; bilgisayar kullanan ajanlar artık deneme değil ürün.",
+    "impact": "Go, .NET ve Next.js işine doğrudan etkisi yok.",
+    "impact_level": "none"
+  }
+}

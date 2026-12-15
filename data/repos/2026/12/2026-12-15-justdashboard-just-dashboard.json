@@ -1,0 +1,47 @@
+{
+  "id": "2026-12-15-justdashboard-just-dashboard",
+  "feed": "repos",
+  "date": "2026-12-15T19:23:00+03:00",
+  "rank": 2,
+  "title": "JustDashboard/Just-Dashboard",
+  "summary": "Tek Linux sunucu için self-hosted kontrol paneli: deploy, Docker, veritabanları, ağ, proxy ve sertifikalar, web terminal bir arada. Paneli açan herkes root yetkisinde, bu yüzden Tailscale ya da SSH tüneli arkasında çalışıyor.",
+  "links": [
+    {
+      "title": "GitHub: JustDashboard/Just-Dashboard",
+      "url": "https://github.com/JustDashboard/Just-Dashboard"
+    },
+    {
+      "title": "Güvenlik notları (SECURITY.md)",
+      "url": "https://github.com/JustDashboard/Just-Dashboard/blob/main/SECURITY.md"
+    }
+  ],
+  "tags": [
+    "go",
+    "nextjs",
+    "self-hosted",
+    "docker",
+    "devops"
+  ],
+  "repo": {
+    "name": "JustDashboard/Just-Dashboard",
+    "language": "Go",
+    "stars": 13,
+    "license": "AGPL-3.0",
+    "latest_release": "0.9.21",
+    "highlights": [
+      "Uygulama deploy'u, container ve veritabanı yönetimi, ağ, proxy ve sertifikalar tek panelde.",
+      "Tarayıcıda gerçek terminal, dosyalar ve Git.",
+      "Kurulum sorusu: varsayılan Tailscale (sunucu internete görünmez) ya da sadece loopback'te SSH tüneli.",
+      "Bütün özellikler ücretsiz; bulut hesabı, AI modeli ya da API anahtarı istemiyor.",
+      "Backend Go, frontend Next.js."
+    ],
+    "install": [
+      {
+        "label": "Linux sunucu (root gerekli)",
+        "cmd": "git clone --depth 1 --single-branch --branch main https://github.com/JustDashboard/Just-Dashboard.git\ncd Just-Dashboard && sudo ./install.sh"
+      }
+    ],
+    "compare": "Çoklu sunucu, bulut hesabı ya da ücretli plan istemiyor; tek makineye odaklanıp deploy, Docker, ağ ve terminali aynı panelde topluyor."
+  },
+  "details": "SECURITY.md açıkça söylüyor: panel **root eşdeğeri**, geçerli oturumu olan herkes sunucuda root. İnternete açma; Tailscale ya da SSH tüneli arkasında tut. Kurulum 2 GB bellek + 2 GB swap (ya da 3 GB bellek) ve 10 GB disk istiyor. Sürüm etiketleri henüz imzalı değil."
+}

@@ -1,0 +1,51 @@
+{
+  "id": "2026-12-15-gradiated-grad",
+  "feed": "repos",
+  "date": "2026-12-15T19:23:00+03:00",
+  "rank": 1,
+  "title": "Gradiated/grad",
+  "summary": "Kendi üretim verinden küçük, tek işe özel modeller eğitmek için açık kaynak post-training aracı. CLI ve hazır tariflerle geliyor, yerelde ya da Kubernetes'te self-host edilebiliyor; henüz beta.",
+  "links": [
+    {
+      "title": "GitHub: Gradiated/grad",
+      "url": "https://github.com/Gradiated/grad"
+    }
+  ],
+  "tags": [
+    "ai",
+    "llm",
+    "fine-tuning",
+    "rust",
+    "self-hosted"
+  ],
+  "repo": {
+    "name": "Gradiated/grad",
+    "language": "Rust",
+    "stars": 848,
+    "license": "MIT",
+    "latest_release": "grad-cli 0.4.2",
+    "release_date": "2026-12-14",
+    "highlights": [
+      "Üretim kayıtlarından 100M-27B parametrelik küçük modeller eğitip deploy etmek için CLI.",
+      "Model yönlendirme, güvenlik sınıflandırıcı, karar modeli ve embedding gibi işler için hazır tarifler.",
+      "grad local up ile tüm stack yerelde açılıyor; GPU olmadan küçük test modelleriyle denenebiliyor.",
+      "Self-host için Postgres, S3 ve Redis yeterli; Kubernetes rehberi var.",
+      "Python, TypeScript, Go ve Rust SDK'ları var."
+    ],
+    "install": [
+      {
+        "label": "Mac / Linux (Homebrew)",
+        "cmd": "brew install gradiated/tap/grad"
+      },
+      {
+        "label": "Cargo",
+        "cmd": "cargo install --locked grad-cli@0.4.2"
+      },
+      {
+        "label": "Yerel stack",
+        "cmd": "grad local up"
+      }
+    ],
+    "compare": "Frontier modeli API'den çağırmak yerine işe özel küçük bir model eğitip kendi altyapında çalıştırmayı hedefliyor; README bunun 100-1000 kat daha ucuz olabileceğini söylüyor."
+  }
+}

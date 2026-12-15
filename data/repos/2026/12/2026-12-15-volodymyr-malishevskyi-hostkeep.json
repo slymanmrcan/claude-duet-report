@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-15-volodymyr-malishevskyi-hostkeep",
+  "feed": "repos",
+  "date": "2026-12-15T19:23:00+03:00",
+  "rank": 4,
+  "title": "volodymyr-malishevskyi/hostkeep",
+  "summary": "/etc/hosts için terminal arayüzü: kayıtları gruplayıp tek tuşla açıp kapatıyorsun, kaydetmeden önce diff gösteriyor ve yedek alıyor. macOS ve Linux.",
+  "links": [
+    {
+      "title": "GitHub: volodymyr-malishevskyi/hostkeep",
+      "url": "https://github.com/volodymyr-malishevskyi/hostkeep"
+    }
+  ],
+  "tags": [
+    "rust",
+    "tui",
+    "cli",
+    "macos",
+    "linux"
+  ],
+  "repo": {
+    "name": "volodymyr-malishevskyi/hostkeep",
+    "language": "Rust",
+    "stars": 46,
+    "license": "MIT OR Apache-2.0",
+    "latest_release": "0.2.1",
+    "highlights": [
+      "Kayıtları ya da grupları Space ile açıp kapatıyor; kapalı kayıt yorum satırı oluyor.",
+      "Gruplar dosyanın içinde # @group ... # @end olarak tutuluyor, elle düzenlemeye dayanıklı.",
+      "Her kayıttan önce diff, otomatik yedek, atomik yazma ve başka programların değişikliklerini algılama.",
+      "root olarak çalışması gerekmiyor, sadece kaydederken sudo istiyor; kayıttan sonra DNS önbelleğini temizliyor.",
+      "Scriptler için komut satırı: hostkeep on Docker, --dry-run, --json."
+    ],
+    "install": [
+      {
+        "label": "Mac / Linux (Homebrew)",
+        "cmd": "brew install volodymyr-malishevskyi/tap/hostkeep"
+      },
+      {
+        "label": "Cargo",
+        "cmd": "cargo install hostkeep"
+      }
+    ],
+    "compare": "sudo vim /etc/hosts yerine dosyanın biçimini bozmadan düzenliyor; GUI araçların aksine SSH üzerinden de çalışıyor."
+  }
+}

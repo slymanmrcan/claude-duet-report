@@ -1,0 +1,43 @@
+{
+  "id": "2026-12-15-maroshim-lionsql",
+  "feed": "repos",
+  "date": "2026-12-15T19:23:00+03:00",
+  "rank": 3,
+  "title": "MaroShim/LionSQL",
+  "summary": "Hem PostgreSQL hem SQL Server (TDS) protokolü konuşan, T-SQL ve stored procedure çalıştıran tek binary'lik gömülü veritabanı. .NET + Postgres karışık projelerde denemelik.",
+  "links": [
+    {
+      "title": "GitHub: MaroShim/LionSQL",
+      "url": "https://github.com/MaroShim/LionSQL"
+    }
+  ],
+  "tags": [
+    "go",
+    "database",
+    "postgresql",
+    "sqlserver",
+    "dotnet"
+  ],
+  "repo": {
+    "name": "MaroShim/LionSQL",
+    "language": "Go",
+    "stars": 14,
+    "license": "GPL-3.0",
+    "latest_release": "v0.97.0",
+    "highlights": [
+      "PostgreSQL v3 protokolü (5433) ve SQL Server TDS protokolü (1433) aynı anda; psql, DBeaver, SSMS ve sqlcmd ile bağlanılıyor.",
+      "Stored procedure, fonksiyon, trigger, TRY...CATCH ve cursor dahil T-SQL desteği.",
+      "PG ve T-SQL söz dizimini aynı motorda birleştiriyor; README uygulamalar için PGWire'ı öneriyor.",
+      "Dahili bağlantı havuzu, web yönetim arayüzü ve statik SPA sunucusu tek ~50 MB binary'de.",
+      "macOS, Linux ve Windows (x86_64, arm64) destekli."
+    ],
+    "install": [
+      {
+        "label": "Mac / Linux (Homebrew)",
+        "cmd": "brew install MaroShim/tap/lionsql\nbrew services start lionsql"
+      }
+    ],
+    "compare": "Ayrı bir SQL Server kurmadan T-SQL ve stored procedure çalıştırıyor, aynı veriye Postgres istemcileriyle de bağlanılıyor. Olgunluğu ve performans rakamları yazarın kendi ölçümü."
+  },
+  "details": "Yıldızı çok az, yeni bir proje. Üretimde kullanmadan önce kendi iş yükünle test etmek gerekir; README'deki hız rakamları bağımsız doğrulanmamış."
+}

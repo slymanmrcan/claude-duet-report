@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-15-charmbracelet-crush-1-0",
+  "feed": "ai-news",
+  "date": "2026-12-15T08:48:00+03:00",
+  "rank": 4,
+  "title": "Charmbracelet'in Go ile yazılmış kodlama ajanı Crush 1.0 oldu",
+  "summary": "Crush v1.0.0 10 Aralık'ta etiketlendi: ortak terminal, varsayılan Go coreutils, MCP desteği ve tek statik binary. Ücretsiz ama açık kaynak değil.",
+  "links": [
+    {
+      "title": "AI Daily Digest, 14 Aralık",
+      "url": "https://dev.to/hiroki-ii-ai/ai-daily-digest-december-14-2026-openai-drops-12-math-proofs-anthropic-joins-the-nasdaq-100-and-4j0p"
+    }
+  ],
+  "tags": [
+    "go",
+    "coding-agent",
+    "cli"
+  ],
+  "news": {
+    "points": [
+      "Ajan ve geliştirici aynı etkileşimli terminali kullanıyor; Ctrl+T klavyeyi insana geri veriyor.",
+      "Context sıkıştırma oturumun son kısmını aynen tutup eskisini özetliyor.",
+      "Go coreutils varsayılan açık, tek statik binary olarak geliyor.",
+      "Anthropic, OpenAI, Gemini, OpenRouter, Bedrock ve yerel modellerle çalışıyor; MCP için http, stdio ve sse destekli.",
+      "Ücretsiz ama açık kaynak değil; Hacker News'teki 263 puanlık tartışmanın çoğu bununla ilgiliydi."
+    ],
+    "why": "Go ekosisteminden çıkan, terminal araçlarıyla tanınan bir ekibin kodlama ajanı kararlı sürüme ulaştı.",
+    "impact": "Go ile çalışıyorsan ve terminalde ajan kullanıyorsan doğrudan denenecek bir araç; lisansı açık kaynak olmadığı için şirket içinde kullanmadan önce şartlara bakmak gerekiyor.",
+    "impact_level": "low"
+  }
+}

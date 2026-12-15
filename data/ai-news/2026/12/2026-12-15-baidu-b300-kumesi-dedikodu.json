@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-15-baidu-b300-kumesi-dedikodu",
+  "feed": "ai-news",
+  "date": "2026-12-15T08:48:00+03:00",
+  "rank": 6,
+  "title": "Dedikodu: Baidu'nun ERNIE'yi 6.144 Nvidia B300 sınıfı GPU'da eğittiği iddiası",
+  "summary": "Doğrulanmadı. PaddlePaddle repolarındaki silinen kayıtlar 768 düğümlük bir B300 sınıfı küme gösteriyor; Wccftech bunu 6.144 GPU olarak hesapladı. Baidu ve Nvidia yorum yapmadı.",
+  "links": [
+    {
+      "title": "Wccftech",
+      "url": "https://wccftech.com/a-routine-baidu-bug-report-just-exposed-its-hidden-stash-of-6144-nvidia-b300-gpus-scrubbed-within-3-minutes-but-still-caught/"
+    }
+  ],
+  "tags": [
+    "dedikodu",
+    "baidu",
+    "nvidia",
+    "gpu"
+  ],
+  "news": {
+    "points": [
+      "PaddlePaddle'ın GitHub repolarındaki düzenleme kayıtlarında \"768-node B30Z\" kümesi ve sm_103 derleme hedefi geçiyor.",
+      "Wccftech, düğüm başına 8 GPU'dan 6.144 GPU hesapladı; sm_103 Blackwell Ultra B300 sınıfına karşılık geliyor. Sayı ve model makalenin çıkarımı.",
+      "Kayıtlar üç dakika içinde silindi ama GitHub'ın düzenleme geçmişi orijinalleri sakladı.",
+      "Rapor ERNIE-5.5-Omni-Flash eğitimindeki çökmelerden bahsediyor.",
+      "Çiplerin Baidu'ya ait olduğu ya da Çin'de bulunduğu kanıtlanmış değil; Baidu ve Nvidia yorum yapmadı."
+    ],
+    "why": "Doğruysa ihracat kısıtlarına rağmen Çin'deki büyük bir lab'ın en yeni Nvidia çiplerine eriştiğini gösterir.",
+    "impact": "Go, .NET ve Next.js işine doğrudan etkisi yok.",
+    "impact_level": "none"
+  }
+}

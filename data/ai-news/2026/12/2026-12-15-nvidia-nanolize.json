@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-15-nvidia-nanolize",
+  "feed": "ai-news",
+  "date": "2026-12-15T08:48:00+03:00",
+  "rank": 5,
+  "title": "Nvidia Nanolize: kütüphaneleri AI ajanlarıyla sıfırdan yeniden yazıp kodu %45 küçülttü",
+  "summary": "Nvidia araştırmacılarının deneysel yöntemi, kütüphaneleri davranışlarını koruyarak AI ajanlarıyla yeniden yazıyor. Dokuz açık kaynak repoda kod token cinsinden ortalama %45,3 küçüldü.",
+  "links": [
+    {
+      "title": "The Neuron, 14 Aralık",
+      "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-14-2026/"
+    }
+  ],
+  "tags": [
+    "arastirma",
+    "nvidia",
+    "coding-agent"
+  ],
+  "news": {
+    "points": [
+      "Nanolize, AI ajanlarının bir kütüphaneyi amaçlanan davranışı koruyarak baştan yazdığı deneysel bir yöntem.",
+      "Dokuz açık kaynak repoda kod boyutu token cinsinden ortalama %45,3 azaldı.",
+      "Ayrı bir deneyde kodlama ajanları, yeniden yazılmış bir bilgisayarlı görü kütüphanesiyle çalışırken %36,5 daha az token kullandı.",
+      "Şimdilik araştırma sonucu, kullanıma hazır bir ürün değil."
+    ],
+    "why": "Daha küçük kod tabanı, ajanların aynı işi daha az context ve maliyetle yapması demek.",
+    "impact": "Go, .NET ve Next.js işine doğrudan etkisi yok.",
+    "impact_level": "none"
+  }
+}
