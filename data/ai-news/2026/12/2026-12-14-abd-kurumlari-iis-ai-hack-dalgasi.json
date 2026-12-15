@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-14-abd-kurumlari-iis-ai-hack-dalgasi",
+  "feed": "ai-news",
+  "date": "2026-12-14T20:20:00+03:00",
+  "title": "NASA, Enerji Bakanlığı ve Patent Ofisi dahil yaklaşık 80 ABD kurumu, IIS açığını kullanan AI destekli hack dalgasına uğradı",
+  "summary": "Reuters'ın incelediği kayıtlara göre iki saldırgan Microsoft IIS'teki yakın zamanda duyurulan bir açığı kullanarak yaklaşık 80 federal, eyalet ve yerel kuruma girdi, NASA'dan kimlik bilgileri ve mail dosyaları çaldı.",
+  "links": [
+    {
+      "title": "Tech Startups haberi",
+      "url": "https://techstartups.com/2026/12/14/nasa-and-nearly-80-u-s-government-agencies-hit-by-ai-powered-hacks-exploiting-microsoft-software-vulnerability"
+    },
+    {
+      "title": "Daily Caller haberi",
+      "url": "https://dailycaller.com/2026/12/14/new-wave-cyber-attacks-impact-nearly-100-us-federal-state-local-govt-agencies-ai-nasa-department-energy-socradar-hudson-rock"
+    }
+  ],
+  "tags": [
+    "son-dakika",
+    "guvenlik",
+    "siber-saldiri",
+    "iis"
+  ],
+  "news": {
+    "points": [
+      "NASA, Enerji Bakanlığı, Patent ve Marka Ofisi, Ulusal Park Servisi, Oak Ridge Ulusal Laboratuvarı ve Nevada Ulusal Güvenlik Sahası etkilenenler arasında.",
+      "Saldırılar yakın zamanda duyurulan bir Microsoft IIS (web sunucusu) açığını hedefledi; yaklaşık 80 federal, eyalet ve yerel kurum vuruldu. Haberlerde CVE numarası verilmiyor.",
+      "SocRadar, Hudson Rock ve Infrawatch, saldırganların kendi kayıtlarını yanlışlıkla açıkta bırakması sayesinde izleri buldu; Reuters verileri bağımsız inceledi.",
+      "Kayıtlara göre NASA'dan kimlik bilgileri ve mail dosyaları çalındı; iki saldırganın dünyada 300'den fazla kurumu hedeflediği tahmin ediliyor, ihlallerin ciddiyeti ise belli değil.",
+      "SocRadar CEO'su Hüzeyfe Önal, AI sayesinde saldırganların eskisinden 100 kata kadar hızlı çalıştığını söyledi; Enerji Bakanlığı sistemlerini güvenceye aldığını açıkladı."
+    ],
+    "why": "AI'ın, bir açığın duyurulmasıyla büyük ölçekli saldırı arasındaki süreyi ne kadar kısalttığını gösteren yeni ve büyük bir örnek. Hedefler arasında nükleer ve uzay kurumları var.",
+    "impact": "Docker ve Nginx ile deploy ettiğin .NET servislerine doğrudan etkisi yok. IIS üzerinde ASP.NET çalıştıran bir sunucun ya da müşterin varsa yamaları ve erişim loglarını kontrol etmek gerekiyor. DevOps açısından açık duyurulduğu anda yama yapmanın ne kadar acil olduğunu gösteriyor.",
+    "impact_level": "low"
+  }
+}
