@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-16-opus-5-6-dedikodu",
+  "feed": "ai-news",
+  "date": "2026-12-16T08:48:00+03:00",
+  "rank": 3,
+  "title": "Dedikodu: Claude Opus 5.6'nın gizlice test edildiği iddiası",
+  "summary": "Doğrulanmadı. X'teki paylaşımlar bazı Claude Code ve web oturumlarının model seçicide Opus 5.5 görünürken yeni bir modele yönlendirildiğini söylüyor. Anthropic onaylamadı; resmi model listesinde ve SDK'da claude-opus-5-6 kimliği yok.",
+  "links": [
+    {
+      "title": "DEV Community",
+      "url": "https://dev.to/kargatharaaakash/the-opus-56-leak-fact-checked-what-i-could-verify-and-what-i-couldnt-1ehk"
+    }
+  ],
+  "tags": [
+    "dedikodu",
+    "anthropic",
+    "claude"
+  ],
+  "news": {
+    "points": [
+      "İddialar 24 Kasım'daki X paylaşımı dalgasından; makale de o tarihte yazıldı.",
+      "İddiaya göre model 3D sahne, SVG ve animasyonda daha güçlü ve daha yavaş yanıt veriyor.",
+      "Yazar resmi model sayfasında, sürüm notlarında, SDK'da ve bulut kataloglarında claude-opus-5-6 kimliği bulamadı.",
+      "Yönlendirme, performans ve Kasım sonu ya da Aralık başı çıkış iddiaları doğrulanamadı."
+    ],
+    "why": "Doğruysa yakında yeni bir Opus sürümü gelebilir.",
+    "impact": "Go, .NET ve Next.js işine doğrudan etkisi yok.",
+    "impact_level": "none"
+  }
+}

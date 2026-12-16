@@ -1,0 +1,45 @@
+{
+  "id": "2026-12-16-grafatui",
+  "feed": "repos",
+  "date": "2026-12-16T19:23:00+03:00",
+  "rank": 3,
+  "title": "fedexist/grafatui: Grafana dashboard'larını terminalde açan Prometheus TUI'si",
+  "summary": "Grafana dashboard JSON'unu okuyup Prometheus metriklerini terminalde çiziyor; SSH üzerinden kullanmak rahat. Bu hafta Terminal Trove'un haftanın aracı.",
+  "links": [
+    {
+      "title": "GitHub",
+      "url": "https://github.com/fedexist/grafatui"
+    }
+  ],
+  "tags": [
+    "tui",
+    "prometheus",
+    "grafana",
+    "devops"
+  ],
+  "repo": {
+    "name": "fedexist/grafatui",
+    "language": "Rust",
+    "license": "Apache-2.0",
+    "highlights": [
+      "PromQL sorgularını anlık ya da zaman aralığıyla doğrudan Prometheus'a gönderiyor.",
+      "Grafana dashboard'larını import edip değişkenleri --var ile değiştirebiliyorsun.",
+      "Time series, stat, gauge, bar gauge, tablo ve heatmap panelleri; klavye ya da fareyle inceleme.",
+      "Deploy ve rollback olaylarını JSONL dosyasından grafiklerin üzerine işleyebiliyor.",
+      "Anlık görüntüleri SVG ya da PNG olarak dışa aktarıyor."
+    ],
+    "install": [
+      {
+        "label": "Homebrew",
+        "cmd": "brew install fedexist/grafatui/grafatui"
+      },
+      {
+        "label": "Dashboard aç",
+        "cmd": "grafatui --grafana-json dashboard.json"
+      }
+    ],
+    "compare": "Sunucuda Grafana açmadan, SSH üzerinden mevcut dashboard'ları görmek için hafif bir yol.",
+    "latest_release": "0.1.20"
+  },
+  "details": "crates.io'daki son sürüm 0.1.20 (16 Aralık). Yıldız sayısı doğrulanamadı."
+}

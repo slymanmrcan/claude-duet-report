@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-16-cert-eu-vigilo",
+  "feed": "ai-news",
+  "date": "2026-12-16T08:48:00+03:00",
+  "rank": 2,
+  "title": "CERT-EU açık kaynak AI pentest aracı Vigilo'yu yayınladı",
+  "summary": "Vigilo kaynak kodu okuyan ajanlar ya da canlı uygulamayı tarayıcıda test eden tek ajanla çalışıyor. Kapsam kontrolü modelin dışında yapılıyor; PUT, PATCH ve DELETE varsayılan kapalı ama POST açık.",
+  "links": [
+    {
+      "title": "CSA Frontier Ready Daily",
+      "url": "https://labs.cloudsecurityalliance.org/research/frontier-ready-daily-20261215/"
+    }
+  ],
+  "tags": [
+    "guvenlik",
+    "pentest",
+    "coding-agent"
+  ],
+  "news": {
+    "points": [
+      "İki mod var: white-box'ta ajanlar kodu okuyup şüpheli hatayı çalışan bir kopyada doğruluyor ve ayrı branch'te düzeltme yazıyor; grey-box'ta tek ajan test hesaplarıyla canlı uygulamayı geziyor.",
+      "Her bulgu kanıtlayan istek ve yanıtı, ayrıca bağımsız ikinci bir doğrulama testini içermek zorunda.",
+      "Motor her isteği modelin dışında tanımlı kapsama göre kontrol ediyor; PUT, PATCH ve DELETE açıkça izin verilmedikçe reddediliyor.",
+      "POST açık olduğu için POST ile kayıt silen bir uygulamada yıkıcı isteği durduramıyor; white-box taramaları birbirinden henüz izole değil.",
+      "Kaynak lisansı ve repo linkini vermiyor; CERT-EU tespit ya da yanlış pozitif oranı yayımlamıyor."
+    ],
+    "why": "Bir kamu CERT'inin AI pentest aracını kapsam ve yöntem kısıtları modelin dışında olacak şekilde tasarlaması iyi bir örnek.",
+    "impact": "Kendi API'lerinde denemek istersen sadece üretim dışı kopyada ve test hesaplarıyla çalıştır; silme işlemi yapan POST uçlarına dikkat.",
+    "impact_level": "low"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "2026-12-16-nextjs-december-security-release",
+  "feed": "lang-updates",
+  "date": "2026-12-16T10:37:00+03:00",
+  "rank": 1,
+  "title": "Next.js 16.5.2 ve 15.5.31: Aralık güvenlik sürümü",
+  "summary": "15 Aralık'ta çıkan sürüm 8 açığı kapatıyor, 6'sı yüksek önemde. Next artık Proxy (middleware) atlatmalarını açık saymıyor; yetki kontrolünü veriye yakın yapmanı öneriyor.",
+  "links": [
+    {
+      "title": "Next.js Blog: December 2026 Security Release",
+      "url": "https://nextjs.org/blog/december-2026-security-release"
+    }
+  ],
+  "tags": [
+    "nextjs",
+    "guvenlik"
+  ],
+  "advisory": {
+    "product": "Next.js",
+    "version": "16.5.2, 15.5.31",
+    "kind": "security",
+    "severity": "high",
+    "affected_versions": "16.5.2 öncesi 16.5 ve 15.5.31 öncesi 15.5 (blog ayrıca aralık vermiyor)",
+    "fixed_in": [
+      "16.5.2",
+      "15.5.31"
+    ],
+    "cve": [],
+    "highlights": [
+      "Server Action redirect zinciriyle platform kimlik bilgilerinin saldırganın sitesine sızması (yüksek, GHSA-4f2j-f7g9-g3gf).",
+      "distDir statik köke denk gelirse build çıktısı ve Server Action şifreleme anahtarları açığa çıkıyor; varsayılan .next etkilenmiyor (yüksek).",
+      "Streaming GET Route Handler'a gelen girişsiz HEAD isteğiyle sınırsız bellek kullanımı (yüksek, DoS).",
+      "Cross-origin Link prefetch ile XSS; tıklama gerekmiyor (yüksek).",
+      "Image Optimization'da hazırlanmış TIFF ve aşırı en-boy oranlı PNG ile DoS (iki ayrı yüksek açık); ayrıca iki orta önemde açık var.",
+      "CVE numarası yok, GHSA kimlikleri var. Proxy (middleware) atlatmaları artık açık değil hata sayılıyor."
+    ],
+    "upgrade": [
+      {
+        "label": "16.5 için",
+        "cmd": "npm install next@16.5.2"
+      },
+      {
+        "label": "15.5 için",
+        "cmd": "npm install next@15.5.31"
+      }
+    ]
+  },
+  "details": "Next.js, yetki kontrolünün Proxy'de değil Server Component, Server Action, Route Handler ya da veri erişim katmanında yapılmasını öneriyor; bu yüzden duyuruda sayılan iki sorun hata olarak yeniden sınıflandırılıp bu sürüme alınmadı."
+}

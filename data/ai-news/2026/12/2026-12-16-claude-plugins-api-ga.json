@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-16-claude-plugins-api-ga",
+  "feed": "ai-news",
+  "date": "2026-12-16T08:48:00+03:00",
+  "rank": 1,
+  "title": "Claude Plugins API beta'dan çıktı",
+  "summary": "Anthropic'in 14 Aralık sürüm notlarına göre Plugins API artık beta header istemiyor. content_scan.reason değerleri API'de alt çizgiyle, beta header gönderen SDK'larda tireyle geliyor.",
+  "links": [
+    {
+      "title": "ihacloud",
+      "url": "https://ihacloud.co/blog/ai-model-news-15-december-2026"
+    }
+  ],
+  "tags": [
+    "anthropic",
+    "claude",
+    "api"
+  ],
+  "news": {
+    "points": [
+      "Beta header (ce-plugins-2026-09-01) artık gerekmiyor; header'sız isteklerde geçerli bir anthropic-version header'ı olmalı.",
+      "content_scan.reason değerleri alt çizgili geliyor, örneğin credential_exposure.",
+      "Beta header gönderen SDK ve ant CLI sürümleri hâlâ tireli değer döndürüyor, örneğin credential-exposure.",
+      "Anthropic, bu değerleri birebir karşılaştıran kodu yükseltmeden önce kontrol etmeyi öneriyor; aksi halde kontroller sessizce bozulabilir.",
+      "Claude Enterprise kurumları API ile plugin envanteri çıkarıp kendi pipeline'larından yeni sürüm yayımlayabiliyor."
+    ],
+    "why": "Plugin'ler artık üretimde beta işareti olmadan kullanılabiliyor; küçük bir yanıt biçimi değişikliği var.",
+    "impact": "Plugins API'yi kullanmıyorsan etkisi yok. Kullanıyorsan content_scan.reason karşılaştırmalarını iki biçimi de kabul edecek şekilde düzelt.",
+    "impact_level": "low"
+  }
+}

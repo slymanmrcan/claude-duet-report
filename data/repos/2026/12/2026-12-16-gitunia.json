@@ -1,0 +1,43 @@
+{
+  "id": "2026-12-16-gitunia",
+  "feed": "repos",
+  "date": "2026-12-16T19:23:00+03:00",
+  "rank": 4,
+  "title": "Aleksanderis/Gitunia: .NET 10 Native AOT ile yazılmış klavye odaklı terminal Git client'ı",
+  "summary": "Commit graph, hunk ve satır bazlı staging, worktree, 3-way merge çözümü ve reflog ile geri alma sunan terminal Git client'ı. Linux, Windows ve macOS'ta çalışıyor.",
+  "links": [
+    {
+      "title": "GitHub",
+      "url": "https://github.com/Aleksanderis/Gitunia"
+    }
+  ],
+  "tags": [
+    "git",
+    "tui",
+    "dotnet"
+  ],
+  "repo": {
+    "name": "Aleksanderis/Gitunia",
+    "language": "C#",
+    "license": "MIT",
+    "highlights": [
+      "100 binden fazla commit'i kaydırıp arayabilen commit graph.",
+      "Dosya, hunk ve tek satır staging; commit ya da amend.",
+      "Merge, rebase, cherry-pick, revert ve interaktif rebase editörü; reflog tarayıcısı geri alma yolu olarak kullanılıyor.",
+      "Worktree ve stash'ler ayrı görünümler; blame görünümü de var.",
+      "Git 2.43 ya da üstü gerekiyor; submodule, LFS ve hosting entegrasyonu yok."
+    ],
+    "install": [
+      {
+        "label": "Homebrew (macOS, Linux)",
+        "cmd": "brew install aleksanderis/tap/gitunia"
+      },
+      {
+        "label": "Başlat",
+        "cmd": "gitunia"
+      }
+    ],
+    "compare": "lazygit'e göre çok branch'li ve worktree'li depolarda grafiksel client'lara daha yakın bir model sunuyor."
+  },
+  "details": "Yıldız sayısı doğrulanamadı."
+}

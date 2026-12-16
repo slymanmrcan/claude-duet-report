@@ -1,0 +1,39 @@
+{
+  "id": "2026-12-16-tailremote",
+  "feed": "repos",
+  "date": "2026-12-16T19:23:00+03:00",
+  "rank": 1,
+  "title": "LewisOrton/tailremote: Tailscale üzerinden tarayıcıdan bağlanılan yarım MB'lık uzak masaüstü host'u",
+  "summary": "macOS, Windows ve Omarchy (Arch, Hyprland) için 0,5 MB civarında native host. Ekranı P2P WebRTC ile HEVC olarak tarayıcıya akıtıyor, ayrı viewer app gerekmiyor.",
+  "links": [
+    {
+      "title": "GitHub",
+      "url": "https://github.com/LewisOrton/tailremote"
+    }
+  ],
+  "tags": [
+    "uzak-masaustu",
+    "tailscale",
+    "macos"
+  ],
+  "repo": {
+    "name": "LewisOrton/tailremote",
+    "language": "Swift, C",
+    "license": "AGPL-3.0",
+    "highlights": [
+      "Host'u kurup Tailscale'de HTTPS sertifikalarını açınca makine-adı.ts.net:7443 adresinden herhangi bir tarayıcıyla bağlanılıyor; LAN/VPN modu da var.",
+      "Donanım HEVC ile 120 fps'e kadar akış, sanal ekran ve kilit ekranını uzaktan açma desteği.",
+      "macOS host'u saf AppKit ve Network.framework ile yazılmış; Swift 5.10 ile kaynaktan derleniyor.",
+      "tailremote start, status, stop gibi düz metin çıktılı bir CLI'ı ve ajanlar için SKILL.md'si var.",
+      "Linux tarafında yalnızca Omarchy (Arch Linux, Hyprland) host'u destekleniyor."
+    ],
+    "install": [
+      {
+        "label": "Mac (macOS 13+, Apple Silicon)",
+        "cmd": "Release'lerden TailRemote-arm64.dmg indir, /Applications'a sürükle, Screen Recording ve Accessibility izni ver"
+      }
+    ],
+    "compare": "TeamViewer ya da AnyDesk gibi bulut hesabı ve ücretli plan istemiyor; RustDesk'e göre host çok daha küçük ama Tailscale ya da LAN/VPN şart, teknik olmayan birine anlık destek için uygun değil."
+  },
+  "details": "Yıldız sayısı doğrulanamadı. README'de \"ajanına kur dedir\" adımı var, o adım dışarıdan bir talimat dosyası okutuyor; elle kurulum daha güvenli."
+}

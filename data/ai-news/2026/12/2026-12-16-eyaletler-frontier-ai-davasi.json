@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-16-eyaletler-frontier-ai-davasi",
+  "feed": "ai-news",
+  "date": "2026-12-16T17:17:00+03:00",
+  "rank": 1,
+  "title": "4 ABD eyaleti yeni frontier model eğitimini durdurmak için dava açtı",
+  "summary": "Rhode Island, New Mexico, Kentucky ve New Hampshire başsavcıları OpenAI, Anthropic, Google, Meta, SpaceX ve bazı Çinli şirketlere Rhode Island federal mahkemesinde dava açtı. Para cezası değil, güvenlik kanıtlanana kadar yeni model eğitimini durduracak acil tedbir istiyorlar.",
+  "links": [
+    {
+      "title": "Axios",
+      "url": "https://www.axios.com/2026/12/16/state-lawsuit-openai-anthropic-ai"
+    }
+  ],
+  "tags": [
+    "son-dakika",
+    "regulasyon",
+    "openai",
+    "anthropic"
+  ],
+  "news": {
+    "points": [
+      "Davacılar iki Cumhuriyetçi ve iki Demokrat başsavcı.",
+      "Davalılar arasında DeepSeek ve Alibaba gibi Çinli şirketler de var.",
+      "Talepler: mahkemenin atadığı güvenlik gözetmenleri, zorunlu olay bildirimi, ihbarcıyı susturan gizlilik anlaşmalarının yasaklanması, yapay zekanın kendi kendini geliştirmesinin yasaklanması ve hesaplama gücünün en az %10'unun güvenlik araştırmasına ayrılması.",
+      "Dava geliştirilmekte olan frontier modelleri kapsıyor, yaygın kullanılan sohbet botlarını değil.",
+      "Haberde davalı şirketlerin yanıtı yok."
+    ],
+    "why": "Tedbir kararı çıkarsa büyük lab'ların yeni model takvimi doğrudan etkilenir.",
+    "impact": "Kullandığın mevcut modellere ve API'lere şimdilik etkisi yok.",
+    "impact_level": "none"
+  }
+}

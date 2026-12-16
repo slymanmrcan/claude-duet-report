@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-16-nvidia-cin-sevkiyat-durdurdu",
+  "feed": "ai-news",
+  "date": "2026-12-16T11:17:00+03:00",
+  "rank": 1,
+  "title": "Nvidia, ihracat kurallarına uyan AI çiplerinin Çin'e sevkiyatını durdurdu",
+  "summary": "Reuters'a göre Nvidia, ABD'nin Çin'e satışına izin verdiği dört çipin sevkiyatını askıya aldı ve 256 kartlık RTX Pro 5500 sistemlerini iptal etti. Nvidia yorum yapmadı; durdurmanın nedeni ve süresi belli değil.",
+  "links": [
+    {
+      "title": "Investing.com (Reuters)",
+      "url": "https://www.investing.com/news/stock-market-news/exclusivenvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say-5086400"
+    }
+  ],
+  "tags": [
+    "son-dakika",
+    "nvidia",
+    "cin",
+    "gpu"
+  ],
+  "news": {
+    "points": [
+      "Haber Reuters'ın 15 Aralık tarihli, iki kaynağa dayanan haberi.",
+      "Durdurulan çiplerden L20, RTX Pro 5000 ve RTX Pro 6000D adıyla geçiyor; dördüncüsü belirtilmemiş.",
+      "Aralık'taki küçük RTX Pro 5500 sevkiyatları ve 256 kartlı raf sistemleri iptal edildi; bir kaynağa göre bu sistemler ihracat sınırını aşacaktı.",
+      "ByteDance, Alibaba ve Tencent'in toplam 3 milyondan fazla RTX Pro 5500 siparişi var, liste fiyatıyla 35 milyar doları aşıyor.",
+      "Nvidia ve üç şirket yorum talebine hemen yanıt vermedi."
+    ],
+    "why": "Nvidia'nın Çin'de satış büyütme planından büyük bir geri dönüş olabilir.",
+    "impact": "Go, .NET ve Next.js işine doğrudan etkisi yok.",
+    "impact_level": "none"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-16-mercor-ikinci-hack",
+  "feed": "ai-news",
+  "date": "2026-12-16T14:17:00+03:00",
+  "rank": 1,
+  "title": "Mercor bu yıl ikinci kez hacklendi, Google iş birliğini durdurdu",
+  "summary": "Forbes'a göre 20 milyar dolar değerli AI veri tedarikçisi Mercor Kasım sonunda saldırıya uğradı ve bu OpenAI ile Google'ı etkilemiş olabilir. Google Mercor ile çalışmayı durdurdu; hangi verinin sızdığı belli değil.",
+  "links": [
+    {
+      "title": "Forbes",
+      "url": "https://www.forbes.com/sites/richardnieva/2026/12/15/mercor-hack-google-openai/"
+    }
+  ],
+  "tags": [
+    "son-dakika",
+    "guvenlik",
+    "veri-sizintisi"
+  ],
+  "news": {
+    "points": [
+      "Saldırı Kasım sonunda oldu; çalışanlar 30 Kasım'da platform kesintisi bildirmeye başladı.",
+      "Forbes'a göre müşterilerden OpenAI ve Google etkilenmiş olabilir; Google kendi tarafında bir olayı inceliyor.",
+      "Ne tür bir saldırı olduğu ve hangi verinin sızdığı bilinmiyor.",
+      "Mercor, Google ve OpenAI yorum yapmadı.",
+      "Mart'taki ilk ihlal LiteLLM açık kaynak projesine bağlanmıştı; Meta o zamandan beri Mercor ile çalışmıyor."
+    ],
+    "why": "Büyük lab'ların eğitim verisi tedarik zinciri art arda saldırı alıyor.",
+    "impact": "Go, .NET ve Next.js işine doğrudan etkisi yok.",
+    "impact_level": "none"
+  }
+}

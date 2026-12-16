@@ -1,0 +1,43 @@
+{
+  "id": "2026-12-16-freefall",
+  "feed": "repos",
+  "date": "2026-12-16T19:23:00+03:00",
+  "rank": 2,
+  "title": "walidboulanouar/freefall: istediğin modelle çalışan, sesle konuşulan macOS ekran ajanı",
+  "summary": "Sesini dinleyip ekranı gören ve tıklayarak iş yapan menü çubuğu uygulaması. vendor:model ile OpenAI, Anthropic, Gemini, Ollama, LM Studio ve OpenAI uyumlu sunucularla çalışıyor.",
+  "links": [
+    {
+      "title": "GitHub",
+      "url": "https://github.com/walidboulanouar/freefall"
+    }
+  ],
+  "tags": [
+    "agent",
+    "macos",
+    "computer-use"
+  ],
+  "repo": {
+    "name": "walidboulanouar/freefall",
+    "language": "Swift, Python",
+    "license": "MIT",
+    "highlights": [
+      "Dry-run, Background ve Drive modları var; Dry-run hiçbir şeye tıklamadan ne yapacağını gösteriyor.",
+      "Gönderme, silme, ödeme ve parola girme öncesi onay istiyor; Esc'e iki kez basınca her şey duruyor.",
+      "Screen Recording, Accessibility, Input Monitoring ve mikrofon izni istiyor.",
+      "Uygulama Apple Developer ID ile imzalı değil, ilk açılışta Gizlilik ve Güvenlik'ten izin gerekiyor.",
+      "macOS 14+ ve Apple Silicon gerekli; Windows ve Linux önizlemede, Homebrew paketi henüz yok."
+    ],
+    "install": [
+      {
+        "label": "Kaynaktan derle",
+        "cmd": "git clone https://github.com/walidboulanouar/freefall && cd freefall && make app"
+      },
+      {
+        "label": "Anahtarsız deneme",
+        "cmd": "make demo"
+      }
+    ],
+    "compare": "Kendini OpenAI Skydive'ın açık kaynak alternatifi olarak tanıtıyor; Skydive'dan farklı olarak yerel modelle de çalışabiliyor."
+  },
+  "details": "Yıldız sayısı doğrulanamadı."
+}
