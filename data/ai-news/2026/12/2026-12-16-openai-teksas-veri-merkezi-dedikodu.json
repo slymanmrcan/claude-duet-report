@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-16-openai-teksas-veri-merkezi-dedikodu",
+  "feed": "ai-news",
+  "date": "2026-12-16T06:50:00+03:00",
+  "rank": 8,
+  "title": "Dedikodu: OpenAI'ın Teksas'ta Wilks ailesinin arazisinde veri merkezi planladığı iddiası",
+  "summary": "Doğrulanmadı. Semafor'un 13 Aralık haberine göre OpenAI, Teksas'ta milyarder Wilks ailesine ait arazide yeni veri merkezleri planlıyor. OpenAI onayı, büyüklük, takvim ya da maliyet bilgisi yok.",
+  "links": [
+    {
+      "title": "The Neuron",
+      "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-15-2026/"
+    }
+  ],
+  "tags": [
+    "dedikodu",
+    "openai",
+    "veri-merkezi"
+  ],
+  "news": {
+    "points": [
+      "Haber Semafor'a dayanıyor, tarih 13 Aralık.",
+      "Arazi, kaya gazı işinden servet yapan Wilks ailesine ait.",
+      "OpenAI'dan doğrulama yok; büyüklük, takvim ve maliyet verilmemiş."
+    ],
+    "why": "OpenAI'ın veri merkezi genişlemesinin nereye gittiğine dair bir işaret.",
+    "impact": "Go, .NET ve Next.js işine doğrudan etkisi yok.",
+    "impact_level": "none"
+  }
+}

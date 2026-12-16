@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-16-deutz-serdia-updater-ele-gecirildi",
+  "feed": "ai-news",
+  "date": "2026-12-16T06:50:00+03:00",
+  "rank": 2,
+  "title": "Deutz SerDia'nın güncelleme kanalı ele geçirildi, 1.000'den fazla cihaza kimlik bilgisi çalıcı gitti",
+  "summary": "Deutz'un endüstriyel motor teşhis yazılımı SerDia'nın updater'ı 2 Aralık'tan itibaren VBS kimlik bilgisi çalıcı dağıttı. SecurityWeek'e göre yüzlerce kurumda 1.000'den fazla cihaz etkilendi; Microsoft analizi 14 Aralık'ta yayımladı.",
+  "links": [
+    {
+      "title": "CSA Frontier Ready Daily",
+      "url": "https://labs.cloudsecurityalliance.org/research/frontier-ready-daily-20261215/"
+    }
+  ],
+  "tags": [
+    "guvenlik",
+    "tedarik-zinciri"
+  ],
+  "news": {
+    "points": [
+      "Updater 2 Aralık'ta çalıcıyı dağıtmaya başladı; Field Effect 4 Aralık'ta fark etti, Microsoft 14 Aralık'ta analiz yayımladı.",
+      "Çalıcı tarayıcı oturumlarını, kayıtlı girişleri, VPN ayarlarını, SSH anahtarlarını, AWS, git, Kubernetes, Docker ve npm ayarlarını hedefliyor.",
+      "Antivirüs karantinaya alsa bile updater dosyaları yeniden indiriyor.",
+      "Microsoft, script sürümlerinin hızlı değişmesinin bir ajan çerçevesine benzediğini söylüyor ama belirli bir araç ya da saldırgan adı vermiyor.",
+      "Öneri: SerDia varsa updater'ı engelle ve cihazdaki tüm kimlik bilgilerini temiz bir makineden yenile."
+    ],
+    "why": "Yükseltilmiş yetkiyle çalışan üçüncü parti updater'lar geliştirici ve OT makinelerinde tüm anahtarlara erişebiliyor.",
+    "impact": "SerDia kullanmıyorsan doğrudan etkin yok. Makinende yetkiyle çalışan updater'ları ve dışarı çıkışlarını gözden geçirmek için iyi bir örnek.",
+    "impact_level": "low"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-16-netflix-ajan-sandbox",
+  "feed": "ai-news",
+  "date": "2026-12-16T06:50:00+03:00",
+  "rank": 4,
+  "title": "Netflix AI ajanları için izolasyon katmanını anlattı",
+  "summary": "Netflix, her ajan ve modelle çalışan bir sandbox anlattı: Linux'ta bubblewrap, macOS'ta seatbelt, araya trafiği denetleyen bir MITM proxy ve politikaları dağıtan bir yönetim sunucusu. Açık kaynak olup olmadığı belirtilmemiş.",
+  "links": [
+    {
+      "title": "The Rio Rundown",
+      "url": "https://riorundown.substack.com/p/ai-news-dec-15-2026-agent-safety"
+    }
+  ],
+  "tags": [
+    "coding-agent",
+    "guvenlik",
+    "sandbox"
+  ],
+  "news": {
+    "points": [
+      "Kaynak Netflix Tech Blog yazısı: \"Isolating, observing and controlling AI agents\".",
+      "Linux'ta bubblewrap, macOS'ta seatbelt ile ayrı ağ, dosya sistemi ve süreç ortamı kuruluyor.",
+      "MITM proxy L4/L7, TLS ve DNS trafiğini görüp ağ politikası uyguluyor; politikalar bir yönetim sunucusundan dağıtılıyor.",
+      "Her ajan harness'inin açılışına varsayılan olarak bağlanıyor; geliştiriciler istedikleri harness ve modeli seçebiliyor.",
+      "Yazıya göre tasarım Anthropic'in Claude sandbox'ından esinlenmiş. Repo linki verilmemiş."
+    ],
+    "why": "Büyük bir şirket kodlama ajanlarını üretim ortamına yakın yerlerde nasıl sınırladığını açıkça anlatıyor.",
+    "impact": "Kendi makinende ya da sunucunda ajan çalıştırıyorsan bubblewrap ve çıkış proxy'si kurgusu doğrudan uygulanabilir bir desen.",
+    "impact_level": "low"
+  }
+}

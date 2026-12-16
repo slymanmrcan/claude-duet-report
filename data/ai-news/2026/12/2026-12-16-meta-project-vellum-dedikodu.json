@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-16-meta-project-vellum-dedikodu",
+  "feed": "ai-news",
+  "date": "2026-12-16T06:50:00+03:00",
+  "rank": 7,
+  "title": "Dedikodu: Meta'nın AI eğitim verisi için fiziksel kitapları imha ettiği iddiası",
+  "summary": "Doğrulanmadı. CNET'e dayanan habere göre Meta, \"Project Vellum\" adıyla fiziksel kitapları tarayıp imha ederek eğitim verisi üretti. Meta'nın onayı yok; Meta'nın adil kullanıma dayandığı aktarılıyor.",
+  "links": [
+    {
+      "title": "The Neuron",
+      "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-15-2026/"
+    }
+  ],
+  "tags": [
+    "dedikodu",
+    "meta",
+    "telif"
+  ],
+  "news": {
+    "points": [
+      "İddia CNET haberine dayanıyor.",
+      "Meta'nın bunu doğrulayan bir açıklaması yok.",
+      "Meta'nın hukuki dayanak olarak adil kullanımı gösterdiği aktarılıyor."
+    ],
+    "why": "Doğruysa eğitim verisi ve telif davalarında yeni bir tartışma başlatır.",
+    "impact": "Go, .NET ve Next.js işine doğrudan etkisi yok.",
+    "impact_level": "none"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-16-openai-skydive",
+  "feed": "ai-news",
+  "date": "2026-12-16T06:50:00+03:00",
+  "rank": 3,
+  "title": "OpenAI Skydive: ChatGPT Mac'i sesle ya da yazıyla gerçek zamanlı kullanıyor",
+  "summary": "ChatGPT masaüstü uygulamasına gelen Skydive, ekranı canlı görüp Mac'i kontrol ediyor. Önce Pro ve Business Premium'a, şimdilik sadece macOS'ta. OpenAI mevcut computer use'tan 10 kat hızlı olduğunu söylüyor.",
+  "links": [
+    {
+      "title": "The Neuron",
+      "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-15-2026/"
+    },
+    {
+      "title": "The Rio Rundown",
+      "url": "https://riorundown.substack.com/p/ai-news-dec-15-2026-agent-safety"
+    }
+  ],
+  "tags": [
+    "openai",
+    "chatgpt",
+    "computer-use"
+  ],
+  "news": {
+    "points": [
+      "Ekranı canlı görüntüyle izliyor, uygulamaların üzerine işaret çizip nereye tıklanacağını gösterebiliyor.",
+      "Pro kullanıcılarında AB, İngiltere ve İsviçre dışında açılıyor; Business Premium'da tüm dünyada.",
+      "OpenAI'a göre OSWorld 2.1'de bir görev yaklaşık 2 dakika sürüyor, eski computer use'ta 11 dakikaydı.",
+      "Hız iddiası şirketin kendi rakamı; aynı yazıda bir yerde 17 kat da geçiyor.",
+      "Windows desteği planlanıyor, tarih yok."
+    ],
+    "why": "Masaüstü kontrolü yavaş bir deneyden günlük kullanılabilir bir özelliğe yaklaşıyor.",
+    "impact": "Go, .NET ve Next.js işine doğrudan etkisi yok. Türkiye'deki bir Pro hesabıyla Mac'te denenebilir.",
+    "impact_level": "none"
+  }
+}

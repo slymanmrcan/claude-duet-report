@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-16-amd-epyc-9996",
+  "feed": "ai-news",
+  "date": "2026-12-16T06:50:00+03:00",
+  "rank": 6,
+  "title": "AMD 256 çekirdekli EPYC 9996'yı duyurdu",
+  "summary": "6. nesil EPYC; soket başına 256 çekirdek, 512 thread, 1,6 TB/s bellek bant genişliği ve PCIe Gen 6. AMD, cloud-native işlerde Xeon 6980P'ye göre 3,3 kata kadar throughput iddia ediyor.",
+  "links": [
+    {
+      "title": "The Rio Rundown",
+      "url": "https://riorundown.substack.com/p/ai-news-dec-15-2026-agent-safety"
+    }
+  ],
+  "tags": [
+    "donanim",
+    "amd",
+    "sunucu"
+  ],
+  "news": {
+    "points": [
+      "Soket başına 256 çekirdek ve 512 thread.",
+      "1,6 TB/s bellek bant genişliği ve PCIe Gen 6.",
+      "AMD'nin iddiası: Xeon 6980P'ye göre cloud-native ve veri yönetiminde 3,3 kat, kurumsal işlerde 2,6 kat.",
+      "5. nesil EPYC 9965'e göre watt başına yaklaşık 1,5 kat performans iddiası.",
+      "Fiyat ve çıkış tarihi verilmemiş."
+    ],
+    "why": "Bulutlarda çekirdek başına maliyeti aşağı çekebilecek yeni bir sunucu sınıfı.",
+    "impact": "Go, .NET ve Next.js işine doğrudan etkisi yok.",
+    "impact_level": "none"
+  }
+}
