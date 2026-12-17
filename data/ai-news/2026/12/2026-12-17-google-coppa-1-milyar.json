@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-17-google-coppa-1-milyar",
+  "feed": "ai-news",
+  "date": "2026-12-17T08:48:00+03:00",
+  "rank": 3,
+  "title": "Google, Gemini ve çocuk gizliliği için FTC ile 1 milyar dolara uzlaştı",
+  "summary": "FTC, Google'ın Gemini'yi 13 yaş altı çocuklara ebeveyn izni almadan açtığını iddia etti. COPPA tarihindeki en büyük uzlaşma; veliler ve okullar AI Overviews ile AI Mode'u, veliler Gemini'yi de kapatabilecek.",
+  "links": [
+    {
+      "title": "Fortune",
+      "url": "https://fortune.com/2026/12/16/what-is-the-google-ftc-1-billion-settlement-coppa-gemini-ai-mode-schools/"
+    }
+  ],
+  "tags": [
+    "google",
+    "gemini",
+    "gizlilik",
+    "regulasyon"
+  ],
+  "news": {
+    "points": [
+      "1 milyar dolar ailelere değil ABD Hazinesi'ne giden bir sivil para cezası.",
+      "Google, Gemini'yi Family Link hesaplı çocuklara Mayıs 2025'te açmıştı.",
+      "Okullar AI Overviews, AI Mode ve Lens olmadan bir Arama sürümü seçebilecek; veliler aynısını Family Link'ten ayarlayıp Gemini'yi kapatabilecek.",
+      "Önceki büyük örnek TikTok'un Ağustos 2026'daki 400 milyon dolarlık uzlaşması.",
+      "Haberde Google'ın suçu kabul edip etmediği yazmıyor."
+    ],
+    "why": "Çocuklara AI ürünü açan şirketler için ciddi bir emsal.",
+    "impact": "Go, .NET ve Next.js işine doğrudan etkisi yok.",
+    "impact_level": "none"
+  }
+}

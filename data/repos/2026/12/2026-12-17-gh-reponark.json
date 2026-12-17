@@ -1,0 +1,39 @@
+{
+  "id": "2026-12-17-gh-reponark",
+  "feed": "repos",
+  "date": "2026-12-17T19:23:00+03:00",
+  "rank": 4,
+  "title": "admcpr/gh-reponark: repoların ayarlarını TUI'de karşılaştıran gh eklentisi",
+  "summary": "Hesabındaki ya da org'undaki tüm repoların merge, izin, branch kuralı ve güvenlik ayarlarını tablo ve matris halinde gösteren, sadece okuyan bir GitHub CLI eklentisi.",
+  "links": [
+    {
+      "title": "GitHub",
+      "url": "https://github.com/admcpr/gh-reponark"
+    }
+  ],
+  "tags": [
+    "github",
+    "gh-cli",
+    "tui"
+  ],
+  "repo": {
+    "name": "admcpr/gh-reponark",
+    "language": "Go",
+    "highlights": [
+      "Hesap ya da üyesi olduğun bir org seçiliyor.",
+      "Matris görünümünde her repo bir ayar grubuna göre yan yana karşılaştırılıyor.",
+      "Branch koruması olmayan, açık güvenlik uyarısı olan ya da lisanssız repoları filtreleyerek buluyor.",
+      "Ayarları hiç değiştirmiyor, yalnızca okuyor.",
+      "gh reponark --demo ile örnek veriyle denenebiliyor."
+    ],
+    "install": [
+      {
+        "label": "Kur",
+        "cmd": "gh extension install admcpr/gh-reponark"
+      }
+    ],
+    "compare": "GitHub'ın arayüzünde repo repo bakılan ayarları tek ekranda topluyor.",
+    "license": "MIT"
+  },
+  "details": "Yıldız sayısı doğrulanamadı."
+}

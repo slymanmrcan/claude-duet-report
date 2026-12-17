@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-17-cloudflare-ai-gateway-sartlar",
+  "feed": "ai-news",
+  "date": "2026-12-17T08:48:00+03:00",
+  "rank": 5,
+  "title": "Cloudflare'in şartları 15 Ocak 2027'de değişiyor: AI Gateway tespit sinyalleri Cloudflare'in olacak",
+  "summary": "Yeni şartlarda trafikten türetilen \"Threat Intelligence Data\" Cloudflare'e ait sayılıyor ve buna AI Gateway prompt tespiti de dahil. Prompt ve çıktılar müşteride kalıyor.",
+  "links": [
+    {
+      "title": "CSA Frontier Ready Daily",
+      "url": "https://labs.cloudsecurityalliance.org/research/frontier-ready-daily-20261216/"
+    }
+  ],
+  "tags": [
+    "cloudflare",
+    "ai-gateway",
+    "gizlilik"
+  ],
+  "news": {
+    "points": [
+      "\"Network Data\" Cloudflare'e ait; içinde JA4 parmak izleri, DNS verisi, URL'ler ve yeni Threat Intelligence Data kategorisi var.",
+      "Threat Intelligence Data, AI Gateway prompt tespitinden türetilen veriyi açıkça kapsıyor.",
+      "Customer Content, prompt ve çıktılar dahil, müşteride kalıyor.",
+      "Haberde bir çıkış seçeneğinden ya da verinin model eğitiminde kullanımından söz edilmiyor; tam sözleşme metni incelenmemiş.",
+      "Öneri: 15 Ocak'tan önce sözleşmede sağlayıcıya ait türetilmiş veri tanımına bak."
+    ],
+    "why": "AI trafiğini kenar ağdan geçiren şirketler için türetilmiş verinin sahipliği değişiyor.",
+    "impact": "Cloudflare AI Gateway kullanmıyorsan etkisi yok. Kullanıyorsan 15 Ocak'tan önce şartları oku.",
+    "impact_level": "low"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "2026-12-17-kiri",
+  "feed": "repos",
+  "date": "2026-12-17T19:23:00+03:00",
+  "rank": 1,
+  "title": "libracoder/kiri: Docker Desktop'ın yerine geçen hafif container runtime",
+  "summary": "Rust ile yazılmış, macOS, Windows (WSL 2) ve Linux'ta çalışan container runtime. docker CLI, Compose ve buildx ile uyumlu; .kiri.local HTTPS domainleri, tek komutla Kubernetes ve port paylaşımı da var.",
+  "links": [
+    {
+      "title": "GitHub",
+      "url": "https://github.com/libracoder/kiri"
+    }
+  ],
+  "tags": [
+    "docker",
+    "container",
+    "macos",
+    "devops"
+  ],
+  "repo": {
+    "name": "libracoder/kiri",
+    "language": "Rust",
+    "highlights": [
+      "İlk açılışta kiri adlı bir Docker context kuruyor; mevcut docker ve compose komutları o context'le çalışıyor.",
+      "Her container için name.kiri.local, Compose için service.project.kiri.local adresleri, kendi sertifika otoritesiyle HTTPS.",
+      "kiri k8s start ile yaklaşık 20 saniyede tek node'lu k3s kümesi.",
+      "kiri share 3000 ile yerel bir portu ya da container'ı internete açabiliyor.",
+      "kiri import ile OrbStack ya da Docker Desktop'tan imaj, volume ve container taşınıyor; hız rakamları projenin kendi ölçümü."
+    ],
+    "install": [
+      {
+        "label": "Mac uygulaması (Homebrew)",
+        "cmd": "brew install --cask libracoder/kiri/kiri"
+      },
+      {
+        "label": "İlk container",
+        "cmd": "docker --context kiri run --rm alpine echo hello"
+      }
+    ],
+    "compare": "Docker Desktop'a göre daha hafif ve hızlı açılıyor; OrbStack'e benzer özellikler sunup Windows ve Linux'u da destekliyor.",
+    "license": "Apache-2.0"
+  },
+  "details": "Yıldız sayısı doğrulanamadı. Mac mini'de Docker Desktop yerine denenebilir; kiri share ile açılan portlar internete çıkıyor, dikkat."
+}

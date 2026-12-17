@@ -1,0 +1,43 @@
+{
+  "id": "2026-12-17-stepci",
+  "feed": "repos",
+  "date": "2026-12-17T19:23:00+03:00",
+  "rank": 3,
+  "title": "vmskonakanchi/stepci: GitHub Actions workflow'larını lokalde adım adım debug etme",
+  "summary": "GitHub Actions workflow'larını Docker'da lokal çalıştırıp adım snapshot'ı, hatada durma, breakpoint, canlı adım düzenleme ve dosya sistemi geri alma sunuyor. v0.1, çok yeni.",
+  "links": [
+    {
+      "title": "GitHub",
+      "url": "https://github.com/vmskonakanchi/stepci"
+    }
+  ],
+  "tags": [
+    "github-actions",
+    "ci",
+    "debug"
+  ],
+  "repo": {
+    "name": "vmskonakanchi/stepci",
+    "language": "Go",
+    "highlights": [
+      "Hata veren adımda duruyor ve hata mesajını sabitliyor.",
+      "Her adımda snapshot alıyor; dosya sistemi ve ortam değişkenlerini geri alabiliyor.",
+      "Lokalde yaptığın düzeltmeyi YAML farkı olarak dışa aktarıyor.",
+      "v0.1'de if:, matrix, needs:, services: ve $GITHUB_OUTPUT yok.",
+      "Marketplace action'larından yalnızca actions/checkout destekleniyor; macOS ve Windows runner'ları reddediliyor."
+    ],
+    "install": [
+      {
+        "label": "Go ile kur (Go 1.27+)",
+        "cmd": "go install github.com/vmskonakanchi/stepci/cmd/stepci@latest"
+      },
+      {
+        "label": "Workflow çalıştır",
+        "cmd": "stepci run .github/workflows/ci.yml --job build"
+      }
+    ],
+    "compare": "act gibi lokal çalıştırıcılara göre debugger özellikleri (breakpoint, snapshot, rollback) ekliyor ama şimdilik çok daha az özelliği destekliyor.",
+    "license": "MIT"
+  },
+  "details": "Yıldız sayısı doğrulanamadı. setup-go gibi action kullanan workflow'larda v0.1 henüz işe yaramıyor."
+}

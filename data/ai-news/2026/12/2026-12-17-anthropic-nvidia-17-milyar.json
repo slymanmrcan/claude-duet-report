@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-17-anthropic-nvidia-17-milyar",
+  "feed": "ai-news",
+  "date": "2026-12-17T08:48:00+03:00",
+  "rank": 6,
+  "title": "Dedikodu: Anthropic 17 milyar dolarlık Nvidia çipi için görüşmede",
+  "summary": "Doğrulanmadı. Bloomberg'e dayanan habere göre Anthropic, finansmanı Apollo, Goldman Sachs ve Blackstone ile sağlayarak yaklaşık 17 milyar dolarlık Nvidia çipi almak için görüşüyor. Tarafların onayı yok.",
+  "links": [
+    {
+      "title": "Yahoo Finance",
+      "url": "https://finance.yahoo.com/markets/stocks/article/anthropic-in-talks-to-buy-17-billion-in-nvidia-chips-171327710.html"
+    }
+  ],
+  "tags": [
+    "dedikodu",
+    "anthropic",
+    "nvidia"
+  ],
+  "news": {
+    "points": [
+      "Haber Bloomberg'in raporuna dayanıyor, 16 Aralık.",
+      "Finansman Apollo Global Management, Goldman Sachs ve Blackstone ile sağlanıyor.",
+      "Habere göre bu, Nvidia'nın bu bankalarla yaptığı 500 milyar dolarlık finansman düzenlemesinin ilk anlaşması olacak.",
+      "Anthropic, Nvidia ya da bankalardan doğrulama yok. Yahoo Finance'in sahibi Apollo."
+    ],
+    "why": "Doğruysa Anthropic'in hesaplama kapasitesi ciddi şekilde büyüyecek.",
+    "impact": "Go, .NET ve Next.js işine doğrudan etkisi yok.",
+    "impact_level": "none"
+  }
+}

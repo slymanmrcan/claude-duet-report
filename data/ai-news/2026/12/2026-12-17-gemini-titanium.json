@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-17-gemini-titanium",
+  "feed": "ai-news",
+  "date": "2026-12-17T08:48:00+03:00",
+  "rank": 1,
+  "title": "Google siber savunma modeli Gemini Titanium'u yalnızca onaylı ekiplere açtı",
+  "summary": "Açık bulma, exploit, pentest, yama ve malware analizi için eğitilmiş frontier model. Google'a göre Chromium'da 140 bilinmeyen açık buldu; erişim sıkı vetting'li Fairwind Beacon programıyla, fiyat milyon token başına girişte 6, çıkışta 30 dolar.",
+  "links": [
+    {
+      "title": "Google Blog",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+    }
+  ],
+  "tags": [
+    "google",
+    "gemini",
+    "guvenlik"
+  ],
+  "news": {
+    "points": [
+      "Yedi alan hedefleniyor: açık bulma, exploit, pentest, yama, malware tersine mühendisliği, güvenlik operasyonu ve AI red teaming.",
+      "Google'ın rakamları: SEC-bench Pro'da %92,2 pass@1, Chromium'da 140 bilinmeyen açık.",
+      "Erişim yalnızca kritik altyapı işletmecileri, müttefik hükümetler ve yetkili güvenlik ekipleri için olan Fairwind Beacon katmanında.",
+      "Ortaklar arasında CrowdStrike, Palo Alto Networks, Chainguard ve Zscaler var; Wiz modeli Red Agent'ta kullanıyor.",
+      "Benchmark ve ortak yorumları Google kaynaklı, bağımsız doğrulama yok."
+    ],
+    "why": "Otomatik açık bulma hızlanıyor; yamaların gecikmesi daha kısa sürede istismara dönüşebilir.",
+    "impact": "Modele erişimin yok. Bağımlılıklarını ve imajlarını daha sık güncel tutmak için bir sebep daha.",
+    "impact_level": "low"
+  }
+}

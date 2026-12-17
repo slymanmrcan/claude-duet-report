@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-17-hop",
+  "feed": "repos",
+  "date": "2026-12-17T19:23:00+03:00",
+  "rank": 2,
+  "title": "p-arndt/hop: SSH filonu tek TUI'den yöneten araç",
+  "summary": "Her sunucuya tek bağlantı açıp ek shell'leri, SFTP tarayıcısını, uzak editör sekmelerini ve tunnel'ları aynı bağlantı üzerinden açan terminal arayüzü. Erken geliştirme aşamasında.",
+  "links": [
+    {
+      "title": "GitHub",
+      "url": "https://github.com/p-arndt/hop"
+    }
+  ],
+  "tags": [
+    "ssh",
+    "tui",
+    "devops"
+  ],
+  "repo": {
+    "name": "p-arndt/hop",
+    "language": "Go",
+    "highlights": [
+      "Aynı host'ta birden fazla shell, yeniden kimlik doğrulama olmadan.",
+      "SFTP tarayıcısı aynı bağlantı üzerinden; indirme ve yerelde açma var.",
+      "Dosyada enter'a basınca $EDITOR sunucuda çalışıyor, kaydetmek gerçek dosyayı yazıyor.",
+      "SSH config'teki ProxyJump ve ProxyCommand (aws ssm, cloudflared gibi) olduğu gibi çalışıyor; tunnel'lar host başına tanımlanıyor.",
+      "Bağlantı koparsa r ile shell'ler, tarayıcı ve tunnel'lar geri geliyor."
+    ],
+    "install": [
+      {
+        "label": "Kur (macOS, Linux)",
+        "cmd": "curl -fsSL https://raw.githubusercontent.com/p-arndt/hop/main/scripts/install.sh | sh"
+      }
+    ],
+    "compare": "tmux ve ayrı SFTP istemcisi yerine her şeyi tek SSH bağlantısında topluyor."
+  },
+  "details": "Repoda LICENSE dosyası yok; yıldız sayısı doğrulanamadı. README erken geliştirme aşamasında olduğunu söylüyor. Kurulum script'ini çalıştırmadan önce okumak iyi olur."
+}

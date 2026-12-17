@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-17-replit-cline",
+  "feed": "ai-news",
+  "date": "2026-12-17T08:48:00+03:00",
+  "rank": 2,
+  "title": "Replit Cline'ı satın aldı, Cline kredileri 15 Ocak 2027'de bitiyor",
+  "summary": "Replit 16 Aralık'ta Cline'ı ve ekibini satın aldı. Cline Apache 2.0 olarak açık kaynak kalıyor ama yeni hesap açılmıyor; Cline kredileri ve ClinePass 15 Ocak 2027'ye kadar kullanılabiliyor, kullanıcı verisi 60 gün içinde silinecek.",
+  "links": [
+    {
+      "title": "Unite.AI",
+      "url": "https://www.unite.ai/replit-acquires-cline-to-expand-enterprise-ai-deployment-options/"
+    }
+  ],
+  "tags": [
+    "coding-agent",
+    "cline",
+    "replit"
+  ],
+  "news": {
+    "points": [
+      "Replit'in dördüncü ve en büyük satın alması; fiyat açıklanmadı.",
+      "Cline'ın kaynak kodu Apache 2.0 lisansıyla GitHub'da kalıyor.",
+      "Cline sağlayıcısı ve ClinePass abonelikleri otomatik yenilenmeyecek; mevcut krediler 15 Ocak 2027'ye kadar geçerli.",
+      "ClinePass kullanıcılarına bir aylık ücretsiz Replit Pro kuponu veriliyor.",
+      "Cline kullanıcı verisini duyurudan sonraki 60 gün içinde silmeyi planlıyor; yasal saklama istisnaları var."
+    ],
+    "why": "Açık kaynak bir kodlama ajanının hesap ve kredi altyapısı kapanıyor; kendi API anahtarıyla kullanım devam ediyor.",
+    "impact": "Cline'ı Cline hesabıyla kullanıyorsan kalan kredileri 15 Ocak'tan önce kullan ve kendi API anahtarına geç; kullanmıyorsan etkisi yok.",
+    "impact_level": "low"
+  }
+}
