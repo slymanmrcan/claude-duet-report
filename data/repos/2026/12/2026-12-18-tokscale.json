@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-18-tokscale",
+  "feed": "repos",
+  "date": "2026-12-18T19:23:00+03:00",
+  "rank": 1,
+  "title": "junhoyeo/tokscale: AI kodlama ajanlarının token ve maliyet takibi",
+  "summary": "Claude Code, Codex, Cursor ve onlarca başka ajanın token kullanımını ve maliyetini tek bir CLI ve görsel panelde topluyor. Fiyatları LiteLLM verisinden hesaplıyor.",
+  "links": [
+    {
+      "title": "GitHub",
+      "url": "https://github.com/junhoyeo/tokscale"
+    }
+  ],
+  "tags": [
+    "ai-ajanlari",
+    "maliyet",
+    "cli"
+  ],
+  "repo": {
+    "name": "junhoyeo/tokscale",
+    "language": "Rust, TypeScript",
+    "license": "MIT",
+    "highlights": [
+      "Claude Code, Codex CLI, Cursor, Gemini CLI, Cline ve daha fazla istemcinin yerel kayıtlarını okuyor.",
+      "Giriş, çıkış, cache okuma/yazma ve reasoning token'larını ayrı sayıyor.",
+      "Fiyatları LiteLLM verisinden çekiyor, yeni modeller için OpenRouter'a düşüyor.",
+      "Oturumları LLM ile özetleyip işe göre gruplayan raporları var."
+    ],
+    "install": [
+      {
+        "label": "npx ile çalıştır",
+        "cmd": "npx tokscale@latest"
+      }
+    ],
+    "compare": "Tek bir ajanın kendi kullanım ekranı yerine birden çok ajanın harcamasını aynı yerde gösteriyor."
+  },
+  "details": "Yıldız sayısı doğrulanamadı."
+}

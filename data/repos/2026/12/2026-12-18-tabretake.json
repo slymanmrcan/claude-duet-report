@@ -1,0 +1,43 @@
+{
+  "id": "2026-12-18-tabretake",
+  "feed": "repos",
+  "date": "2026-12-18T19:23:00+03:00",
+  "rank": 3,
+  "title": "gnawbit/tabretake: web uygulaması demosundan README GIF'i ve dikey video",
+  "summary": "Bir web uygulamasında yaptığın adımları kaydedip README GIF'i ve 9:16 MP4 video üretiyor. Arayüz değişince aynı adımları yeniden oynatıp demoyu tazeliyor.",
+  "links": [
+    {
+      "title": "GitHub",
+      "url": "https://github.com/gnawbit/tabretake"
+    }
+  ],
+  "tags": [
+    "demo",
+    "playwright",
+    "dokumantasyon"
+  ],
+  "repo": {
+    "name": "gnawbit/tabretake",
+    "language": "TypeScript (Node.js)",
+    "license": "MIT",
+    "latest_release": "0.7.1",
+    "highlights": [
+      "Adımlar JSON dosyasına kaydediliyor, UI değişince tabretake run ile yeniden çekiliyor.",
+      "README GIF'i, 16:9 ve 9:16 MP4 çıktısı veriyor.",
+      "Claude Code, Codex ve Cursor için agent skill'i var.",
+      "Node.js 22 ya da 24 ile Chrome veya Edge gerekiyor; Playwright kullanıyor."
+    ],
+    "install": [
+      {
+        "label": "npm ile kur",
+        "cmd": "npm install --global --include=optional @gnawbit/tabretake@0.7.1"
+      },
+      {
+        "label": "Demo kaydet",
+        "cmd": "tabretake capture --url http://localhost:3000 --out demo.json --run --readme --vertical"
+      }
+    ],
+    "compare": "Elle ekran kaydı almak yerine tekrar oynatılabilen bir demo senaryosu tutuyor."
+  },
+  "details": "Yıldız sayısı doğrulanamadı. QR menü ürününün demo videosu için kullanılabilir."
+}

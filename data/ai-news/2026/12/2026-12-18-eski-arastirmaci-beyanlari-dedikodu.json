@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-18-eski-arastirmaci-beyanlari-dedikodu",
+  "feed": "ai-news",
+  "date": "2026-12-18T08:48:00+03:00",
+  "rank": 6,
+  "title": "Dedikodu: eski OpenAI ve Anthropic çalışanları lansman öncesi güvenlik şartlarının gevşetildiğini iddia etti",
+  "summary": "Doğrulanmadı. TechCrunch'a dayanan habere göre dört eyaletin başsavcılarının açtığı davaya eski OpenAI ve Anthropic araştırmacılarının yeminli beyanları sunuldu. İddialar şirketlerce doğrulanmadı.",
+  "links": [
+    {
+      "title": "AI Weekly (TechCrunch'a dayanıyor)",
+      "url": "https://aiweekly.co/ai-news-today/edition/2026-12-17"
+    }
+  ],
+  "tags": [
+    "dedikodu",
+    "openai",
+    "anthropic",
+    "yapay-zeka-guvenligi"
+  ],
+  "news": {
+    "points": [
+      "Kaynak TechCrunch, 17 Aralık; burada AI Weekly'nin özetinden okundu.",
+      "Beyanlar, OpenAI, Anthropic, Google, Meta ve SpaceX'e açılan dört eyaletlik davaya sunuldu.",
+      "Beyanlarda iki şirkette de lansman öncesinde güvenlik şartlarının gevşetildiği iddia ediliyor.",
+      "Bunlar davadaki iddialar; şirketler doğrulamadı, mahkeme karar vermedi."
+    ],
+    "why": "Dava ilerlerse büyük AI şirketlerinin güvenlik süreçleri hukuken sorgulanacak.",
+    "impact": "Go, .NET ve Next.js işine doğrudan etkisi yok.",
+    "impact_level": "none"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-18-google-workspace-mcp-zorunlulugu",
+  "feed": "ai-news",
+  "date": "2026-12-18T08:48:00+03:00",
+  "rank": 2,
+  "title": "Google Workspace: üçüncü taraf AI ajanları 1 Şubat 2027'den itibaren MCP sunucularını kullanacak",
+  "summary": "OpenTools'a göre 1 Şubat 2027'den itibaren Gmail, Drive ve Calendar verisine erişen üçüncü taraf AI ajanları Google'ın Workspace MCP sunucularını ya da Workspace CLI'ı kullanmak zorunda olacak. Saklama sınırı 30 gün.",
+  "links": [
+    {
+      "title": "OpenTools",
+      "url": "https://opentools.ai/news/google-workspace-mcp-requirement-february-2027-ai-agents-gmail-drive-30-day-rule-guide"
+    },
+    {
+      "title": "dev.to özeti",
+      "url": "https://dev.to/trillioniar_s_14a3c313e14/ai-news-today-dec-18-the-keys-are-held-by-someone-else-3a79"
+    }
+  ],
+  "tags": [
+    "google",
+    "mcp",
+    "ajanlar"
+  ],
+  "news": {
+    "points": [
+      "Kural Google'ın Workspace AI Tools Addendum metninde; metin en son 24 Kasım 2026'da değişmiş.",
+      "Erişim Google'ın MCP sunucuları ya da Workspace CLI üzerinden olacak; bu sınıflandırmadan kaçmak için gizleme yasak.",
+      "Google'dan alınan teknik bilgi en fazla 30 gün saklanabilecek; kullanıcı verisi model eğitimi ya da değerlendirmesinde kullanılamayacak.",
+      "Uygulamanın 1 Şubat 2027'de başlayacağını OpenTools bildiriyor; kural ihlalinde Google erişimi kısıtlayabiliyor."
+    ],
+    "why": "Gmail, Drive ya da Calendar'a doğrudan API ile bağlanan ajan ürünlerinin mimarisi değişecek.",
+    "impact": "Kendi projelerinde Google API'lerine bağlanan bir AI ajanı yoksa etkisi yok; varsa 1 Şubat 2027'ye kadar MCP sunucusuna geçmen gerekecek.",
+    "impact_level": "low"
+  }
+}

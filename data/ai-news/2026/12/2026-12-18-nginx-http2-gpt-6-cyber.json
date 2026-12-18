@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-18-nginx-http2-gpt-6-cyber",
+  "feed": "ai-news",
+  "date": "2026-12-18T08:48:00+03:00",
+  "rank": 1,
+  "title": "NGINX HTTP/2 açığı (CVE-2026-123007): GPT-6 Cyber her denemede istismar etti",
+  "summary": "NGINX 1.9.5 ile 1.31.8 arası HTTP/2 açığından etkileniyor, düzeltme 1.31.9 ve 1.30.7'de. OpenAI'ye göre GPT-6 Cyber modeli yük altındaki sunucuda her denemede kod çalıştırdı.",
+  "links": [
+    {
+      "title": "AI Weekly",
+      "url": "https://aiweekly.co/alerts/openais-gpt-6-cyber-adapts-exploit-to-hit-nginx-every-run"
+    }
+  ],
+  "tags": [
+    "guvenlik",
+    "nginx",
+    "openai"
+  ],
+  "news": {
+    "points": [
+      "Etkilenen: NGINX 1.9.5 - 1.31.8, HTTP/2. Düzeltme: NGINX Open Source 1.31.9 ve 1.30.7.",
+      "OpenAI'nin açıklamasına göre model, yük altındaki bir Rocky Linux sunucusunda her denemede kod çalıştırdı; sabit kodlu exploit aynı koşulda başarısız oldu.",
+      "Model hedef nesnesi bozulunca belleği canlı okuyup başka bir nesneye geçmiş. Bunlar OpenAI'nin kendi iddiası, bağımsız doğrulama yok.",
+      "Açığı Japon güvenlik firması Ikotas Labs bulmuş.",
+      "Censys 19 Kasım itibarıyla internete açık yaklaşık 8,8 milyon servis sayıyor."
+    ],
+    "why": "Sunucularda NGINX ters proxy olarak çok yaygın; AI modellerinin exploit'i ortama göre uyarlayabilmesi yama süresini kısaltıyor.",
+    "impact": "Oracle Cloud ve VPS'lerdeki NGINX sürümünü kontrol et; 1.31.9 ya da 1.30.7'ye geç, Docker imajlarını yenile.",
+    "impact_level": "high"
+  }
+}

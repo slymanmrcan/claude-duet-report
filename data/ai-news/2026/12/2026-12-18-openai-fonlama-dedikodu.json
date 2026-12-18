@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-18-openai-fonlama-dedikodu",
+  "feed": "ai-news",
+  "date": "2026-12-18T08:48:00+03:00",
+  "rank": 5,
+  "title": "Dedikodu: OpenAI'nin 20 milyar dolarlık turu tıkandı, hedef değerleme 1,25 trilyona indi",
+  "summary": "Doğrulanmadı. Fortune'un haberine göre OpenAI, Kasım başında açılan 20 milyar dolarlık turun 11 milyarını topladı ve hedef değerlemeyi en az 1,4 trilyondan 1,25 trilyon dolara indirdi.",
+  "links": [
+    {
+      "title": "AI Weekly (Fortune'a dayanıyor)",
+      "url": "https://aiweekly.co/ai-news-today/edition/2026-12-17"
+    }
+  ],
+  "tags": [
+    "dedikodu",
+    "openai",
+    "yatirim"
+  ],
+  "news": {
+    "points": [
+      "Kaynak Fortune, 17 Aralık; burada AI Weekly'nin özetinden okundu.",
+      "Turun 11 milyar doları toplandı, hedef 20 milyar dolar.",
+      "Habere göre yatırımcılar zayıf 4. çeyrek gelirini, yüksek nakit yakımını ve Anthropic hisselerine kolay erişimi gerekçe gösteriyor.",
+      "OpenAI'den doğrulama yok."
+    ],
+    "why": "Doğruysa büyük AI şirketlerinin fonlanmasında soğuma olduğunu gösteriyor.",
+    "impact": "Go, .NET ve Next.js işine doğrudan etkisi yok.",
+    "impact_level": "none"
+  }
+}

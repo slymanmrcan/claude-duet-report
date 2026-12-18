@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-18-anthropic-rust-sdk-beta",
+  "feed": "ai-news",
+  "date": "2026-12-18T08:48:00+03:00",
+  "rank": 4,
+  "title": "Anthropic Rust SDK açık betada",
+  "summary": "Anthropic, Claude API için resmi Rust istemcisini açık beta olarak yayımladı. cargo add anthropic ile kuruluyor; 1.0'a kadar API'si kırılabilir.",
+  "links": [
+    {
+      "title": "AI Weekly",
+      "url": "https://aiweekly.co/ai-news-today/edition/2026-12-17"
+    },
+    {
+      "title": "The Neuron",
+      "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-17-2026/"
+    }
+  ],
+  "tags": [
+    "anthropic",
+    "rust",
+    "sdk"
+  ],
+  "news": {
+    "points": [
+      "Kurulum: cargo add anthropic.",
+      "Tipli istek ve yanıtlar, streaming, structured output, retry, sayfalama ve OpenTelemetry izleme var.",
+      "Amazon Bedrock, Google Cloud ve Microsoft Foundry'yi de hedefliyor.",
+      "Beta sürecinde 1.0'a kadar kırıcı değişiklik gelebilir."
+    ],
+    "why": "Rust projelerinde Claude API'yi elle HTTP yazmadan kullanmak mümkün oldu.",
+    "impact": "Go ve .NET işine doğrudan etkisi yok; Rust ile bir şey yazarsan resmi SDK artık var.",
+    "impact_level": "none"
+  }
+}

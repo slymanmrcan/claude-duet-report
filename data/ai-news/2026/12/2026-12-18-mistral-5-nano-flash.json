@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-18-mistral-5-nano-flash",
+  "feed": "ai-news",
+  "date": "2026-12-18T08:48:00+03:00",
+  "rank": 3,
+  "title": "Mistral 5 Nano ve Flash: açık ağırlıklı MoE modeller önizlemede",
+  "summary": "Mistral 17 Aralık'ta Mistral 5 Nano (95B toplam, 7B aktif) ve Flash'ı (422B toplam, 24B aktif) önizleme olarak yayımladı. Ağırlıklar açık, OpenRouter ve Mistral API'de var.",
+  "links": [
+    {
+      "title": "Mistral",
+      "url": "https://mistral.ai/news/mistral-5/"
+    }
+  ],
+  "tags": [
+    "mistral",
+    "acik-agirlik",
+    "llm"
+  ],
+  "news": {
+    "points": [
+      "Nano: 95B toplam, 7B aktif parametre; tek NVIDIA Hopper GPU'da çalışabiliyor.",
+      "Flash: 422B toplam, 24B aktif parametre.",
+      "Fiyat (milyon token, giriş / önbellekli giriş / çıkış): Flash $0.21 / $0.025 / $0.60, Nano $0.105 / $0.0125 / $0.30.",
+      "Lisans: Mistral Ecosystem Open-Weight 5, Mistral'ın değiştirilmiş MIT dediği lisans.",
+      "Ağırlıklar Hugging Face'te; OpenRouter, Mistral API ve Mistral Vibe ücretli kullanıcılarında erişilebilir."
+    ],
+    "why": "Açık ağırlıklı ve ucuz bir MoE seçeneği; Nano'nun tek GPU'ya sığması kendi sunucunda çalıştırmayı mümkün kılıyor.",
+    "impact": "Ucuz bir API modeli arıyorsan Flash'ı OpenRouter'dan deneyebilirsin; mevcut işine doğrudan etkisi yok.",
+    "impact_level": "low"
+  }
+}

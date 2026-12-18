@@ -1,0 +1,49 @@
+{
+  "id": "2026-12-18-nodejs-26-15-1-json-parse",
+  "feed": "lang-updates",
+  "date": "2026-12-18T10:37:00+03:00",
+  "rank": 1,
+  "title": "Node.js 26.15.1: JSON.parse'ta kritik açık (CVE-2026-143945)",
+  "summary": "17 Aralık'ta çıkan 26.15.1, V8'in JSON parser'ındaki kritik bir açığı kapatıyor. Bozuk JSON reddedilince bellek bozuk kalıyor; süreç çökebiliyor, uzaktan kod çalıştırma da gösterildi. 24.x ve 22.x etkilenmiyor.",
+  "links": [
+    {
+      "title": "Node.js: December 2026 JSON.parse vulnerability",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability"
+    }
+  ],
+  "tags": [
+    "nodejs",
+    "guvenlik"
+  ],
+  "advisory": {
+    "product": "Node.js",
+    "version": "26.15.1",
+    "kind": "security",
+    "severity": "critical",
+    "affected_versions": "26.15.0 ve öncesi 26.x, 27.0.0-alpha.0.3.0 ve öncesi. 24.x ve 22.x etkilenmiyor.",
+    "fixed_in": [
+      "26.15.1",
+      "27.0.0-alpha.0.4.0"
+    ],
+    "cve": [
+      "CVE-2026-143945"
+    ],
+    "highlights": [
+      "Bazı derin iç içe, bozuk JSON'lar reddedilince SyntaxError atılıyor ama süreç bozuk bellekle çalışmaya devam ediyor.",
+      "try/catch korumuyor; framework'lerin JSON body parser'ları da etkileniyor.",
+      "Node.js ekibi 26.15.0 üzerinde çalışan bir RCE exploit'i gösterdi; önünde NGINX olan uygulamada bu exploit durdu, ama çökertme ve başka istismar yolları açık.",
+      "Tek çözüm güncellemek; güncellemeden sonra tüm Node süreçlerini ve eski imajdan kurulan konteynerleri yeniden başlat."
+    ],
+    "upgrade": [
+      {
+        "label": "Sürümü kontrol et",
+        "cmd": "node --version"
+      },
+      {
+        "label": "Docker imajını yenile",
+        "cmd": "docker pull node:26"
+      }
+    ]
+  },
+  "details": "Next.js'i node:26 imajıyla çalıştırıyorsan imajı yenileyip konteynerleri yeniden başlatman gerekiyor."
+}

@@ -1,0 +1,43 @@
+{
+  "id": "2026-12-18-turf",
+  "feed": "repos",
+  "date": "2026-12-18T19:23:00+03:00",
+  "rank": 2,
+  "title": "turfbuild/turf: AI ajanıyla yönetilen Terraform uyumlu IaC motoru",
+  "summary": "Terraform HCL ve modül registry'sini destekleyen, OpenTofu provider'larıyla çalışan bir altyapı motoru. Plan ve uygulama akışını Claude Code ya da Cursor'dan MCP sunucusu üzerinden yürütüyorsun.",
+  "links": [
+    {
+      "title": "GitHub",
+      "url": "https://github.com/turfbuild/turf"
+    }
+  ],
+  "tags": [
+    "iac",
+    "terraform",
+    "mcp"
+  ],
+  "repo": {
+    "name": "turfbuild/turf",
+    "language": "Go",
+    "license": "MPL-2.0 (yalnızca CLI)",
+    "highlights": [
+      "Asıl ürün turf MCP sunucusu; bu repodaki CLI onu kullanan örnek bir arayüz.",
+      "Terraform HCL ve modül registry'si destekleniyor, herhangi bir OpenTofu provider'ıyla çalışıyor.",
+      "CLI MPL-2.0, ama sunucu, motor ve arayüzle birlikte dağıtılan paket Turf Community Edition lisansıyla geliyor.",
+      "Bireyler, eğitim ve küçük işletmeler için ücretsiz; kamu kurumları ve büyük şirketler ticari lisans almalı.",
+      "Anonim kullanım telemetrisi varsayılan olarak açık; turf telemetry off ile kapatılıyor."
+    ],
+    "install": [
+      {
+        "label": "Homebrew ile kur",
+        "cmd": "brew install restatedev/tap/restate-server turfbuild/tap/turf"
+      },
+      {
+        "label": "Telemetriyi kapat",
+        "cmd": "turf telemetry off"
+      }
+    ],
+    "compare": "Terraform ya da OpenTofu CLI'ı yerine planı bir AI ajanının yürüttüğü bir akış sunuyor."
+  },
+  "details": "Yıldız sayısı doğrulanamadı. Kullanmadan önce lisans şartlarını kabul etmen gerekiyor; şartları turf.build/license sayfasında oku."
+}

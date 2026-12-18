@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-18-nextjs-17-webpack-kaldiriliyor",
+  "feed": "lang-updates",
+  "date": "2026-12-18T18:37:00+03:00",
+  "rank": 2,
+  "title": "Next.js 17 webpack desteğini kaldırıyor, Next.js 16 LTS 2028 sonuna uzatıldı",
+  "summary": "Next.js 16 Aralık'ta duyurdu: 2027 başında çıkacak Next.js 17'de Turbopack tek bundler olacak. Next.js 16 LTS, 17 çıktıktan sonra en az 18 ay kritik hata ve güvenlik yaması alacak.",
+  "links": [
+    {
+      "title": "Next.js Blog",
+      "url": "https://nextjs.org/blog/deprecating-webpack-support-as-nextjs-moves-to-turbopack"
+    }
+  ],
+  "tags": [
+    "nextjs",
+    "turbopack",
+    "webpack"
+  ],
+  "advisory": {
+    "product": "Next.js",
+    "version": "17 (2027 başı)",
+    "kind": "eol",
+    "affected_versions": "webpack ile build alan Next.js projeleri",
+    "highlights": [
+      "Next.js 17'de webpack desteği tamamen kalkıyor, Turbopack tek bundler.",
+      "Next.js 16 LTS, 17 çıktıktan sonra en az 18 ay (2028 sonuna kadar) kritik hata ve güvenlik yaması alacak.",
+      "Özel webpack config yoksa 16.5'e geçip script'lerden --webpack'i silmek genelde yetiyor.",
+      "Özel loader, plugin ya da alias varsa Turbopack geçiş rehberine bakmak gerekiyor; çoğu webpack loader'ı destekleniyor.",
+      "Next.js 16.5 ile 16 LTS'de kalanlar özel webpack sürümü kullanabiliyor."
+    ],
+    "upgrade": [
+      {
+        "label": "16.5'e geç",
+        "cmd": "npm install next@16.5"
+      }
+    ]
+  }
+}
