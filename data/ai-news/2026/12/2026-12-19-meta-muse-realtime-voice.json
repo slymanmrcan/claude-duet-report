@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-19-meta-muse-realtime-voice",
+  "feed": "ai-news",
+  "date": "2026-12-19T08:48:00+03:00",
+  "rank": 2,
+  "title": "Meta Muse Realtime Voice geliştiricilere açıldı: dakikası 0,02 dolar",
+  "summary": "Meta, MUSE asistanının gerçek zamanlı konuşmadan konuşmaya modelini dış geliştiricilere açtı. Mevcut ajanlara sesli arayüz ekliyor; 200'den fazla ses ve 11 dil var.",
+  "links": [
+    {
+      "title": "VectorWire",
+      "url": "https://vectorwire.ai/daily/2026-12-18"
+    },
+    {
+      "title": "The Neuron",
+      "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-18-2026/"
+    }
+  ],
+  "tags": [
+    "meta",
+    "ses",
+    "api"
+  ],
+  "news": {
+    "points": [
+      "Model adı muse-realtime-voice-1.0; konuşmadan konuşmaya çalışıyor.",
+      "Fiyat bağlı kalınan dakika başına 0,02 dolar, üstüne reasoning ücreti ekleniyor.",
+      "200'den fazla ses, 11 dil.",
+      "Zor işleri arka plandaki ajana devredip konuşmayı sürdürebiliyor.",
+      "The Neuron'a göre Gemini Live'dan ucuz ama benchmark'larda Google'ın modellerinin gerisinde."
+    ],
+    "why": "Ajanlara sesli arayüz eklemek için yeni ve ucuz bir seçenek.",
+    "impact": "Sesli bir ürün yapmıyorsan etkisi yok.",
+    "impact_level": "none"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-19-tsinghua-ecc-astra-dedikodu",
+  "feed": "ai-news",
+  "date": "2026-12-19T08:48:00+03:00",
+  "rank": 6,
+  "title": "Dedikodu: Tsinghua'dan bir matematikçi GPT-6.3 Astra ile ECC'ye klasik bir saldırı yöntemi geliştirdiğini söylüyor",
+  "summary": "Doğrulanmadı. Tsinghua'dan Kaiyi Zhang'ın ön baskısı, eliptik eğri şifrelemesinin temel problemine kuantum dışı bir algoritma öneriyor ve tasarımın çoğunu GPT-6.3 Astra'ya atfediyor. Yöntem gerçek şifrelemeyi kıracak kadar hızlı değil.",
+  "links": [
+    {
+      "title": "Kill The AI özeti",
+      "url": "https://killtheai.com/news/top-10-ai-news-today-december-18-2026/"
+    },
+    {
+      "title": "VectorWire",
+      "url": "https://vectorwire.ai/daily/2026-12-18"
+    }
+  ],
+  "tags": [
+    "dedikodu",
+    "kriptografi",
+    "openai"
+  ],
+  "news": {
+    "points": [
+      "Çalışma bir ön baskı; makaleye göre bir insan henüz kontrol etmedi.",
+      "Zhang 256 bitlik bir eğri için yaklaşık 2^151 işlem tahmin ediyor, bu gerçek donanımın çok ötesinde.",
+      "Ertesi gün Eike Kiltz bir sabiti iyileştirdi; Schneier'in alıntıladığı kriptograflara göre yöntem yine de pratik değil.",
+      "The Neuron haberin kaynağı olarak Financial Times'ı gösteriyor."
+    ],
+    "why": "AI modellerinin kriptografi araştırmasında kullanılması dikkat çekiyor, ama şu an pratik bir tehdit yok.",
+    "impact": "Sunucularındaki TLS ya da SSH anahtarları için yapman gereken bir şey yok.",
+    "impact_level": "none"
+  }
+}

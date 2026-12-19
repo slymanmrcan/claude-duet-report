@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-19-claude-conjectures",
+  "feed": "ai-news",
+  "date": "2026-12-19T08:48:00+03:00",
+  "rank": 4,
+  "title": "Anthropic Claude Conjectures: yüzlerce biyoloji hipotezi ve 100 milyon dolara kadar hibe",
+  "summary": "Anthropic, Claude ajanlarının açık genom verisinden çıkardığı yüzlerce biyoloji hipotezini yayımladı. Bunları test edecek bilim insanlarına toplam 100 milyon dolara kadar hibe veriyor.",
+  "links": [
+    {
+      "title": "Kill The AI özeti",
+      "url": "https://killtheai.com/news/top-10-ai-news-today-december-18-2026/"
+    },
+    {
+      "title": "dev.to özeti",
+      "url": "https://dev.to/trillioniar_s_14a3c313e14/ai-news-today-dec-18-the-keys-are-held-by-someone-else-3a79"
+    }
+  ],
+  "tags": [
+    "anthropic",
+    "bilim",
+    "biyoloji"
+  ],
+  "news": {
+    "points": [
+      "Ajanlar iki ayda on binlerce aday üretti, katalogda birkaç yüz hipotez yayımlandı.",
+      "Kabul edilen her projeye 120 bin dolar nakit ve 100 bin dolar Claude kredisi.",
+      "Anthropic'in kendi laboratuvarı dört hipotez için ön kanıt buldu; diğerleri doğrulanmış değil.",
+      "Başvuru için kurum onayı ve Claude Team ya da Enterprise planı gerekiyor; değerlendirme Ocak başında başlıyor."
+    ],
+    "why": "AI ajanlarının bilimsel hipotez üretmesi ilk kez bu ölçekte hibeyle test edilecek.",
+    "impact": "Go, .NET ve Next.js işine doğrudan etkisi yok.",
+    "impact_level": "none"
+  }
+}

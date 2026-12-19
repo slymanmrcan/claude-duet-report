@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-19-huawei-cip-2027-dedikodu",
+  "feed": "ai-news",
+  "date": "2026-12-19T08:48:00+03:00",
+  "rank": 7,
+  "title": "Dedikodu: Huawei 2027'de AI çipi sevkiyatını iki katına çıkarıp 2 milyonu geçmeyi hedefliyor",
+  "summary": "Doğrulanmadı. Adı verilmeyen kaynaklara göre Huawei, 2027'de AI çipi sevkiyatını iki katına çıkarıp 2 milyon adedin üstüne taşımayı hedefliyor.",
+  "links": [
+    {
+      "title": "VectorWire",
+      "url": "https://vectorwire.ai/daily/2026-12-18"
+    }
+  ],
+  "tags": [
+    "dedikodu",
+    "huawei",
+    "cip"
+  ],
+  "news": {
+    "points": [
+      "Kaynak adı verilmeyen kişiler; VectorWire'da yalnızca başlık okunabildi.",
+      "Huawei'den açıklama yok."
+    ],
+    "why": "Doğruysa Çin'in Nvidia'ya bağımlılığı azalıyor.",
+    "impact": "Go, .NET ve Next.js işine doğrudan etkisi yok.",
+    "impact_level": "none"
+  }
+}

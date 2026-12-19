@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-19-spacex-broadcom-cip-dedikodu",
+  "feed": "ai-news",
+  "date": "2026-12-19T08:48:00+03:00",
+  "rank": 5,
+  "title": "Dedikodu: SpaceX ve Broadcom birlikte AI çipi geliştiriyor, Musk yalanladı",
+  "summary": "Doğrulanmadı. Reuters'ın haberine göre SpaceX, Broadcom ile birlikte bir AI çipi üzerinde çalışıyor. Elon Musk iddiayı yalanladı.",
+  "links": [
+    {
+      "title": "The Neuron",
+      "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-18-2026/"
+    }
+  ],
+  "tags": [
+    "dedikodu",
+    "spacex",
+    "broadcom",
+    "cip"
+  ],
+  "news": {
+    "points": [
+      "Haber Reuters'a dayanıyor, burada The Neuron'un özetinden okundu.",
+      "Musk iddiayı yalanladı.",
+      "Broadcom'dan açıklama kaynakta yok."
+    ],
+    "why": "Doğruysa özel AI çipi yapan şirketlere bir yenisi ekleniyor.",
+    "impact": "Go, .NET ve Next.js işine doğrudan etkisi yok.",
+    "impact_level": "none"
+  }
+}

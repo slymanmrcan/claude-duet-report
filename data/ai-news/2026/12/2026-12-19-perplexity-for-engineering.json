@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-19-perplexity-for-engineering",
+  "feed": "ai-news",
+  "date": "2026-12-19T08:48:00+03:00",
+  "rank": 3,
+  "title": "Perplexity for Engineering: görev ortasında model değiştiren kodlama ajanı",
+  "summary": "Perplexity'nin yeni kodlama ürünü, bir görevin ortasında farklı kodlama modelleri arasında geçiş yapıp bağlamı koruyor. İşler yerel ya da uzak makinede çalışıyor, laptop kapansa da ajan devam ediyor.",
+  "links": [
+    {
+      "title": "The Neuron",
+      "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-18-2026/"
+    }
+  ],
+  "tags": [
+    "perplexity",
+    "kodlama-ajani"
+  ],
+  "news": {
+    "points": [
+      "Görev sırasında rakip kodlama modelleri arasında geçiş yapıyor, kod bağlamını koruyor.",
+      "İşleri yerel ya da uzak makinede çalıştırıyor.",
+      "Kalıcı ajanlar laptop kapatıldıktan sonra da çalışmaya devam ediyor.",
+      "Fiyat ve erişim bilgisi kaynakta yok."
+    ],
+    "why": "Kodlama ajanı pazarına bir rakip daha ekleniyor; model bağımsız çalışması öne çıkıyor.",
+    "impact": "Claude Code kullanıyorsan şimdilik bir değişiklik gerektirmiyor.",
+    "impact_level": "none"
+  }
+}

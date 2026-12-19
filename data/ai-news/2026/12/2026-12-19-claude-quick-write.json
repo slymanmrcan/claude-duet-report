@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-19-claude-quick-write",
+  "feed": "ai-news",
+  "date": "2026-12-19T08:48:00+03:00",
+  "rank": 1,
+  "title": "Claude Quick Write: masaüstünde her uygulamaya sesle yazma, beta",
+  "summary": "Claude masaüstü uygulamasına Quick Write geldi: bir kısayolu basılı tutup neredeyse her uygulama ya da siteye sesle yazıyorsun. Windows, Mac ve Linux'ta beta; sesli mod 50 dile çıktı.",
+  "links": [
+    {
+      "title": "Kill The AI özeti",
+      "url": "https://killtheai.com/news/top-10-ai-news-today-december-18-2026/"
+    }
+  ],
+  "tags": [
+    "anthropic",
+    "claude",
+    "ses"
+  ],
+  "news": {
+    "points": [
+      "Windows, Mac ve Linux'ta beta; klavye kısayolu basılı tutularak kullanılıyor.",
+      "Ücretsiz ve ücretli bireysel kullanıcılara açık, Team ve Enterprise'da henüz yok.",
+      "Sesli mod 15 dilden 50 dile çıktı, dikte 60 dili destekliyor.",
+      "Habere TechCrunch ve The Verge kaynak gösteriliyor."
+    ],
+    "why": "Masaüstünde yazıyı sesle girmenin yolu artık doğrudan Claude uygulamasından geliyor.",
+    "impact": "Mac mini'de Claude masaüstü uygulamasını kullanıyorsan deneyebilirsin; işine doğrudan etkisi yok.",
+    "impact_level": "low"
+  }
+}
