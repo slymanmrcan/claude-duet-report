@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-20-meta-muse-glimmer-1-5",
+  "feed": "ai-news",
+  "date": "2026-12-20T08:48:00+03:00",
+  "rank": 2,
+  "title": "Meta Muse Glimmer 1.5: Apache 2.0 lisanslı açık ağırlıklı 30B model",
+  "summary": "Meta, 30 milyar parametrelik çok modlu Muse Glimmer 1.5'i Apache 2.0 lisansıyla açık ağırlıklı yayımladı. Ağırlıklar Hugging Face'te tam hassasiyette ve iki 4-bit sürümde.",
+  "links": [
+    {
+      "title": "RIO Rundown, 19 Aralık",
+      "url": "https://riorundown.substack.com/p/ai-news-dec-19-2026-open-models-and"
+    }
+  ],
+  "tags": [
+    "meta",
+    "acik-model",
+    "model"
+  ],
+  "news": {
+    "points": [
+      "Yoğun (dense) 30B, çok modlu model.",
+      "Lisans Apache 2.0; Hugging Face ve Meta'nın geliştirici portalında.",
+      "Meta'nın ölçümüne göre DeepSWE 1.1'de 74,1 puan (Glimmer 1.0: 4,4) ve Terminal-Bench 4.1'de Claude Haiku 5.5'in önünde.",
+      "Karşılaştırma tam adil değil: 1.0 high, 1.5 xhigh düşünme ayarında ölçülmüş."
+    ],
+    "why": "Ticari kullanıma açık lisanslı, tek makinede çalışabilecek boyutta güçlü bir kodlama modeli.",
+    "impact": "4-bit sürümü Mac mini gibi yerel makinede kod asistanı olarak denemeye uygun boyutta.",
+    "impact_level": "low"
+  }
+}

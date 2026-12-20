@@ -1,0 +1,36 @@
+{
+  "id": "2026-12-20-lutnick-cip-kapatma-kurali",
+  "feed": "ai-news",
+  "date": "2026-12-20T08:48:00+03:00",
+  "rank": 4,
+  "title": "ABD, Çin'e kaçırılan AI çiplerini uzaktan kapatacak kural hazırlıyor",
+  "summary": "ABD Ticaret Bakanı Howard Lutnick 17 Aralık'ta Senato'da, ihracatı kısıtlı çiplere konum doğrulama zorunluluğu getirecek bir kural hazırladıklarını söyledi. Çin'e ulaşan çip çalışmaz hale gelecek; kuralın yaklaşık bir ay içinde çıkması bekleniyor.",
+  "links": [
+    {
+      "title": "Unite.AI",
+      "url": "https://www.unite.ai/lutnick-proposes-rule-to-disable-ai-chips-smuggled-into-china/"
+    },
+    {
+      "title": "ai.info günlük, 19 Aralık",
+      "url": "https://ai.info/daily/2026-12-19"
+    }
+  ],
+  "tags": [
+    "abd",
+    "cin",
+    "cip",
+    "ihracat"
+  ],
+  "news": {
+    "points": [
+      "Kural Nvidia ve diğer çip üreticilerini kapsayacak; Intel ve AMD de kısıtlı çip satıyor.",
+      "Lutnick konum özelliğini GPS'e benzetti; kaçakçılığın sürdüğünü ve bakanlığın kaynaklarının yetmediğini söyledi.",
+      "Kural henüz yayımlanmadı, yorum dönemi bilgisi yok.",
+      "Güvenlik araştırmacıları ve Nvidia böyle bir mekanizmanın açık yaratabileceği uyarısında bulunmuştu.",
+      "Aynı gün Ticaret Bakanlığı ileri hesaplamayla ilgili 47 kuruluşu ihracat kara listesine ekledi."
+    ],
+    "why": "İhracat denetimi soruşturmadan donanıma taşınıyor; uygulanırsa çip tedarikini ve fiyatları etkiler.",
+    "impact": "Go, .NET ve Next.js işine doğrudan etkisi yok.",
+    "impact_level": "none"
+  }
+}

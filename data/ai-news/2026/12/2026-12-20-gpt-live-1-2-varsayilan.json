@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-20-gpt-live-1-2-varsayilan",
+  "feed": "ai-news",
+  "date": "2026-12-20T08:48:00+03:00",
+  "rank": 5,
+  "title": "GPT-Live-1.2 ChatGPT'de varsayılan ses modeli oldu, canlı video geldi",
+  "summary": "OpenAI 18 Aralık'ta GPT-Live-1.2'yi duyurdu. Plus, Pro, Business ve Enterprise'da varsayılan ses modeli; konuşurken kamerayı ya da ekranı aynı anda izleyebiliyor. Free ve Go kullanıcılarında GPT-Live-1.2 Quip varsayılan.",
+  "links": [
+    {
+      "title": "OpenAI: Introducing GPT-Live-1.2",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+    }
+  ],
+  "tags": [
+    "openai",
+    "chatgpt",
+    "ses",
+    "api"
+  ],
+  "news": {
+    "points": [
+      "Canlı video ve ekran paylaşımı iOS ve Android'de ücretli planlarda; video varsayılan olarak kapalı.",
+      "Codex'teki ses de bu modelle çalışıyor.",
+      "API'de de var, tam çift yönlü video dahil; yeni speech_eagerness parametresi modelin ne kadar hızlı cevap verdiğini ayarlıyor.",
+      "ChatGPT'de 11 dilde toplam 41 ses; API'de 40 ses.",
+      "OpenAI hızlı hareketleri kaçırabildiğini ve küçük yazıyı yanlış okuyabildiğini kendisi söylüyor. Fiyat duyuruda yok."
+    ],
+    "why": "Sesli asistanlar görüntüyü de anlık işleyerek adım adım yardım edebilir hale geliyor.",
+    "impact": "Go, .NET ve Next.js işine doğrudan etkisi yok.",
+    "impact_level": "none"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-20-deepseek-v4-1-flash-amd",
+  "feed": "ai-news",
+  "date": "2026-12-20T08:48:00+03:00",
+  "rank": 3,
+  "title": "AMD: DeepSeek V4.1 Flash, Ryzen AI Max PRO 400'de yerel çalışıyor",
+  "summary": "AMD, 763B parametrelik DeepSeek V4.1 Flash'ın 192 GB birleşik belleğe kadar olan Ryzen AI Max PRO 400 sistemlerinde yerel çalıştığını duyurdu. İlk testte Linux'ta saniyede 32 token ölçülmüş.",
+  "links": [
+    {
+      "title": "RIO Rundown, 19 Aralık",
+      "url": "https://riorundown.substack.com/p/ai-news-dec-19-2026-open-models-and"
+    }
+  ],
+  "tags": [
+    "deepseek",
+    "amd",
+    "yerel-model"
+  ],
+  "news": {
+    "points": [
+      "Test makinesi Ryzen AI Max+ PRO 495, hrx-loom 0.3.0 ile 32 token/sn.",
+      "Modelin Engram tablosu NVMe SSD'den servis edilebiliyor; bunun için 135 GB hızlı NVMe gerekiyor.",
+      "Okurken 8B, yazarken 16B aktif parametre; 1M token bağlam, görsel girdi.",
+      "Ağırlıklar MIT lisanslı; LM Studio, Unsloth Desktop ve Lemonade ile kullanılabiliyor.",
+      "Kuantizasyon ayrıntısı kaynakta yok; hız AMD'nin kendi ölçümü."
+    ],
+    "why": "Sınır seviyesine yakın açık bir model ilk kez masaüstü sınıfı tek makinede makul hızda çalışıyor.",
+    "impact": "Go, .NET ve Next.js işine doğrudan etkisi yok.",
+    "impact_level": "none"
+  }
+}

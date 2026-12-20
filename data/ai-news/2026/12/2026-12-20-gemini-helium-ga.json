@@ -1,0 +1,36 @@
+{
+  "id": "2026-12-20-gemini-helium-ga",
+  "feed": "ai-news",
+  "date": "2026-12-20T08:48:00+03:00",
+  "rank": 1,
+  "title": "Gemini Helium genel kullanıma açıldı: Hydrogen seviyesi, %40 daha az token",
+  "summary": "Google, 18 Aralık'ta Gemini Helium'u Gemini API ve AI Studio'da ücretsiz ve ücretli katmanlarda genel kullanıma açtı. Google'a göre varsayılan düşünme seviyesinde Gemini 4 Hydrogen'in en iyi skoruna, %40'tan fazla daha az çıktı token'ıyla ulaşıyor.",
+  "links": [
+    {
+      "title": "Shattered",
+      "url": "https://shattered.io/gemini-helium-40-percent-fewer-tokens-five-thinking-levels-dec-18/"
+    },
+    {
+      "title": "ai.info günlük, 19 Aralık",
+      "url": "https://ai.info/daily/2026-12-19"
+    }
+  ],
+  "tags": [
+    "google",
+    "gemini",
+    "model",
+    "api"
+  ],
+  "news": {
+    "points": [
+      "Model kimliği gemini-helium; Google yoğun işler ve paralel alt ajanlar için öneriyor.",
+      "Beş düşünme seviyesi var: minimal, low, medium, high, xhigh. Varsayılan high.",
+      "1 milyon token bağlam penceresi.",
+      "Token tasarrufu Google'ın iddiası; bağımsız test ve seviye bazlı benchmark yok.",
+      "Token fiyatı kaynaklarda yok; Antigravity'de de kullanılabiliyor."
+    ],
+    "why": "Aynı kaliteyi daha az token'la vermesi, yoğun ajan işlerinde maliyeti doğrudan düşürüyor.",
+    "impact": "Gemini API kullanıyorsan model adını gemini-helium yapıp düşünme seviyesini düşürerek maliyeti deneyebilirsin.",
+    "impact_level": "low"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-20-go-1-28-rc1",
+  "feed": "lang-updates",
+  "date": "2026-12-20T10:45:00+03:00",
+  "rank": 1,
+  "title": "Go 1.28 RC1 çıktı: %20 daha hızlı build, SIMD paketi; final Şubat 2027",
+  "summary": "Go 1.28'in ilk sürüm adayı yayımlandı. Build'ler yaklaşık %20 hızlanıyor, nesne dosyaları %20 küçülüyor. Final sürüm Şubat 2027'de bekleniyor.",
+  "links": [
+    {
+      "title": "Go 1.28 sürüm notları (taslak)",
+      "url": "https://go.googlesource.com/website/+/refs/heads/master/_content/doc/go1.28.md"
+    },
+    {
+      "title": "iThome",
+      "url": "https://www.ithome.com.tw/news/181467"
+    }
+  ],
+  "tags": [
+    "go",
+    "surum"
+  ],
+  "advisory": {
+    "product": "Go",
+    "version": "1.28rc1",
+    "kind": "preview",
+    "highlights": [
+      "Dil: bileşik literallerde tür, atamadan çıkarılabiliyorsa yazılmayabiliyor. byte/rune olmayan tamsayıyı string'e dönüştürmek artık derleme hatası.",
+      "Yeni simd ve simd/archsimd paketleri (GOEXPERIMENT=simd arkasında, deneysel).",
+      "Yeni sync.Counter tipi; net/http'de form ayrıştırma limitleri, yeniden yazılmış Transport bağlantı havuzu ve QUERY metodu sabiti.",
+      "sum.golang.org doğrulaması artık Ed25519'a ek olarak post-quantum ML-DSA-44 imzası da istiyor.",
+      "Yeni procmem profili süreç belleğini Go ve Go dışı diye ayırıyor; go vet'e scannererr ve sqlrowserr eklendi.",
+      "macOS 13 Ventura desteği Go 1.28'den sonra bitiyor; derlemek için en az Go 1.26.0 gerekiyor."
+    ],
+    "upgrade": [
+      {
+        "label": "RC'yi yanına kur",
+        "cmd": "go install golang.org/dl/go1.28rc1@latest && go1.28rc1 download"
+      },
+      {
+        "label": "Testleri RC ile çalıştır",
+        "cmd": "go1.28rc1 test ./..."
+      }
+    ]
+  },
+  "details": "İnt'i doğrudan string'e çeviren eski kod (string(i)) 1.28'de derlenmez; go vet bunu zaten uyarıyordu. RC'yi projelerinde bir kez go1.28rc1 test ./... ile denemek yeterli."
+}

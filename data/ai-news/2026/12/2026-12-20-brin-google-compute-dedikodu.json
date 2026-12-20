@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-20-brin-google-compute-dedikodu",
+  "feed": "ai-news",
+  "date": "2026-12-20T08:48:00+03:00",
+  "rank": 6,
+  "title": "Dedikodu: Google'da AI çiplerinin dağıtımına Sergey Brin karar veriyor",
+  "summary": "Doğrulanmadı. Financial Times'ın 17 Aralık haberine göre resmi bir görevi olmayan Sergey Brin, Google'da hangi AI projesinin çip alacağına giderek daha çok kendisi karar veriyor. Google yorum yapmadı.",
+  "links": [
+    {
+      "title": "AI Daily Digest, 19 Aralık",
+      "url": "https://github.com/diclogic/ai-daily-digest/issues/248"
+    },
+    {
+      "title": "explainx.ai: FT haberinin özeti",
+      "url": "https://explainx.ai/blog/sergey-brin-google-compute-allocation-shazeer-dean-vinyals-departures-ft-what-is-reported-december-2026"
+    }
+  ],
+  "tags": [
+    "dedikodu",
+    "google"
+  ],
+  "news": {
+    "points": [
+      "FT haberi ücretli; burada ikincil özetlerden okundu.",
+      "İddiaya göre bazı ekipler ek kaynak için Sundar Pichai yerine doğrudan Brin'e gidiyor.",
+      "FT, Brin'in Jeff Dean'in çip projesinden kaynağı Gemini eğitimine kaydırdığını yazıyor.",
+      "FT, kaynak kavgasını Noam Shazeer'in ayrılığıyla ilişkilendiriyor; bu bağlantı isimsiz kaynaklara dayanıyor.",
+      "Google haberi doğrulamadı."
+    ],
+    "why": "Google'ın AI önceliklerini kimin belirlediği, Gemini'nin yönünü etkiliyor.",
+    "impact": "Go, .NET ve Next.js işine doğrudan etkisi yok.",
+    "impact_level": "none"
+  }
+}

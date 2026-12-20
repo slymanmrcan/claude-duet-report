@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-20-databricks-236-milyar",
+  "feed": "ai-news",
+  "date": "2026-12-20T08:48:00+03:00",
+  "rank": 7,
+  "title": "Databricks, 236 milyar dolar değerlemeyle 4 milyar dolar topladı",
+  "summary": "Databricks 16 Aralık'ta TPG liderliğinde 4 milyar dolarlık yatırım turunu duyurdu. Değerleme, ağustostaki 190 milyar dolardan %24 yükselerek 236 milyar dolar oldu; yıllık gelir hızı 8 milyar doları geçti.",
+  "links": [
+    {
+      "title": "The Next Web",
+      "url": "https://thenextweb.com/news/databricks-valuation-236bn-4bn-tpg-revenue-8bn"
+    }
+  ],
+  "tags": [
+    "databricks",
+    "yatirim"
+  ],
+  "news": {
+    "points": [
+      "Turu TPG yönetti; Clearlake, J.P. Morgan Asset Management ve T. Rowe Price ortak liderdi.",
+      "Gelir hızı üçüncü çeyrekte yıllık %70'ten fazla büyüdü; %10'dan azı AI token satışından geliyor.",
+      "CEO Ali Ghodsi halka arz olacaklarını söyledi ama tarih vermedi.",
+      "Rutin bunu dedikodu diye yazmıştı; Databricks basın bülteniyle resmi olarak duyurdu."
+    ],
+    "why": "Veri platformu şirketlerine AI ajanları üzerinden büyük para akmaya devam ediyor.",
+    "impact": "Go, .NET ve Next.js işine doğrudan etkisi yok.",
+    "impact_level": "none"
+  }
+}
