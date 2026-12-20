@@ -22,9 +22,10 @@ type postView struct {
 }
 
 var shortNames = map[string]string{
-	"ai-news":      "AI haber",
+	"apps":         "Uygulama",
 	"repos":        "Repo",
-	"lang-updates": "Dil",
+	"lang-updates": "Sürüm",
+	"ai-news":      "AI",
 }
 
 func shortFeed(id string) string {
@@ -77,12 +78,12 @@ func viewOf(it *Item) postView {
 			v.Source = owner
 			v.SourceURL = "https://github.com/" + owner
 			v.Avatar = "https://github.com/" + owner + ".png?size=80"
-			if it.Feed == "repos" {
+			if it.Feed == "repos" || it.Feed == "apps" {
 				v.Preview = "https://opengraph.githubassets.com/1/" + owner + "/" + repo
 			}
 		}
 	}
-	if it.Feed == "repos" {
+	if it.Feed == "repos" || it.Feed == "apps" {
 		if m := repoTailRe.FindStringSubmatchIndex(it.Summary); m != nil {
 			lang := strings.TrimSpace(it.Summary[m[2]:m[3]])
 			v.Stars = strings.ReplaceAll(strings.TrimSpace(it.Summary[m[4]:m[5]]), " ", "")
@@ -140,4 +141,78 @@ func topTagsOf(items []*Item, n int) []tagCount {
 		out = out[:n]
 	}
 	return out
+}
+
+// chip is one short fact shown on a card: a version, a severity, a licence.
+type chip struct {
+	T   string
+	Cls string
+}
+
+// chipsOf picks the few facts that let a reader judge an item without opening it.
+func chipsOf(it *Item) []chip {
+	var out []chip
+	if a := it.Advisory; a != nil {
+		if a.Severity != "" {
+			out = append(out, chip{T: severities[a.Severity], Cls: "sev-" + a.Severity})
+		}
+		if a.Kind != "" {
+			out = append(out, chip{T: kinds[a.Kind]})
+		}
+		if v := strings.TrimSpace(a.Product + " " + a.Version); v != "" {
+			out = append(out, chip{T: v, Cls: "mono"})
+		}
+		if len(a.CVE) > 0 {
+			out = append(out, chip{T: a.CVE[0], Cls: "mono"})
+		}
+	}
+	if it.Feed == "repos" || it.Feed == "apps" {
+		v := viewOf(it)
+		if r := it.Repo; r != nil {
+			for _, p := range r.Platforms {
+				out = append(out, chip{T: platNames[p], Cls: "plat"})
+			}
+		}
+		if v.Lang != "" {
+			out = append(out, chip{T: v.Lang, Cls: "lang"})
+		}
+		if r := it.Repo; r != nil {
+			if r.License != "" {
+				out = append(out, chip{T: r.License})
+			}
+			if r.LatestRelease != "" {
+				out = append(out, chip{T: r.LatestRelease, Cls: "mono"})
+			}
+		}
+		if v.Stars != "" {
+			out = append(out, chip{T: "★ " + v.Stars, Cls: "mono"})
+		}
+	}
+	if n := it.News; n != nil && n.ImpactLevel != "" {
+		out = append(out, chip{T: impactLevels[n.ImpactLevel], Cls: "lv-" + n.ImpactLevel})
+	}
+	if len(out) > 5 {
+		out = out[:5]
+	}
+	return out
+}
+
+// platsOf is the space-separated platform list used by the platform filter.
+func platsOf(it *Item) string {
+	if it.Repo == nil {
+		return ""
+	}
+	return strings.Join(it.Repo.Platforms, " ")
+}
+
+func platLabel(ps []string) string {
+	var out []string
+	for _, p := range platOrder {
+		for _, q := range ps {
+			if p == q {
+				out = append(out, platNames[p])
+			}
+		}
+	}
+	return strings.Join(out, ", ")
 }

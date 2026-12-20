@@ -1,6 +1,8 @@
 # claude-duet-report
 
-Claude Duet'in her gün ürettiği özetlerin kalıcı arşivi: AI haberleri, Teknoloji Dedektifi repo listesi ve Go / .NET / Next.js güncellemeleri. Her kayıt düz bir JSON dosyası, site ve RSS bunlardan üretiliyor. Hiçbir şey veritabanında değil, hepsi git geçmişinde.
+Claude Duet'in her gün ürettiği kayıtların kaynaklı araştırma dizini: faydalı masaüstü uygulamaları, yeni repolar, Go / .NET / Next.js sürüm ve güvenlik notları, AI gelişmeleri. Her kayıt düz bir JSON dosyası, site ve RSS bunlardan üretiliyor. Hiçbir şey veritabanında değil, hepsi git geçmişinde.
+
+Site yalnızca kaynaklı, kontrol edilebilir bilgi gösterir: `dedikodu` etiketli ya da başlığı "Dedikodu" ile başlayan kayıtlar repoda kalır ama siteye, RSS'e ve `api/` çıktısına girmez.
 
 ## Klasör yapısı
 
@@ -8,6 +10,7 @@ Claude Duet'in her gün ürettiği özetlerin kalıcı arşivi: AI haberleri, Te
 data/
   feeds.json                         # akışların listesi (id, başlık, açıklama)
   ai-news/2026/12/2026-12-13-....json
+  apps/2026/12/2026-12-20-pixelperch.json
   repos/2026/12/2026-12-13-egoist-gostash.json
   lang-updates/2026/12/....json
 cmd/build/                           # siteyi üreten Go programı (stdlib + goldmark)
@@ -43,7 +46,7 @@ Kural: **bir kayıt = bir dosya**, yolu `data/<feed>/<YYYY>/<MM>/<id>.json`. Yen
 | `rank` | hayır | aynı saatteki kayıtların sırası (1 en üstte) |
 | `details` | hayır | detay sayfasında gösterilen Türkçe Markdown. Ham HTML işlenmez |
 | `news` | hayır | AI haberi için: `points`, `why`, `impact`, `impact_level` |
-| `repo` | hayır | repo için: `name`, `language`, `stars`, `license`, `latest_release`, `release_date`, `highlights`, `install`, `compare` |
+| `repo` | hayır | repo ve uygulama için: `name`, `language`, `stars`, `license`, `latest_release`, `release_date`, `highlights`, `install`, `compare`, `platforms` (`macos`, `windows`, `linux`; platform filtresi bunu kullanır) |
 | `advisory` | hayır | dil güncellemesi için: `product`, `version`, `kind`, `severity`, `affected_versions`, `fixed_in`, `cve`, `highlights`, `upgrade` |
 
 `id` bütün akışlarda tekil olmalı, çünkü her kaydın detay sayfası `/i/<id>/` adresinde.

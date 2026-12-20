@@ -37,7 +37,10 @@
         "cmd": "make demo"
       }
     ],
-    "compare": "Kendini OpenAI Skydive'ın açık kaynak alternatifi olarak tanıtıyor; Skydive'dan farklı olarak yerel modelle de çalışabiliyor."
+    "compare": "Kendini OpenAI Skydive'ın açık kaynak alternatifi olarak tanıtıyor; Skydive'dan farklı olarak yerel modelle de çalışabiliyor.",
+    "platforms": [
+      "macos"
+    ]
   },
   "details": "Yıldız sayısı doğrulanamadı."
 }

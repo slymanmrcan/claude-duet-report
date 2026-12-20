@@ -35,7 +35,11 @@
         "cmd": "brew install --cask opendisplay-receiver"
       }
     ],
-    "compare": "Apple Sidecar aynı Apple ID ister ve iPhone'u desteklemez, Luna Display donanım ister; bu ikisini de gerektirmiyor."
+    "compare": "Apple Sidecar aynı Apple ID ister ve iPhone'u desteklemez, Luna Display donanım ister; bu ikisini de gerektirmiyor.",
+    "platforms": [
+      "macos",
+      "linux"
+    ]
   },
   "details": "Yıldız sayısı doğrulanamadı."
 }

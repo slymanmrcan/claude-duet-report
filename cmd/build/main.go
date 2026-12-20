@@ -92,15 +92,39 @@ func main() {
 		}
 		os.Exit(1)
 	}
-	fmt.Printf("%d kayıt geçerli\n", len(items))
+	visible, rumors := splitRumors(items)
+	fmt.Printf("%d kayıt geçerli, %d doğrulanmamış (dedikodu) kayıt sitede gösterilmiyor\n", len(items), len(rumors))
 	if *check {
 		return
 	}
-	b := builder{out: *outDir, site: strings.TrimRight(*siteURL, "/"), feeds: feeds, items: items}
+	b := builder{out: *outDir, site: strings.TrimRight(*siteURL, "/"), feeds: feeds, items: visible, hidden: len(rumors)}
 	if err := b.build(); err != nil {
 		fail(err)
 	}
 	fmt.Printf("site yazıldı: %s\n", *outDir)
+}
+
+// splitRumors separates unverified items from the rest. They stay in data/ and
+// in git history but are left out of the site, the RSS feeds and the JSON API:
+// the site only shows sourced, checkable information.
+func splitRumors(items []*Item) (visible, rumors []*Item) {
+	for _, it := range items {
+		if isRumor(it) {
+			rumors = append(rumors, it)
+		} else {
+			visible = append(visible, it)
+		}
+	}
+	return visible, rumors
+}
+
+func isRumor(it *Item) bool {
+	for _, t := range it.Tags {
+		if t == "dedikodu" || t == "rumor" {
+			return true
+		}
+	}
+	return strings.HasPrefix(strings.ToLower(it.Title), "dedikodu")
 }
 
 func fail(err error) {
@@ -271,10 +295,11 @@ func parseDate(s string) (time.Time, bool, error) {
 // ---------- building ----------
 
 type builder struct {
-	out   string
-	site  string
-	feeds []Feed
-	items []*Item
+	out    string
+	site   string
+	feeds  []Feed
+	items  []*Item
+	hidden int // unverified items left out of the build
 }
 
 type dayGroup struct {
@@ -311,7 +336,12 @@ type page struct {
 	RSS      string
 	RSSTitle string
 	Feeds    []Feed
-	Groups   []dayGroup
+	Items    []*Item
+	Home     bool
+	Feed     *Feed
+	Sources  int
+	Updated  string
+	Hidden   int
 	Years    []string
 	More     string
 	Built    string
@@ -343,6 +373,13 @@ func (b *builder) build() error {
 		"pv":     func(it *Item, root string) postCtx { return postCtx{It: it, Root: root} },
 		"istr":   func(it *Item) string { return "i/" + it.ID + "/" },
 		"lines":  func(s string) []string { return strings.Split(s, "\n") },
+		"chips":  chipsOf,
+		"plats":  platsOf,
+		"nsrc":   func(it *Item) int { return len(it.Links) },
+		"ymd":    func(it *Item) string { return it.t.Format("2006-01-02") },
+		"ftitle": b.feedTitle,
+		"fdesc":  b.feedDesc,
+		"has":    func(m map[string]bool, k string) bool { return m[k] },
 	}).Parse(pageTpl)
 	if err != nil {
 		return err
@@ -353,12 +390,20 @@ func (b *builder) build() error {
 	for _, it := range b.items {
 		counts[it.Feed]++
 	}
-	topTags := topTagsOf(b.items, 18)
+	topTags := topTagsOf(b.items, 24)
+	sources := 0
+	for _, it := range b.items {
+		sources += len(it.Links)
+	}
+	updated := ""
+	if len(b.items) > 0 {
+		updated = dayLabel(b.items[0].t)
+	}
 	render := func(rel string, p page) error {
 		p.Feeds, p.Built, p.Counts, p.Total, p.TopTags = b.feeds, built, counts, len(b.items), topTags
-		p.CSSv = cssVersion
+		p.CSSv, p.Sources, p.Updated, p.Hidden = cssVersion, sources, updated, b.hidden
 		if p.Desc == "" {
-			p.Desc = "Claude Duet akışı: AI haberleri, yeni repolar, dil güncellemeleri"
+			p.Desc = "claude-duet araştırma dizini: faydalı uygulamalar, repolar, sürüm ve güvenlik notları, AI gelişmeleri. Her kayıt kaynaklı."
 		}
 		var buf bytes.Buffer
 		if err := tpl.Execute(&buf, p); err != nil {
@@ -376,8 +421,8 @@ func (b *builder) build() error {
 
 	// home: one chronological stream across all feeds
 	home := page{
-		Title: "Akış", RSS: "feed.xml", RSSTitle: "Claude Duet: tüm akışlar",
-		Groups: groupByDay(head(b.items, latestOnHome)),
+		Title: "Araştırma dizini", RSS: "feed.xml", RSSTitle: "claude-duet: tüm kayıtlar", Home: true,
+		Items: head(b.items, latestOnHome),
 	}
 	if len(b.items) > latestOnHome {
 		home.More = fmt.Sprintf("Son %d kayıt gösteriliyor, eskiler akış sayfalarının yıllık arşivinde.", latestOnHome)
@@ -385,7 +430,7 @@ func (b *builder) build() error {
 	if err := render("index.html", home); err != nil {
 		return err
 	}
-	if err := b.rss("feed.xml", "Claude Duet: tüm akışlar", "Tüm akışlardaki son kayıtlar", "", b.items); err != nil {
+	if err := b.rss("feed.xml", "claude-duet: tüm kayıtlar", "Uygulamalar, repolar, sürüm ve güvenlik notları, AI gelişmeleri. Her kayıt kaynaklı.", "", b.items); err != nil {
 		return err
 	}
 	if err := b.json("api/items.json", b.items); err != nil {
@@ -412,7 +457,7 @@ func (b *builder) build() error {
 			}
 			p := page{
 				Title: it.Title, Root: "../../", Active: it.Feed, Detail: d,
-				RSS: it.Feed + "/feed.xml", RSSTitle: "Claude Duet: " + b.feedTitle(it.Feed),
+				RSS: it.Feed + "/feed.xml", RSSTitle: "claude-duet: " + b.feedTitle(it.Feed),
 				Desc: d.V.Summary, OGImage: d.V.Preview,
 			}
 			if b.site != "" {
@@ -444,23 +489,24 @@ func (b *builder) build() error {
 		if len(fi) > latestOnFeed {
 			more = fmt.Sprintf("Son %d kayıt gösteriliyor, eskiler yıllık arşivde.", latestOnFeed)
 		}
+		f := f
 		if err := render(f.ID+"/index.html", page{
-			Title: f.Title, Heading: f.Title, Sub: f.Description,
-			Root: "../", Active: f.ID, RSS: f.ID + "/feed.xml", RSSTitle: "Claude Duet: " + f.Title,
-			Groups: groupByDay(head(fi, latestOnFeed)), Years: years, More: more,
+			Title: f.Title, Heading: f.Title, Sub: f.Description, Feed: &f, Desc: f.Description,
+			Root: "../", Active: f.ID, RSS: f.ID + "/feed.xml", RSSTitle: "claude-duet: " + f.Title,
+			Items: head(fi, latestOnFeed), Years: years, More: more,
 		}); err != nil {
 			return err
 		}
 		for _, y := range years {
 			if err := render(f.ID+"/"+y+"/index.html", page{
-				Title: f.Title + " " + y, Heading: f.Title + " · " + y, Sub: fmt.Sprintf("%d kayıt", len(byYear[y])),
-				Root: "../../", Active: f.ID, RSS: f.ID + "/feed.xml", RSSTitle: "Claude Duet: " + f.Title,
-				Groups: groupByDay(byYear[y]),
+				Title: f.Title + " " + y, Heading: f.Title + " · " + y, Sub: fmt.Sprintf("%d kayıt", len(byYear[y])), Feed: &f,
+				Root: "../../", Active: f.ID, RSS: f.ID + "/feed.xml", RSSTitle: "claude-duet: " + f.Title,
+				Items: byYear[y],
 			}); err != nil {
 				return err
 			}
 		}
-		if err := b.rss(f.ID+"/feed.xml", "Claude Duet: "+f.Title, f.Description, f.ID+"/", fi); err != nil {
+		if err := b.rss(f.ID+"/feed.xml", "claude-duet: "+f.Title, f.Description, f.ID+"/", fi); err != nil {
 			return err
 		}
 		if err := b.json("api/"+f.ID+".json", fi); err != nil {
@@ -477,6 +523,15 @@ func (b *builder) feedTitle(id string) string {
 		}
 	}
 	return id
+}
+
+func (b *builder) feedDesc(id string) string {
+	for _, f := range b.feeds {
+		if f.ID == id {
+			return f.Description
+		}
+	}
+	return ""
 }
 
 func (b *builder) write(rel string, data []byte) error {

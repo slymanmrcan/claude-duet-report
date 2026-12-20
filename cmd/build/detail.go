@@ -41,7 +41,8 @@ type RepoInfo struct {
 	ReleaseDate   string   `json:"release_date,omitempty"` // YYYY-MM-DD
 	Highlights    []string `json:"highlights,omitempty"`
 	Install       []Cmd    `json:"install,omitempty"`
-	Compare       string   `json:"compare,omitempty"` // how it differs from similar tools
+	Compare       string   `json:"compare,omitempty"`   // how it differs from similar tools
+	Platforms     []string `json:"platforms,omitempty"` // macos | windows | linux (desktop apps)
 }
 
 // Advisory is the structured part of a language / framework update item.
@@ -65,6 +66,8 @@ var (
 	impactLevels = map[string]string{"none": "Etkisi yok", "low": "Düşük etki", "medium": "Orta etki", "high": "Yüksek etki"}
 	severities   = map[string]string{"low": "Düşük", "medium": "Orta", "high": "Yüksek", "critical": "Kritik"}
 	kinds        = map[string]string{"security": "Güvenlik", "release": "Sürüm", "preview": "Önizleme", "eol": "Destek sonu"}
+	platNames    = map[string]string{"macos": "macOS", "windows": "Windows", "linux": "Linux"}
+	platOrder    = []string{"macos", "windows", "linux"}
 )
 
 func cleanList(in []string) []string {
@@ -122,6 +125,14 @@ func checkExtras(it *Item) error {
 		if r.Install, err = cleanCmds(r.Install, "repo.install"); err != nil {
 			return err
 		}
+		ps := cleanList(r.Platforms)
+		for i, p := range ps {
+			ps[i] = strings.ToLower(p)
+			if _, ok := platNames[ps[i]]; !ok {
+				return fmt.Errorf("repo.platforms %q olamaz (macos, windows, linux)", p)
+			}
+		}
+		r.Platforms = ps
 	}
 	if a := it.Advisory; a != nil {
 		a.Product, a.Version, a.AffectedVersions = strings.TrimSpace(a.Product), strings.TrimSpace(a.Version), strings.TrimSpace(a.AffectedVersions)
@@ -207,6 +218,9 @@ func (b *builder) detailOf(it *Item, newer, older *Item) (*detailView, error) {
 		}
 		if r.License != "" {
 			d.Facts = append(d.Facts, fact{K: "Lisans", V: r.License})
+		}
+		if len(r.Platforms) > 0 {
+			d.Facts = append(d.Facts, fact{K: "Platform", V: platLabel(r.Platforms)})
 		}
 	}
 	if a := it.Advisory; a != nil {

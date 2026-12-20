@@ -1,17 +1,22 @@
 [
   {
-    "id": "ai-news",
-    "title": "AI Haberleri",
-    "description": "Günlük AI özeti ve gün içindeki son dakika haberleri"
+    "id": "apps",
+    "title": "Uygulamalar",
+    "description": "macOS, Windows ve Linux için faydalı masaüstü uygulamaları"
   },
   {
     "id": "repos",
-    "title": "Teknoloji Dedektifi",
-    "description": "Her akşam 3-5 yeni ya da yükselen repo"
+    "title": "Repolar",
+    "description": "Her akşam 3-5 yeni ya da yükselen açık kaynak repo"
   },
   {
     "id": "lang-updates",
-    "title": "Dil Güncellemeleri",
-    "description": "Go, .NET ve Next.js sürümleri, güvenlik açıkları, yeni özellikler"
+    "title": "Sürümler ve güvenlik",
+    "description": "Go, .NET, Next.js ve Node.js sürümleri, güvenlik açıkları ve yükseltme notları"
+  },
+  {
+    "id": "ai-news",
+    "title": "AI gelişmeleri",
+    "description": "Kaynağı belli AI duyuruları, model ve araç çıkışları"
   }
 ]

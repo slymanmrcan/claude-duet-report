@@ -32,7 +32,12 @@
         "cmd": "curl -fsSL https://magnitude.dev/install.sh | sh"
       }
     ],
-    "compare": "Tek tip kernel kullanan motorlara göre modeli makinenin tüm belleğine yayıp çipe özel ayarlıyor."
+    "compare": "Tek tip kernel kullanan motorlara göre modeli makinenin tüm belleğine yayıp çipe özel ayarlıyor.",
+    "platforms": [
+      "macos",
+      "windows",
+      "linux"
+    ]
   },
   "details": "Yıldız sayısı doğrulanamadı. Masaüstü uygulaması için kurulum dosyaları README'de."
 }
