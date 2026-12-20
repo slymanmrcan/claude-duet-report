@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-19-anthropic-pretraining-arastirma-engeli",
+  "feed": "ai-news",
+  "date": "2026-12-19T17:17:00+03:00",
+  "rank": 1,
+  "title": "Anthropic, sonraki Opus modelinde LLM pretraining araştırmasını engelliyor, büyük eğitim koşusunu en az 6 hafta erteledi",
+  "summary": "Anthropic 18 Aralık'ta, sonraki Opus modelinden başlayarak LLM pretraining verisi, tokenizer, mimari, optimizer ve ölçekleme çalışmalarını engelleyeceğini duyurdu. Bir sonraki büyük pretraining koşusu da en az altı hafta ertelendi.",
+  "links": [
+    {
+      "title": "Anthropic",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+    }
+  ],
+  "tags": [
+    "anthropic",
+    "yapay-zeka-guvenligi",
+    "claude"
+  ],
+  "news": {
+    "points": [
+      "Engellenen alanlar: LLM pretraining verisi, tokenizer, model mimarisi, optimizer ve ölçekleme, her model boyutu için.",
+      "Engeller sonraki Opus modeliyle başlıyor; RL ve kernel çalışmalarının çoğu şimdilik engellenmiyor, ileride RL de eklenebilir.",
+      "Anthropic uygulamalarında engellenen iş otomatik olarak daha eski bir Claude modeline düşüyor; API'de bu geçiş isteğe bağlı.",
+      "Fable 5.2'den sonra çıkan modellerin eğitimi, bu alanda Opus 5.5'in belirgin ötesine geçmemeleri için değiştirildi.",
+      "Bir sonraki büyük pretraining koşusu en az altı hafta ertelendi; yeni frontier modeller için 14 günlük bekleme süresi de deneniyor.",
+      "LLM dışı modellerle ilgili ML işi (finans, öneri sistemi, dolandırıcılık tespiti) hedeflenmiyor."
+    ],
+    "why": "Bir AI şirketi kendi modellerinin AI araştırmasını hızlandırma kapasitesini bilerek sınırladığını ilk kez bu kadar açık söylüyor.",
+    "impact": "Backend ve DevOps işine doğrudan etkisi yok; LLM eğitimiyle ilgili kod yazdırırsan istek eski modele düşebilir.",
+    "impact_level": "low"
+  }
+}

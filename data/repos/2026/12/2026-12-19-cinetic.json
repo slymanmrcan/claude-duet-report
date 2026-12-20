@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-19-cinetic",
+  "feed": "repos",
+  "date": "2026-12-19T19:23:00+03:00",
+  "rank": 3,
+  "title": "Leonxlnx/cinetic: kodlama ajanlarına motion design filmi yaptıran skill",
+  "summary": "Claude Code gibi kodlama ajanlarına kodla kısa motion design filmleri hazırlatan bir skill ve Remotion kiti. Yerel render için Python ve FFmpeg araçları geliyor.",
+  "links": [
+    {
+      "title": "GitHub",
+      "url": "https://github.com/Leonxlnx/cinetic"
+    }
+  ],
+  "tags": [
+    "claude-code",
+    "skill",
+    "video"
+  ],
+  "repo": {
+    "name": "Leonxlnx/cinetic",
+    "license": "MIT",
+    "highlights": [
+      "Cinetic Studio skill'i ve Cinetic 2 Remotion kiti birlikte geliyor.",
+      "Claude Code için plugin olarak da kurulabiliyor.",
+      "Paketle gelen yerel araçlar Python 3.10+ ve libx264'lü FFmpeg istiyor.",
+      "Tek kare render edip palet kontrolü gibi hızlı denemeler yapılabiliyor."
+    ],
+    "install": [
+      {
+        "label": "Skill olarak kur",
+        "cmd": "npx skills add Leonxlnx/cinetic --skill cinetic-studio"
+      },
+      {
+        "label": "Claude Code plugin olarak",
+        "cmd": "/plugin install cinetic@cinetic"
+      }
+    ],
+    "compare": "Video düzenleyici yerine ajana kodla film yazdırıyor; sahneler kodda değiştirilip yeniden render ediliyor."
+  },
+  "details": "Yıldız sayısı doğrulanamadı. Mevhum Sıfır kanalının intro ve teaser'ları için denenebilir."
+}

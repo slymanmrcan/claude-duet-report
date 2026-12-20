@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-19-opendisplay",
+  "feed": "repos",
+  "date": "2026-12-19T19:23:00+03:00",
+  "rank": 2,
+  "title": "peetzweg/opendisplay: yedek cihazları Mac'e ikinci ekran yapan açık kaynak uygulama",
+  "summary": "iPhone, iPad, yedek bir Mac ya da Android cihazı Mac'e genişletilmiş ikinci ekran yapıyor. USB ya da WiFi ile bağlanıyor, dokunmatik ve kaydırma girdisi var, hesap istemiyor.",
+  "links": [
+    {
+      "title": "GitHub",
+      "url": "https://github.com/peetzweg/opendisplay"
+    }
+  ],
+  "tags": [
+    "macos",
+    "ikinci-ekran"
+  ],
+  "repo": {
+    "name": "peetzweg/opendisplay",
+    "license": "GPL-3.0",
+    "highlights": [
+      "Sadece yansıtma değil, gerçek genişletilmiş ekran; Retina çözünürlük.",
+      "USB'de macOS'un yerleşik usbmuxd'si üzerinden kablo ile, WiFi'de Bonjour ile ayarsız bağlanıyor.",
+      "Yedek bir Mac'i ekran yapmak için o Mac'e OpenDisplay Receiver (macOS 12+) kuruluyor.",
+      "Linux için gönderici ve alıcı da var.",
+      "Hesap ya da abonelik yok."
+    ],
+    "install": [
+      {
+        "label": "Gönderen Mac",
+        "cmd": "brew install --cask opendisplay"
+      },
+      {
+        "label": "Ekran olacak Mac",
+        "cmd": "brew install --cask opendisplay-receiver"
+      }
+    ],
+    "compare": "Apple Sidecar aynı Apple ID ister ve iPhone'u desteklemez, Luna Display donanım ister; bu ikisini de gerektirmiyor."
+  },
+  "details": "Yıldız sayısı doğrulanamadı."
+}

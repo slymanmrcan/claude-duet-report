@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-19-magnitude",
+  "feed": "repos",
+  "date": "2026-12-19T19:23:00+03:00",
+  "rank": 1,
+  "title": "magnitudedev/magnitude: büyük açık modelleri GPU, RAM ve SSD'ye bölerek çalıştıran inference motoru",
+  "summary": "Modeli GPU, RAM ve SSD arasında katmanlara bölüp sıradan Mac ve PC'lerde çalıştırıyor. MoE modellerin expert'lerini RAM ve SSD'den önceden çekiyor, kernel'leri senin çipine göre otomatik ayarlıyor.",
+  "links": [
+    {
+      "title": "GitHub",
+      "url": "https://github.com/magnitudedev/magnitude"
+    }
+  ],
+  "tags": [
+    "llm",
+    "inference",
+    "yerel-model"
+  ],
+  "repo": {
+    "name": "magnitudedev/magnitude",
+    "license": "Apache-2.0",
+    "highlights": [
+      "Apple Silicon, NVIDIA, AMD, Intel GPU ya da yalnızca CPU ile macOS, Linux ve Windows'ta çalışıyor.",
+      "VRAM'de ortak katmanlar ve sık kullanılan expert'ler, RAM'de sonraki katman, NVMe SSD'de kalanlar duruyor; expert'ler önceden çekiliyor.",
+      "Model indirilince kernel'ler senin çipine göre ayarlanıyor ve uygun speculative decoding modeli eşleşiyor.",
+      "Claude Code, Codex, OpenCode ve Cline gibi ajanlara tek tıkla bağlanıyor; diğerleri OpenAI uyumlu API ile.",
+      "Hugging Face'teki desteklenen ailelerden GGUF modelleri çalıştırıyor."
+    ],
+    "install": [
+      {
+        "label": "Sunucuya sadece CLI (macOS ve Linux)",
+        "cmd": "curl -fsSL https://magnitude.dev/install.sh | sh"
+      }
+    ],
+    "compare": "Tek tip kernel kullanan motorlara göre modeli makinenin tüm belleğine yayıp çipe özel ayarlıyor."
+  },
+  "details": "Yıldız sayısı doğrulanamadı. Masaüstü uygulaması için kurulum dosyaları README'de."
+}
