@@ -1,0 +1,39 @@
+{
+  "id": "2026-12-20-wrong-nebula-sculta",
+  "feed": "repos",
+  "date": "2026-12-20T19:23:00+03:00",
+  "rank": 3,
+  "title": "Sculta: AI ajanları için saf Rust 3D modelleme motoru",
+  "summary": "Ajanların MCP ya da CLI üzerinden 3D parça modellemesi için headless Blender yerine kullanılacak, yaklaşık 1,7 MB'lık bir motor. Modeller tanımlayıcı bir pipe diliyle kuruluyor; GLB, STEP, STL, 3MF ve OBJ çıktısı alınabiliyor.",
+  "links": [
+    {
+      "title": "GitHub",
+      "url": "https://github.com/wrong-nebula/sculta"
+    }
+  ],
+  "tags": [
+    "rust",
+    "3d",
+    "mcp",
+    "cad"
+  ],
+  "repo": {
+    "name": "wrong-nebula/sculta",
+    "language": "Rust",
+    "stars": 33975,
+    "license": "GPL-3.0",
+    "highlights": [
+      "Sculta-Pipe dili: box | bevel | shell | cut gibi zincirler ve top_rim, sides gibi anlamsal seçiciler.",
+      "Su geçirmez çokyüzlü mesh çekirdeği ve BVH hızlandırmalı boolean işlemleri.",
+      "GPU gerektirmeyen dahili render ile PNG önizleme ve SVG çizim.",
+      "MCP sunucusunda dört araç var: eval, inspect, tx ve export.",
+      "Projenin kendi ölçümüne göre soğuk başlangıç ve GLB dışa aktarma headless Blender'dan yaklaşık 77-89 kat hızlı."
+    ],
+    "install": [
+      {
+        "label": "MCP sunucusu (npm, WASM)",
+        "cmd": "npx -y -p sculta-3d sculta-mcp"
+      }
+    ]
+  }
+}

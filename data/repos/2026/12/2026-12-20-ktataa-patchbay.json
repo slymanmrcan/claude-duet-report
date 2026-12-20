@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-20-ktataa-patchbay",
+  "feed": "repos",
+  "date": "2026-12-20T19:23:00+03:00",
+  "rank": 2,
+  "title": "Patchbay: kodlama ajanlarını canlı izleyen yerel panel",
+  "summary": "Claude Code, Codex ve OpenCode oturumlarını, alt ajanları, araç çağrılarını ve çalışan komutları canlı bir grafik olarak gösteriyor, her prompt'u baştan oynatabiliyor. Yalnızca yerel transcript'leri okuyor, ajanlara dokunmuyor ve dışarı veri göndermiyor.",
+  "links": [
+    {
+      "title": "GitHub",
+      "url": "https://github.com/ktataa/patchbay"
+    }
+  ],
+  "tags": [
+    "claude-code",
+    "ajanlar",
+    "izleme"
+  ],
+  "repo": {
+    "name": "ktataa/patchbay",
+    "language": "JavaScript",
+    "stars": 62,
+    "license": "MIT",
+    "highlights": [
+      "İzin bekleyen oturumu ayrı işaretliyor; macOS'ta oturumun Terminal, iTerm2, VS Code ya da Cursor penceresini öne getirebiliyor.",
+      "Oturum raporu Claude Code'un kaydettiği maliyeti, token'ları ve cache kaçırmalarını gösteriyor.",
+      "Oynatma çubuğunda compaction, engellenen çağrı, yavaş hook ve cache kaçırma gibi olaylar işaretleniyor.",
+      "npm bağımlılığı ve build adımı yok; Node.js 20+ gerekiyor.",
+      "macOS'ta test edilmiş; README'ye göre Linux'ta çalışması bekleniyor, Windows'ta test edilmedi."
+    ],
+    "install": [
+      {
+        "label": "Klonlamadan çalıştır, sonra http://localhost:4317",
+        "cmd": "npx github:ktataa/patchbay"
+      }
+    ]
+  }
+}

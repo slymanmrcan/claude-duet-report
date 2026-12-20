@@ -1,0 +1,48 @@
+{
+  "id": "2026-12-20-lucas-gonzales-dev-pkgpls",
+  "feed": "repos",
+  "date": "2026-12-20T19:23:00+03:00",
+  "rank": 1,
+  "title": "pkgpls: eksik kütüphane hatasından doğru Linux paketini bulan CLI",
+  "summary": "Eksik .so, header ya da modül hatasını 22 Linux sürümünde doğru pakete eşliyor ve paketin dağıtımın imzalı deposundan geldiğini kontrol ediyor. Paket haritaları içinde geldiği için çevrimdışı çalışıyor.",
+  "links": [
+    {
+      "title": "GitHub",
+      "url": "https://github.com/lucas-gonzales-dev/pkgpls"
+    }
+  ],
+  "tags": [
+    "linux",
+    "paket",
+    "mcp",
+    "claude-code",
+    "docker"
+  ],
+  "repo": {
+    "name": "lucas-gonzales-dev/pkgpls",
+    "language": "Python",
+    "stars": 1,
+    "license": "MIT",
+    "highlights": [
+      "Claude Code eklentisi, başarısız komutun çıktısındaki eksik kütüphaneyi okuyup ajana kurulum komutunu veriyor; kendisi bir şey kurmuyor.",
+      "Yalnızca dağıtımın kendi imzalı depolarındaki paketler için kurulum komutu üretiyor; PPA, COPR ya da imzası kapalı depolarda önce kullanıcıya sorulmasını istiyor.",
+      "Cursor, Codex, Gemini CLI, VS Code ve Claude Desktop'a MCP sunucusu olarak bağlanıyor.",
+      "pkgpls check ile bir sanal ortamda ya da imajda eksik sistem kütüphanesi olup olmadığı kontrol ediliyor.",
+      "Python 3.10+, bağımlılık yok, yaklaşık 3 MB."
+    ],
+    "install": [
+      {
+        "label": "CLI",
+        "cmd": "pipx install pkgpls"
+      },
+      {
+        "label": "Claude Code eklentisi",
+        "cmd": "claude plugin marketplace add lucas-gonzales-dev/pkgpls\nclaude plugin install pkgpls@pkgpls"
+      },
+      {
+        "label": "Hata çıktısından paket bul",
+        "cmd": "pip install . 2>&1 | pkgpls find -"
+      }
+    ]
+  }
+}

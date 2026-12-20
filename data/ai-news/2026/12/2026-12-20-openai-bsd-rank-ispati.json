@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-20-openai-bsd-rank-ispati",
+  "feed": "ai-news",
+  "date": "2026-12-20T20:17:00+03:00",
+  "rank": 1,
+  "title": "OpenAI, BSD sanısının rank kısmı için ispat yayımladı",
+  "summary": "OpenAI'nin yayımlanmamış bir iç modeliyle hazırlanan makaleler, ℚ üzerindeki her eliptik eğri için Birch ve Swinnerton-Dyer rank eşitliğinin ispatını öne sürüyor. Baş katsayı formülü genel durumda açık kalıyor ve sonuç henüz bağımsız incelemeden geçmedi.",
+  "links": [
+    {
+      "title": "openai/math: 19 Aralık 2026",
+      "url": "https://github.com/openai/math/blob/main/history.md#december-19-2026"
+    },
+    {
+      "title": "The Next Web",
+      "url": "https://thenextweb.com/news/openai-birch-swinnerton-dyer-rank-conjecture-proof"
+    }
+  ],
+  "tags": [
+    "openai",
+    "matematik",
+    "lean"
+  ],
+  "news": {
+    "points": [
+      "19 Aralık'ta openai/math reposuna dört makale eklendi: BSD rank sanısı, Tate–Shafarevich gruplarının sonluluğu, eliptik eğriler ve simetrik kuvvetleri için Riemann hipotezi, pozitif karakteristikte bölenler için Tate sanısı.",
+      "The Next Web'e göre ana makale yaklaşık 900 sayfa; çekme isteğinde 23.600 Lean dosyası var.",
+      "L-fonksiyonunun s=1'deki baş katsayısı genel durumda belirlenmedi; tam formül yalnızca Selmer koranı 0 ve 1 olan durumlar için daha önceki bir makalede.",
+      "Doğrulama şimdilik OpenAI içinde: bir çalışan altı ana teorem ifadesini referans sürümlerle karşılaştırdı.",
+      "Clay Enstitüsü sonucu kabul etmedi; kuralları yayın ve en az iki yıllık inceleme istiyor. Repo makaleleri ham araştırma verisi olarak niteliyor."
+    ],
+    "why": "BSD, Milenyum Ödülü problemlerinden biri; rank kısmının ispatı doğrulanırsa sayılar teorisinde büyük bir sonuç olur."
+  }
+}
