@@ -538,15 +538,15 @@ button, select { font: inherit; color: inherit; }
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 
 /* hero */
-.hero {
-  position: relative; padding: 56px 0 30px;
+.hero { position: relative; padding: 56px 0 30px; }
+.hero::before {
+  content: ""; position: absolute; inset: 0 -20px; pointer-events: none;
   background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px); background-size: 22px 22px;
-  background-position: -11px -11px;
-  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
-  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+  mask-image: linear-gradient(to bottom, #000 40%, transparent);
 }
-.hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 70% at 20% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%); pointer-events: none; }
-.hero > * { position: relative; }
+.hero::after { content: ""; position: absolute; inset: 0 -20px; pointer-events: none; background: radial-gradient(55% 60% at 15% 0%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%); }
+.hero > * { position: relative; z-index: 1; }
 .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; padding: 5px 11px 5px 9px; border: 1px solid var(--line-2); border-radius: 999px; font: 500 12px/1 var(--mono); color: var(--text-2); background: var(--bg-2); }
 .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--f-repos); box-shadow: 0 0 0 0 color-mix(in srgb, var(--f-repos) 60%, transparent); animation: pulse 2.4s infinite; }
 @keyframes pulse { 70% { box-shadow: 0 0 0 7px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
