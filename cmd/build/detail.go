@@ -191,19 +191,28 @@ type fact struct {
 }
 
 type detailView struct {
-	It        *Item
-	V         postView
-	FeedTitle string
-	Body      template.HTML
-	Facts     []fact
-	Newer     *Item
-	Older     *Item
-	Impact    string
-	ImpactCls string
+	It         *Item
+	V          postView
+	FeedTitle  string
+	Body       template.HTML
+	Facts      []fact
+	Newer      *Item
+	Older      *Item
+	Impact     string
+	ImpactCls  string
+	ImpactText string
 }
 
 func (b *builder) detailOf(it *Item, newer, older *Item) (*detailView, error) {
-	body, err := renderMD(it.Details)
+	details := it.Details
+	if it.Feed == "repos" {
+		const note = "Yıldız sayısı doğrulanamadı."
+		details = strings.TrimPrefix(details, note)
+		if !strings.ContainsAny(details, "\r\n") && strings.HasSuffix(details, ". "+note) {
+			details = strings.TrimSuffix(details, " "+note)
+		}
+	}
+	body, err := renderMD(details)
 	if err != nil {
 		return nil, err
 	}
@@ -247,8 +256,11 @@ func (b *builder) detailOf(it *Item, newer, older *Item) (*detailView, error) {
 			d.Facts = append(d.Facts, fact{K: "Kayıt", V: c, URL: u, Mono: true})
 		}
 	}
-	if n := it.News; n != nil && n.ImpactLevel != "" {
-		d.Impact, d.ImpactCls = impactLevels[n.ImpactLevel], "lv-"+n.ImpactLevel
+	if n := it.News; n != nil {
+		d.ImpactText = strings.TrimSpace(strings.TrimPrefix(n.Impact, "Go, .NET ve Next.js işine doğrudan etkisi yok."))
+		if n.ImpactLevel != "" && n.ImpactLevel != "none" {
+			d.Impact, d.ImpactCls = impactLevels[n.ImpactLevel], "lv-"+n.ImpactLevel
+		}
 	}
 	return d, nil
 }

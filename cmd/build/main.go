@@ -97,7 +97,7 @@ func main() {
 	if *check {
 		return
 	}
-	b := builder{out: *outDir, site: strings.TrimRight(*siteURL, "/"), feeds: feeds, items: visible, hidden: len(rumors)}
+	b := builder{out: *outDir, site: strings.TrimRight(*siteURL, "/"), feeds: feeds, items: visible}
 	if err := b.build(); err != nil {
 		fail(err)
 	}
@@ -295,11 +295,10 @@ func parseDate(s string) (time.Time, bool, error) {
 // ---------- building ----------
 
 type builder struct {
-	out    string
-	site   string
-	feeds  []Feed
-	items  []*Item
-	hidden int // unverified items left out of the build
+	out   string
+	site  string
+	feeds []Feed
+	items []*Item
 }
 
 type dayGroup struct {
@@ -326,11 +325,9 @@ type page struct {
 	Detail   *detailView
 	CSSv     string
 	Counts   map[string]int
-	Total    int
 	TopTags  []tagCount
 	Title    string
 	Heading  string
-	Sub      string
 	Root     string
 	Active   string
 	RSS      string
@@ -338,13 +335,8 @@ type page struct {
 	Feeds    []Feed
 	Items    []*Item
 	Home     bool
-	Feed     *Feed
-	Sources  int
-	Updated  string
-	Hidden   int
 	Years    []string
 	More     string
-	Built    string
 }
 
 func (b *builder) build() error {
@@ -362,46 +354,36 @@ func (b *builder) build() error {
 			return dayLabel(it.t) + " " + it.t.Format("15:04")
 		},
 		"clock": func(it *Item) string {
-			d := fmt.Sprintf("%d %s", it.t.Day(), trMonths[it.t.Month()-1][:3])
+			d := fmt.Sprintf("%d %.3s", it.t.Day(), trMonths[it.t.Month()-1])
 			if !it.hasTime {
 				return d
 			}
 			return d + " " + it.t.Format("15:04")
 		},
-		"domain": func(it *Item) string { return hostOf(it.Links[0].URL) },
-		"host":   hostOf,
-		"pv":     func(it *Item, root string) postCtx { return postCtx{It: it, Root: root} },
-		"istr":   func(it *Item) string { return "i/" + it.ID + "/" },
-		"lines":  func(s string) []string { return strings.Split(s, "\n") },
-		"chips":  chipsOf,
-		"plats":  platsOf,
-		"nsrc":   func(it *Item) int { return len(it.Links) },
-		"ymd":    func(it *Item) string { return it.t.Format("2006-01-02") },
-		"ftitle": b.feedTitle,
-		"fdesc":  b.feedDesc,
-		"has":    func(m map[string]bool, k string) bool { return m[k] },
+		"domain":   func(it *Item) string { return hostOf(it.Links[0].URL) },
+		"host":     hostOf,
+		"pv":       func(it *Item, root string) postCtx { return postCtx{It: it, Root: root} },
+		"istr":     func(it *Item) string { return "i/" + it.ID + "/" },
+		"lines":    func(s string) []string { return strings.Split(s, "\n") },
+		"facts":    searchFacts,
+		"severity": func(level string) string { return severities[level] },
+		"plats":    platsOf,
 	}).Parse(pageTpl)
 	if err != nil {
 		return err
 	}
-	built := time.Now().In(ist).Format("02.01.2006 15:04")
 	cssVersion := fmt.Sprintf("%x", sha256.Sum256([]byte(styleCSS)))[:10]
-	counts := map[string]int{}
-	for _, it := range b.items {
-		counts[it.Feed]++
-	}
-	topTags := topTagsOf(b.items, 24)
-	sources := 0
-	for _, it := range b.items {
-		sources += len(it.Links)
-	}
-	updated := ""
-	if len(b.items) > 0 {
-		updated = dayLabel(b.items[0].t)
-	}
 	render := func(rel string, p page) error {
-		p.Feeds, p.Built, p.Counts, p.Total, p.TopTags = b.feeds, built, counts, len(b.items), topTags
-		p.CSSv, p.Sources, p.Updated, p.Hidden = cssVersion, sources, updated, b.hidden
+		p.Feeds, p.CSSv = b.feeds, cssVersion
+		if p.Home {
+			p.Counts = make(map[string]int)
+			for _, it := range p.Items {
+				p.Counts[it.Feed]++
+			}
+		}
+		if p.Detail == nil {
+			p.TopTags = topTagsOf(p.Items, 24)
+		}
 		if p.Desc == "" {
 			p.Desc = "claude-duet araştırma dizini: faydalı uygulamalar, repolar, sürüm ve güvenlik notları, AI gelişmeleri. Her kayıt kaynaklı."
 		}
@@ -421,7 +403,7 @@ func (b *builder) build() error {
 
 	// home: one chronological stream across all feeds
 	home := page{
-		Title: "Araştırma dizini", RSS: "feed.xml", RSSTitle: "claude-duet: tüm kayıtlar", Home: true,
+		Title: "Akış", RSS: "feed.xml", RSSTitle: "claude-duet: tüm kayıtlar", Home: true,
 		Items: head(b.items, latestOnHome),
 	}
 	if len(b.items) > latestOnHome {
@@ -489,9 +471,8 @@ func (b *builder) build() error {
 		if len(fi) > latestOnFeed {
 			more = fmt.Sprintf("Son %d kayıt gösteriliyor, eskiler yıllık arşivde.", latestOnFeed)
 		}
-		f := f
 		if err := render(f.ID+"/index.html", page{
-			Title: f.Title, Heading: f.Title, Sub: f.Description, Feed: &f, Desc: f.Description,
+			Title: f.Title, Heading: f.Title, Desc: f.Description,
 			Root: "../", Active: f.ID, RSS: f.ID + "/feed.xml", RSSTitle: "claude-duet: " + f.Title,
 			Items: head(fi, latestOnFeed), Years: years, More: more,
 		}); err != nil {
@@ -499,7 +480,7 @@ func (b *builder) build() error {
 		}
 		for _, y := range years {
 			if err := render(f.ID+"/"+y+"/index.html", page{
-				Title: f.Title + " " + y, Heading: f.Title + " · " + y, Sub: fmt.Sprintf("%d kayıt", len(byYear[y])), Feed: &f,
+				Title: f.Title + " " + y, Heading: f.Title + " · " + y,
 				Root: "../../", Active: f.ID, RSS: f.ID + "/feed.xml", RSSTitle: "claude-duet: " + f.Title,
 				Items: byYear[y],
 			}); err != nil {
@@ -523,15 +504,6 @@ func (b *builder) feedTitle(id string) string {
 		}
 	}
 	return id
-}
-
-func (b *builder) feedDesc(id string) string {
-	for _, f := range b.feeds {
-		if f.ID == id {
-			return f.Description
-		}
-	}
-	return ""
 }
 
 func (b *builder) write(rel string, data []byte) error {

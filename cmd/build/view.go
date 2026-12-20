@@ -7,13 +7,8 @@ import (
 	"strings"
 )
 
-// postView holds what a timeline post shows beyond the raw item: who it comes
-// from, an avatar, and for repositories the language, stars and a preview card.
+// postView holds the display summary and optional GitHub metadata.
 type postView struct {
-	Source    string
-	SourceURL string
-	Avatar    string
-	Initial   string
 	Summary   string
 	Preview   string
 	Lang      string
@@ -65,25 +60,13 @@ var langNames = map[string]string{
 
 func viewOf(it *Item) postView {
 	first := it.Links[0].URL
-	host := hostOf(first)
-	v := postView{
-		Source:    host,
-		SourceURL: first,
-		Avatar:    "https://icons.duckduckgo.com/ip3/" + host + ".ico",
-		Summary:   it.Summary,
-	}
-	if u, err := url.Parse(first); err == nil && host == "github.com" {
-		if m := ghRepoRe.FindStringSubmatch(u.Path); m != nil {
-			owner, repo := m[1], m[2]
-			v.Source = owner
-			v.SourceURL = "https://github.com/" + owner
-			v.Avatar = "https://github.com/" + owner + ".png?size=80"
-			if it.Feed == "repos" || it.Feed == "apps" {
-				v.Preview = "https://opengraph.githubassets.com/1/" + owner + "/" + repo
+	v := postView{Summary: it.Summary}
+	if it.Feed == "repos" || it.Feed == "apps" {
+		if u, err := url.Parse(first); err == nil && hostOf(first) == "github.com" {
+			if m := ghRepoRe.FindStringSubmatch(u.Path); m != nil {
+				v.Preview = "https://opengraph.githubassets.com/1/" + m[1] + "/" + m[2]
 			}
 		}
-	}
-	if it.Feed == "repos" || it.Feed == "apps" {
 		if m := repoTailRe.FindStringSubmatchIndex(it.Summary); m != nil {
 			lang := strings.TrimSpace(it.Summary[m[2]:m[3]])
 			v.Stars = strings.ReplaceAll(strings.TrimSpace(it.Summary[m[4]:m[5]]), " ", "")
@@ -113,10 +96,6 @@ func viewOf(it *Item) postView {
 			}
 		}
 	}
-	for _, r := range v.Source {
-		v.Initial = strings.ToUpper(string(r))
-		break
-	}
 	return v
 }
 
@@ -143,58 +122,20 @@ func topTagsOf(items []*Item, n int) []tagCount {
 	return out
 }
 
-// chip is one short fact shown on a card: a version, a severity, a licence.
-type chip struct {
-	T   string
-	Cls string
-}
-
-// chipsOf picks the few facts that let a reader judge an item without opening it.
-func chipsOf(it *Item) []chip {
-	var out []chip
+// Keep technical metadata searchable even when it is only shown on the detail page.
+func searchFacts(it *Item, v postView) string {
+	parts := []string{v.Lang, v.Stars}
+	if r := it.Repo; r != nil {
+		parts = append(parts, r.Name, r.License, r.LatestRelease, platLabel(r.Platforms))
+	}
 	if a := it.Advisory; a != nil {
-		if a.Severity != "" {
-			out = append(out, chip{T: severities[a.Severity], Cls: "sev-" + a.Severity})
-		}
-		if a.Kind != "" {
-			out = append(out, chip{T: kinds[a.Kind]})
-		}
-		if v := strings.TrimSpace(a.Product + " " + a.Version); v != "" {
-			out = append(out, chip{T: v, Cls: "mono"})
-		}
-		if len(a.CVE) > 0 {
-			out = append(out, chip{T: a.CVE[0], Cls: "mono"})
-		}
+		parts = append(parts, a.Product, a.Version, kinds[a.Kind])
+		parts = append(parts, a.CVE...)
 	}
-	if it.Feed == "repos" || it.Feed == "apps" {
-		v := viewOf(it)
-		if r := it.Repo; r != nil {
-			for _, p := range r.Platforms {
-				out = append(out, chip{T: platNames[p], Cls: "plat"})
-			}
-		}
-		if v.Lang != "" {
-			out = append(out, chip{T: v.Lang, Cls: "lang"})
-		}
-		if r := it.Repo; r != nil {
-			if r.License != "" {
-				out = append(out, chip{T: r.License})
-			}
-			if r.LatestRelease != "" {
-				out = append(out, chip{T: r.LatestRelease, Cls: "mono"})
-			}
-		}
-		if v.Stars != "" {
-			out = append(out, chip{T: "★ " + v.Stars, Cls: "mono"})
-		}
+	if n := it.News; n != nil {
+		parts = append(parts, impactLevels[n.ImpactLevel])
 	}
-	if n := it.News; n != nil && n.ImpactLevel != "" {
-		out = append(out, chip{T: impactLevels[n.ImpactLevel], Cls: "lv-" + n.ImpactLevel})
-	}
-	if len(out) > 5 {
-		out = out[:5]
-	}
-	return out
+	return strings.Join(parts, " ")
 }
 
 // platsOf is the space-separated platform list used by the platform filter.
